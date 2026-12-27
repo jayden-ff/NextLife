@@ -133,6 +133,14 @@ registerMetric('minMoneyEur', (c) => Math.min(c.mem.minMoneyEur, eur(c.state, c.
 registerMetric('salaryEur', (c) => eur(c.state, lifeOf(c.state).job?.salary ?? 0), 'eur');
 registerMetric('lifetimeEarningsEur', (c) => eur(c.state, lifeOf(c.state).lifetimeEarnings ?? 0), 'eur');
 registerMetric('jobs', (c) => new Set(allJobs(c.state).map((j) => j.id)).size);
+registerMetric('jobTitles', (c) => {
+  const l = lifeOf(c.state);
+  return new Set([...l.career, ...(l.job ? [l.job] : [])].flatMap((j) => [...(j.steps ?? []).map((x) => x.title), j.title])).size;
+});
+registerMetric('sideJobs', (c) => {
+  const l = lifeOf(c.state);
+  return new Set([...(l.sideJobsHeld ?? []), ...(l.sideJob ? [l.sideJob.id] : [])]).size;
+});
 registerMetric('longestJob', (c) => Math.max(0, ...allJobs(c.state).map((j) => j.years)), 'years');
 registerMetric('promotions', (c) => Math.max(0, ...allJobs(c.state).map((j) => j.steps - 1)));
 registerMetric('jobFields', (c) => {

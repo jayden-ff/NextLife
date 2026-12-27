@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { conditionContext, isEligible, Rng, type GameEvent } from '../core';
-import { applicationChance, startLife, startWeltlage, weltlage, WELTLAGEN } from '../life';
+import { applicationChance, moeglicheLagen, startLife, startWeltlage, weltlage, WELTLAGEN } from '../life';
 import { householdCostLines, travelBlock } from '../life/hooks';
 import { playLife } from '../sim/simulate';
 import { WORLD } from '../world';
@@ -64,6 +64,15 @@ describe('Weltlage', () => {
     }
     expect(years / count).toBeGreaterThan(7);
     expect(years / count).toBeLessThan(14);
+  });
+
+  it('bringt erst Neues, dann Wiederholungen, und den KI-Umbruch nur einmal', () => {
+    const ids = (seen: string[]) => moeglicheLagen('DE', 2050, seen).map((w) => w.id);
+    expect(ids(['ki', 'pandemie', 'protest'])).not.toContain('pandemie');
+    const normal = WELTLAGEN.filter((w) => !w.einmal).map((w) => w.id);
+    const later = ids([...normal, 'protest']);
+    expect(later).toContain('pandemie');
+    expect(later).not.toContain('ki');
   });
 
   it('verändert Preise, Bewerbungen und Reisen nur, solange sie läuft', () => {
