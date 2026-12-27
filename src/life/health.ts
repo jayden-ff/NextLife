@@ -11,7 +11,9 @@ import { tr } from '../i18n';
  * Gesundheit: Krankheiten mit Risikofaktoren, Behandlung, Sucht und Lebensstil.
  * Daten: content/de/diseases.json. Rechenweg pro Jahr und Krankheit:
  *   Chance = base · 2^((Alter − ageFrom) / ageDouble) · Risikofaktoren (höchstens 50 %).
- * Akute Krankheiten (duration 1) wirken einmal, chronische jedes Jahr, bis sie geheilt sind.
+ * Akute Krankheiten (duration 1) wirken einmal, danach sind sie überstanden oder hinterlassen Folgen (folge).
+ * Andere heilen in Behandlung Jahr für Jahr oder werden nach CHRONISCH_NACH Jahren chronisch. manage heißt: von Anfang an
+ * chronisch. Chronisches meldet sich mit Schüben (schub). Die Krankenakte merkt sich alles, auch für die Todesursache.
  * Behandelt sinkt das Sterberisiko auf ein Drittel und der jährliche Schaden auf die Hälfte.
  * In Ländern ohne gesetzliche Krankenversicherung (USA) kostet Behandlung das Zwölffache.
  * Der Körper erholt sich: Liegt die Gesundheit unter dem Richtwert fürs Alter (90 bis 40, ab 40 jährlich
@@ -46,15 +48,42 @@ export interface DiseaseDef {
   fatalAge?: number;
   needsJob?: boolean;
   treat?: { cost: number; success: number; label: string };
+  /** Bleibende Folge nach einer akuten Krankheit. Chance ohne Behandlung, mit Reha die Hälfte. */
+  folge?: { id: string; chance: number };
+  /** Dieser Eintrag ist selbst eine Folge und zählt nicht als eigene Krankheit. */
+  folgeVon?: string;
+  /** Jährliche Chance, dass es unbehandelt von allein vergeht. */
+  selbst?: number;
+  /** Chronisches, das bis zu oder ab einem Alter verschwinden kann (Asthma, Migräne). */
+  abklingen?: { bis?: number; ab?: number; chance: number };
+  /** Faktor auf das Risiko, wenn man es schon einmal überstanden hat. */
+  rueckfall?: number;
+  /** Texte für schlechte Phasen. */
+  schub?: string[];
+  /** Todesursache, wenn man damit stirbt, und wie nahe sie liegt (höher gewinnt). */
+  tod?: string;
+  todRang?: number;
 }
 
 export interface Illness {
   id: string;
   sinceAge: number;
   treated: boolean;
+  /** Trotz Behandlung nicht verschwunden (manage-Krankheiten sind es immer). */
+  chronisch?: boolean;
+  /** Alter beim Beginn der Behandlung. */
+  seitBehandlung?: number;
 }
 
-const MANAGED = ['bluthochdruck', 'diabetes', 'asthma', 'migraene', 'alzheimer'];
+/** Eintrag der Krankenakte: Alter bei Diagnose und, wenn überstanden, beim Ende. */
+export interface AkteEintrag {
+  id: string;
+  von: number;
+  bis?: number;
+}
+
+/** So viele Jahre Behandlung ohne Heilung, dann gilt eine Krankheit als chronisch. */
+const CHRONISCH_NACH = 4;
 
 function illnesses(state: GameState): Illness[] {
   const l = life(state);
@@ -66,11 +95,53 @@ export function activeIllnesses(state: GameState, content: LifeContent) {
   return illnesses(state).map((i) => ({ ...i, def: content.diseases.find((d) => d.id === i.id)! })).filter((i) => i.def);
 }
 
+export const istChronisch = (i: { chronisch?: boolean; def: DiseaseDef }) => !!(i.chronisch || i.def.manage);
+
+/** Gleicht die Akte mit den laufenden Krankheiten ab. Alte Spielstände beginnen mit dem, was gerade besteht. */
+function syncAkte(state: GameState, age: number) {
+  const akte = (life(state).krankenakte ??= []);
+  const list = illnesses(state);
+  const running = (e: AkteEintrag) => list.some((i) => i.id === e.id && i.sinceAge === e.von);
+  for (const e of akte) if (e.bis === undefined && !running(e)) e.bis = age;
+  for (const i of list) if (!akte.some((e) => e.id === i.id && e.von === i.sinceAge)) akte.push({ id: i.id, von: i.sinceAge });
+}
+
+/** Für das Lebensende: was überstanden wurde (mit Anzahl) und womit man bis zuletzt lebte. */
+export function krankenbilanz(state: GameState, content: LifeContent) {
+  const now = activeIllnesses(state, content);
+  const past = new Map<string, number>();
+  for (const e of life(state).krankenakte ?? []) {
+    if (now.some((i) => i.id === e.id && i.sinceAge === e.von)) continue;
+    past.set(e.id, (past.get(e.id) ?? 0) + 1);
+  }
+  return {
+    ueberstanden: [...past].flatMap(([id, n]) => {
+      const def = content.diseases.find((d) => d.id === id);
+      return def && !def.folgeVon ? [{ def, n }] : [];
+    }),
+    chronisch: now.filter(istChronisch),
+    offen: now.filter((i) => !istChronisch(i)),
+  };
+}
+
+/**
+ * Todesursache aus der Krankenakte: laufende Krankheiten und schwere Ereignisse der letzten zwei Jahre.
+ * Mit 88 und älter zählen nur noch schwere, sonst stirbt niemand mehr einfach an Altersschwäche.
+ */
+export function deathCause(state: GameState, content: LifeContent): string | undefined {
+  const { age } = state.character;
+  const ids = [...illnesses(state).map((i) => i.id), ...(life(state).krankenakte ?? []).filter((e) => age - (e.bis ?? age) <= 2 && content.diseases.find((d) => d.id === e.id)?.duration).map((e) => e.id)];
+  return content.diseases
+    .filter((d) => d.tod && ids.includes(d.id) && (age < 88 || (d.todRang ?? 0) >= 5))
+    .sort((a, b) => (b.todRang ?? 0) - (a.todRang ?? 0))[0]?.tod;
+}
+
 function riskFactor(state: GameState, content: LifeContent, def: DiseaseDef): number {
   const ch = state.character;
   const l = life(state);
   let f = 1;
-  const active = new Set(illnesses(state).map((i) => i.id));
+  const active = new Map(illnesses(state).map((i) => [i.id, i.treated]));
+  if (def.rueckfall && l.krankenakte?.some((e) => e.id === def.id && e.bis !== undefined)) f *= def.rueckfall;
   const stress = l.job ? jobDef(content, l.job.id)?.stress ?? 5 : 0;
   for (const [key, value] of Object.entries(def.risks ?? {})) {
     if (key === 'sectors') {
@@ -85,7 +156,9 @@ function riskFactor(state: GameState, content: LifeContent, def: DiseaseDef): nu
     else if (key === 'stress' && stress >= 7) f *= v;
     else if (key === 'arbeitslos' && ch.age >= 18 && !l.job && !l.stage && !l.retired) f *= v;
     else if (key === 'alkohol') f *= 1 + ((l.vars?.alkohol ?? 0) * v) / 10;
-    else if (ch.flags.includes(key) || active.has(key)) f *= v;
+    else if (ch.flags.includes(key)) f *= v;
+    // Gut eingestellt ist die Vorerkrankung nur noch halb so gefährlich.
+    else if (active.has(key)) f *= active.get(key) ? 1 + (v - 1) / 2 : v;
   }
   return f;
 }
@@ -105,8 +178,47 @@ function applyDamage(state: GameState, def: DiseaseDef, scale: number, onset: bo
   if (def.fitness) addStat(state, 'fitness', Math.round(def.fitness * scale));
 }
 
+/** Verlauf nach dem ersten Jahr: überstanden, geheilt, chronisch geworden oder ein Schub. true, wenn sie vorbei ist. */
+function verlauf(state: GameState, rng: Rng, ill: Illness, def: DiseaseDef, age: number): boolean {
+  if (def.manage) {
+    const a = def.abklingen;
+    if (a && age <= (a.bis ?? Infinity) && age >= (a.ab ?? 0) && rng.chance(a.chance)) {
+      log(state, tr`${def.emoji} ${def.name}: seit Monaten keine Beschwerden mehr. Du bist es los.`, age);
+      return true;
+    }
+  } else {
+    // Vor dem Update begonnene Behandlungen zählen ab der Diagnose.
+    const years = age - (ill.seitBehandlung ?? ill.sinceAge);
+    const chance = ill.treated ? (def.treat?.success ?? 0) * (ill.chronisch ? 0.08 : 0.4) : ill.chronisch ? 0 : def.selbst ?? 0;
+    if (chance > 0 && rng.chance(chance)) {
+      addStat(state, 'health', 5);
+      if (def.happiness) addStat(state, 'happiness', 5);
+      log(state, ill.treated ? tr`${def.emoji} ${def.name}: Die Behandlung hat angeschlagen, du hast es überstanden.` : tr`${def.emoji} ${def.name}: von allein besser geworden. Du hast es überstanden.`, age);
+      return true;
+    }
+    if (ill.treated && !ill.chronisch && years >= CHRONISCH_NACH) {
+      ill.chronisch = true;
+      log(state, tr`${def.emoji} ${def.name}: jetzt chronisch. Ganz weg geht es wohl nicht mehr, du lernst, damit zu leben.`, age);
+    }
+  }
+  if (def.schub?.length && rng.chance(ill.treated ? 0.1 : 0.25)) {
+    addStat(state, 'health', -rng.int(2, 4));
+    addStat(state, 'happiness', -rng.int(2, 5));
+    const job = life(state).job;
+    if (job) job.performance = clamp(job.performance - rng.int(4, 10), 0, 100);
+    log(state, tr`${def.emoji} ${def.name}: ${rng.pick(def.schub)}`, age);
+  }
+  return false;
+}
+
 /** Jährlich: neue Diagnosen, Verlauf bestehender Krankheiten, Tod durch Krankheit, Sucht-Folgen. */
 export function yearHealth(state: GameState, content: LifeContent, rng: Rng, age: number) {
+  syncAkte(state, age);
+  healthYear(state, content, rng, age);
+  syncAkte(state, age);
+}
+
+function healthYear(state: GameState, content: LifeContent, rng: Rng, age: number) {
   const ch = state.character;
   const l = life(state);
   const list = illnesses(state);
@@ -121,6 +233,17 @@ export function yearHealth(state: GameState, content: LifeContent, rng: Rng, age
     if (!def) continue;
     if (def.duration && age - ill.sinceAge >= def.duration) {
       l.illnesses = illnesses(state).filter((i) => i !== ill);
+      const folge = def.folge && content.diseases.find((d) => d.id === def.folge!.id);
+      if (!folge) continue;
+      if (!illnesses(state).some((i) => i.id === folge.id) && rng.chance(def.folge!.chance * (ill.treated ? 0.5 : 1))) {
+        illnesses(state).push({ id: folge.id, sinceAge: age, treated: false });
+        applyDamage(state, folge, 1, true);
+        log(state, tr`${folge.emoji} ${def.name} überlebt, aber etwas bleibt: ${folge.name}.`, age);
+      } else log(state, tr`${def.emoji} ${def.name} überstanden. Du bist wieder auf den Beinen.`, age);
+      continue;
+    }
+    if (verlauf(state, rng, ill, def, age)) {
+      l.illnesses = illnesses(state).filter((i) => i !== ill);
       continue;
     }
     applyDamage(state, def, ill.treated ? 0.5 : 1, false);
@@ -129,7 +252,7 @@ export function yearHealth(state: GameState, content: LifeContent, rng: Rng, age
   }
 
   for (const def of content.diseases) {
-    if (list.some((i) => i.id === def.id)) continue;
+    if (def.folgeVon || illnesses(state).some((i) => i.id === def.id)) continue;
     if (!rng.chance(diseaseChance(state, content, def, body))) continue;
     illnesses(state).push({ id: def.id, sinceAge: age, treated: false });
     applyDamage(state, def, 1, true);
@@ -155,6 +278,15 @@ export function yearHealth(state: GameState, content: LifeContent, rng: Rng, age
   }
 }
 
+/** Kurzer Stand für die Anzeige, z. B. „Chronisch, gut eingestellt“. */
+export function illnessStatus(state: GameState, i: Illness & { def: DiseaseDef }): string {
+  if (istChronisch(i)) return i.treated ? tr`Chronisch, gut eingestellt` : tr`Chronisch, unbehandelt`;
+  if (!i.treated) return i.def.duration ? tr`Akut` : tr`Unbehandelt`;
+  if (i.def.duration) return tr`Auf dem Weg der Besserung`;
+  const years = state.character.age - (i.seitBehandlung ?? i.sinceAge);
+  return years > 1 ? tr`In Behandlung seit ${years} Jahren` : tr`In Behandlung`;
+}
+
 export function treatmentCost(state: GameState, base: number): number {
   const factor = world.countryId(state) === 'US' ? 12 : 1;
   // Privatarzt (advisors.ts) erkennt Krankheiten früher, die Behandlung wird günstiger.
@@ -166,7 +298,7 @@ export function treat(state: GameState, content: LifeContent, illnessId: string)
   const def = content.diseases.find((d) => d.id === illnessId);
   if (!ill || !def) throw new Error('Diese Krankheit hast du nicht.');
   if (!def.treat) return { state, success: false, text: tr`Dagegen gibt es keine wirksame Behandlung.` };
-  if (ill.treated && (def.manage || MANAGED.includes(def.id))) return { state, success: false, text: tr`Du bist schon in Behandlung.` };
+  if (ill.treated && (def.manage || def.duration)) return { state, success: false, text: tr`Du bist schon in Behandlung.` };
   const slot = `behandlung:${illnessId}`;
   if (life(state).actionsThisYear.includes(slot)) return { state, success: false, text: tr`Dieses Jahr schon versucht.` };
   const cost = treatmentCost(state, def.treat.cost);
@@ -177,10 +309,18 @@ export function treat(state: GameState, content: LifeContent, illnessId: string)
   const ok = withRng(next, (rng) => rng.chance(def.treat!.success));
   const n = illnesses(next).find((i) => i.id === illnessId)!;
   let text: string;
-  if (!ok) text = tr`${def.treat.label} hat leider nicht angeschlagen.`;
-  else if (def.manage || MANAGED.includes(def.id) || !def.chronic) {
+  if (!ok && (def.manage || def.duration)) text = tr`${def.treat.label} hat leider nicht angeschlagen.`;
+  else if (!ok) {
+    // Nicht sofort geheilt: Die Behandlung läuft weiter und kann in den nächsten Jahren noch anschlagen (verlauf).
+    if (!n.treated) n.seitBehandlung = next.character.age;
+    n.treated = true;
+    text = tr`${def.treat.label}: noch keine Heilung bei ${def.name}. Die Behandlung läuft weiter.`;
+  } else if (def.manage) {
     n.treated = true;
     text = tr`${def.treat.label}: ${def.name} ist jetzt gut eingestellt.`;
+  } else if (def.duration) {
+    n.treated = true;
+    text = tr`${def.treat.label} schlägt an. Du erholst dich gut.`;
   } else {
     life(next).illnesses = illnesses(next).filter((i) => i.id !== illnessId);
     addStat(next, 'health', 8);
@@ -257,7 +397,7 @@ export function doHealthAction(state: GameState, content: LifeContent, id: strin
         // Früh erkannt: eine unbehandelte Krankheit gilt als behandelt (halber Schaden, weniger Risiko).
         const ill = activeIllnesses(next, content).find((i) => !i.treated && i.def.treat);
         if (ill) {
-          illnesses(next).find((i) => i.id === ill.id)!.treated = true;
+          Object.assign(illnesses(next).find((i) => i.id === ill.id)!, { treated: true, seitBehandlung: next.character.age });
           return { success: true, text: tr`Früh erkannt: ${ill.def.name}. Die Behandlung beginnt sofort.` };
         }
         addStat(next, 'health', 1);

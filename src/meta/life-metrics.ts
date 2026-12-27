@@ -200,8 +200,10 @@ registerMetric('hobbyWins', (c) => (lifeOf(c.state).hobbies ?? []).reduce((s, h)
 registerMetric('hobbyYears', (c) => Math.max(0, ...(lifeOf(c.state).hobbies ?? []).map((h) => c.state.character.age - h.sinceAge)), 'years');
 registerMetric('hobbyEarnedEur', (c) => eur(c.state, (lifeOf(c.state).hobbies ?? []).reduce((s, h) => s + (h.earned ?? 0), 0)), 'eur');
 
-registerMetric('illnessesSurvived', (c) => c.mem.survived.length);
-registerMetric('illnesses', (c) => new Set([...c.mem.survived, ...c.mem.ill]).size);
+/** Bleibende Folgen (z. B. nach dem Schlaganfall) gehören zur Krankheit davor und zählen nicht extra. */
+const ownIllnesses = (c: MetaContext, ids: string[]) => ids.filter((id) => !content(c).diseases.find((d) => d.id === id)?.folgeVon);
+registerMetric('illnessesSurvived', (c) => ownIllnesses(c, c.mem.survived).length);
+registerMetric('illnesses', (c) => ownIllnesses(c, [...new Set([...c.mem.survived, ...c.mem.ill, ...(lifeOf(c.state).krankenakte ?? []).map((e) => e.id)])]).length);
 
 const js = (c: MetaContext) => lifeOf(c.state).justice;
 registerMetric('crimes', (c) => js(c)?.stats.committed ?? 0);

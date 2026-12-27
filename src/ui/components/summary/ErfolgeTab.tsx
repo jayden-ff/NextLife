@@ -18,6 +18,7 @@ const NUMBERS: [string, string, string, string][] = [
   ['countries', '🌍', tr`Heimatland`, tr`Heimatländer`],
   ['hobbiesTried', '🎨', tr`Hobby`, tr`Hobbys`],
   ['hobbyWins', '🏅', tr`Wettbewerb gewonnen`, tr`Wettbewerbe gewonnen`],
+  ['illnesses', '🌡️', tr`Krankheit durchgemacht`, tr`Krankheiten durchgemacht`],
   ['illnessesSurvived', '🩺', tr`Krankheit überstanden`, tr`Krankheiten überstanden`],
   ['sportTitles', '🏆', tr`Titel im Sport`, tr`Titel im Sport`],
   ['sportCaps', '⚽', tr`Länderspiel`, tr`Länderspiele`],

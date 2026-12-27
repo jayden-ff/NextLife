@@ -122,11 +122,11 @@ export function ageUp(state: GameState, catalog: EventCatalog): TurnResult {
   ch.age += 1;
   naturalDrift(ch, rng);
 
-  if (ch.stats.health <= 0) kill(ch, tr`gesundheitliche Gründe`);
+  if (ch.stats.health <= 0) kill(ch, catalog.deathCause?.(next) ?? tr`gesundheitliche Gründe`);
   else if (ch.age >= MAX_AGE) kill(ch, tr`Altersschwäche`);
   else {
     const chance = deathChance(ch.age, ch.stats.health);
-    if (rng.chance(catalog.mortality?.(next, chance) ?? chance)) kill(ch, tr`natürliche Ursachen`);
+    if (rng.chance(catalog.mortality?.(next, chance) ?? chance)) kill(ch, catalog.deathCause?.(next) ?? tr`natürliche Ursachen`);
   }
 
   let event: GameEvent | null = null;

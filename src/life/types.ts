@@ -215,6 +215,8 @@ export interface LifeData {
   /** Zähler für Ereignisse, z. B. ruf, sucht, karma. */
   vars?: Record<string, number>;
   illnesses?: import('./health').Illness[];
+  /** Alle Krankheiten des Lebens, auch überstandene (health.ts). */
+  krankenakte?: import('./health').AkteEintrag[];
   hobbies?: import('./hobbies').Hobby[];
   assets?: import('./assets').Assets;
   /** Offene Jobangebote (career.ts). */
