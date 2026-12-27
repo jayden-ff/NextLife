@@ -101,7 +101,7 @@
    "choices": [
     {"label":"Mit dem Angebot zum Chef gehen","outcomes":[{"chance":2,"text":"Dein Chef legt nach, um dich zu halten.","effects":{"salaryPercent":8,"stats":{"happiness":3}}},{"text":"Dein Chef wünscht dir viel Erfolg bei der Konkurrenz. Autsch.","effects":{"fire":true,"stats":{"happiness":-4}}}]},
     {"label":"Höflich ablehnen","outcomes":[{"text":"Du bleibst. Loyalität ist auch was wert.","effects":{"jobPerformance":2}}]},
-    {"label":"Wechseln","outcomes":[{"text":"Neuer Schreibtisch, neues Team, mehr Geld.","effects":{"salaryPercent":15,"jobPerformance":-10,"stats":{"happiness":4}}}]}
+    {"label":"Wechseln","outcomes":[{"text":"Neuer Schreibtisch, neues Team, mehr Geld.","effects":{"wechsel":15}}]}
    ]
   },
   {

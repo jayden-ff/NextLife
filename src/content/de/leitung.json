@@ -1,0 +1,416 @@
+{
+ "version": 1,
+ "titel": [
+  {
+   "id": "standard",
+   "jobs": [],
+   "sectors": [],
+   "stufen": [
+    "Bereichsleitung",
+    "Direktor/in",
+    "Geschäftsführer/in"
+   ]
+  },
+  {
+   "id": "eigen",
+   "jobs": [
+    "kosmetik",
+    "bestattung",
+    "detektei",
+    "architektur",
+    "zahnmedizin",
+    "apotheke",
+    "psychotherapie",
+    "elektro",
+    "friseur",
+    "tischler",
+    "baeckerei",
+    "tattoo",
+    "steuer",
+    "anwalt",
+    "fotografie",
+    "tierbetreuung",
+    "tierarzt",
+    "fahrschule",
+    "nachhilfeschule",
+    "immobilien",
+    "clown",
+    "tankstelle",
+    "notariat",
+    "dach",
+    "sanitaer",
+    "gaertnerei",
+    "barista",
+    "kueche"
+   ],
+   "sectors": [],
+   "stufen": [
+    "Inhaber/in mit zwei Standorten",
+    "Inhaber/in mit fünf Standorten",
+    "Inhaber/in einer regionalen Marke"
+   ]
+  },
+  {
+   "id": "spitze",
+   "jobs": [
+    "software",
+    "controlling",
+    "security",
+    "ibanking"
+   ],
+   "sectors": [],
+   "stufen": [
+    "Mitglied der Konzernleitung",
+    "Vize-Vorstandsvorsitz",
+    "Vorstandsvorsitz"
+   ]
+  },
+  {
+   "id": "kanzlei",
+   "jobs": [
+    "kanzlei",
+    "beratung"
+   ],
+   "sectors": [],
+   "stufen": [
+    "Standortleitung",
+    "Geschäftsführende/r Partner/in",
+    "Weltweite Leitung"
+   ]
+  },
+  {
+   "id": "klinik",
+   "jobs": [
+    "medizin",
+    "pflege",
+    "rettung",
+    "praxis"
+   ],
+   "sectors": [],
+   "stufen": [
+    "Zentrumsleitung",
+    "Klinikdirektion",
+    "Vorstand im Klinikverbund"
+   ]
+  },
+  {
+   "id": "amt",
+   "jobs": [],
+   "sectors": [
+    "staat",
+    "sozial",
+    "bildung"
+   ],
+   "stufen": [
+    "Leitung mehrerer Dienststellen",
+    "Regionaldirektion",
+    "Landesleitung"
+   ]
+  },
+  {
+   "id": "forschung",
+   "jobs": [],
+   "sectors": [
+    "forschung"
+   ],
+   "stufen": [
+    "Institutsleitung",
+    "Wissenschaftliche Direktion",
+    "Präsidium des Forschungsverbunds"
+   ]
+  }
+ ],
+ "lagen": [
+  {
+   "id": "aufstieg",
+   "emoji": "🪜",
+   "name": "Aus den eigenen Reihen",
+   "text": "Gestern habt ihr zusammen über die Leitung gelästert. Heute bist du die Leitung.",
+   "koennen": 0,
+   "laune": 4,
+   "chance": 0,
+   "ruf": 0.0
+  },
+  {
+   "id": "sanierung",
+   "emoji": "🧯",
+   "name": "Sanierungsfall",
+   "text": "Die Zahlen sind rot, die Zimmerpflanzen auch schon braun. Jeder Erfolg fällt hier doppelt auf.",
+   "koennen": -6,
+   "laune": -14,
+   "chance": -0.08,
+   "ruf": 0.5
+  },
+  {
+   "id": "goldgrube",
+   "emoji": "🪙",
+   "name": "Goldgrube",
+   "text": "Geld ist da, Leute auch. Nur hat seit Jahren niemand mehr etwas gewagt.",
+   "koennen": 8,
+   "laune": 4,
+   "chance": 0.08,
+   "ruf": -0.25
+  },
+  {
+   "id": "zerstritten",
+   "emoji": "🌩️",
+   "name": "Zerstrittenes Team",
+   "text": "Zwei Lager, zwei Kaffeemaschinen. Beide Seiten behaupten, die andere habe angefangen.",
+   "koennen": 6,
+   "laune": -20,
+   "chance": 0,
+   "ruf": 0.2
+  },
+  {
+   "id": "legende",
+   "emoji": "🖼️",
+   "name": "Im Schatten einer Legende",
+   "text": "Dein Vorgänger hängt in Öl im Flur. „Früher hätten wir das anders gemacht“, sagt das Bild. Und alle anderen auch.",
+   "koennen": 10,
+   "laune": -6,
+   "chance": 0,
+   "ruf": 0.15
+  },
+  {
+   "id": "chaos",
+   "emoji": "🌀",
+   "name": "Kreatives Chaos",
+   "text": "Es gibt keinen Plan, aber eine Rutsche. Drei Leute halten sich für deine Stellvertretung.",
+   "koennen": 2,
+   "laune": 10,
+   "chance": -0.03,
+   "ruf": 0.25
+  },
+  {
+   "id": "familie",
+   "emoji": "🍲",
+   "name": "Familienbetrieb",
+   "text": "Die Seniorchefin kennt jeden Geburtstag. Und jede Ausgabe über zwanzig Euro.",
+   "koennen": -2,
+   "laune": 14,
+   "chance": 0.03,
+   "ruf": -0.1
+  }
+ ],
+ "projekte": [
+  {
+   "id": "vier_tage",
+   "emoji": "🗓️",
+   "name": "Vier-Tage-Woche testen",
+   "jahre": 1,
+   "schwer": 1,
+   "gut": "Alle schaffen in vier Tagen mehr als vorher in fünf. Am Freitag gießt nur noch der Hausmeister.",
+   "mittel": "Die Hälfte arbeitet vier Tage, die andere Hälfte fünf und seufzt laut.",
+   "flop": "Am Donnerstagabend brennt es immer. Nach acht Monaten ist der Freitag zurück und niemand schaut dich an."
+  },
+  {
+   "id": "ausbildung",
+   "emoji": "🎓",
+   "name": "Eigene Nachwuchsschule aufbauen",
+   "jahre": 3,
+   "schwer": 1,
+   "gut": "Zwölf Neue, keiner bricht ab. Eine davon korrigiert dich im ersten Monat, zu Recht.",
+   "mittel": "Sieben von zwölf bleiben. Die anderen fünf empfehlen euch immerhin weiter.",
+   "flop": "Der Jahrgang geht geschlossen zur Konkurrenz. Ausgebildet habt ihr sie hervorragend."
+  },
+  {
+   "id": "neubau",
+   "emoji": "🏗️",
+   "name": "Neuen Standort eröffnen",
+   "jahre": 3,
+   "schwer": 3,
+   "gut": "Eröffnung bei Sonne, die Schere schneidet, das Band fällt. Im ersten Jahr schreibt der Standort Gewinn.",
+   "mittel": "Der Standort steht, nur das Dach und der Umsatz sind noch undicht.",
+   "flop": "Der Parkplatz ist fertig, das Gebäude nicht. Es wird jetzt offiziell als Parkplatz geführt."
+  },
+  {
+   "id": "papierlos",
+   "emoji": "🗄️",
+   "name": "Das Papier abschaffen",
+   "jahre": 2,
+   "schwer": 2,
+   "gut": "Der letzte Aktenschrank geht auf den Flohmarkt. Drinnen lag ein Brötchen von 2009.",
+   "mittel": "Alles ist digital. Zur Sicherheit drucken es alle aus.",
+   "flop": "Das neue System verschluckt drei Jahre Akten. Jemand hatte zum Glück heimlich Papier gehortet."
+  },
+  {
+   "id": "kunden",
+   "emoji": "🤝",
+   "name": "Den größten Auftrag der Region holen",
+   "jahre": 1,
+   "schwer": 3,
+   "gut": "Der Vertrag ist unterschrieben, auf einer Serviette, notariell beglaubigt.",
+   "mittel": "Ihr bekommt den halben Auftrag. Die andere Hälfte macht jemand, den du nicht grüßt.",
+   "flop": "Ihr werdet Zweite. Es gibt keinen Preis für Zweite, nur eine sehr freundliche Mail."
+  },
+  {
+   "id": "aufraeumen",
+   "emoji": "🧹",
+   "name": "Unsinnige Regeln streichen",
+   "jahre": 1,
+   "schwer": 1,
+   "gut": "41 Regeln weg, darunter die mit dem Formular für Formulare. Man klatscht im Treppenhaus.",
+   "mittel": "Du streichst neun Regeln. Für das Streichen gibt es jetzt eine Regel.",
+   "flop": "Eine der Regeln war doch wichtig. Der Aufzug fährt jetzt nur noch nach oben."
+  },
+  {
+   "id": "ausland",
+   "emoji": "🌍",
+   "name": "Ins Ausland gehen",
+   "jahre": 3,
+   "schwer": 3,
+   "gut": "Die erste Niederlassung im Ausland läuft. Du kannst jetzt in vier Sprachen „bis Freitag“ sagen.",
+   "mittel": "Im Ausland kennt man euch jetzt. Kaufen will man noch nicht.",
+   "flop": "Euer Name bedeutet dort leider etwas sehr Unhöfliches. Der Rückzug dauert eine Woche."
+  },
+  {
+   "id": "klima",
+   "emoji": "🌱",
+   "name": "Klimaneutral werden",
+   "jahre": 3,
+   "schwer": 2,
+   "gut": "Auf dem Dach steht Solar, daneben ein Bienenvolk. Der Honig heißt wie du.",
+   "mittel": "Ihr spart die Hälfte ein. Die andere Hälfte ist der Dienstwagen, über den niemand reden will.",
+   "flop": "Eine Zeitung rechnet nach. Das Zertifikat stammt von einem Wald, den es nicht gibt."
+  },
+  {
+   "id": "ki_helfer",
+   "emoji": "🤖",
+   "name": "Einen KI-Kollegen einführen",
+   "jahre": 2,
+   "schwer": 2,
+   "gut": "Er übernimmt genau das, was alle hassten. Zu Weihnachten bekommt er eine Mütze.",
+   "mittel": "Er ist hilfsbereit, schnell und in jedem dritten Fall überzeugt falsch. Ihr stellt jemanden ein, der ihn prüft.",
+   "flop": "Er hat sich bei allen Kunden entschuldigt. Für alles. Schriftlich."
+  },
+  {
+   "id": "geheim",
+   "emoji": "🕶️",
+   "name": "Das Geheimprojekt im Keller",
+   "jahre": 2,
+   "schwer": 3,
+   "gut": "Aus dem Keller kommt etwas, das niemand bestellt hat und jetzt alle wollen.",
+   "mittel": "Es funktioniert, aber niemand kann erklären, was es tut. Es bleibt im Keller und summt.",
+   "flop": "Der Vorstand findet den Keller. Und die Rechnung für die Diskokugel."
+  },
+  {
+   "id": "ruf_retten",
+   "emoji": "📣",
+   "name": "Den ramponierten Ruf retten",
+   "jahre": 2,
+   "schwer": 2,
+   "gut": "Die Bewertungen steigen auf 4,6 Sterne. Einer gibt fünf und schreibt: „War nie da.“",
+   "mittel": "Man schimpft nicht mehr über euch. Man spricht gar nicht mehr über euch.",
+   "flop": "Der Entschuldigungsfilm wird zum Internetwitz. Du spielst darin die Hauptrolle."
+  },
+  {
+   "id": "fusion",
+   "emoji": "🧩",
+   "name": "Zwei Abteilungen verschmelzen",
+   "jahre": 2,
+   "schwer": 2,
+   "gut": "Nach einem Jahr weiß niemand mehr, wer von wo kam. Es gibt sogar ein Paar.",
+   "mittel": "Es ist jetzt eine Abteilung mit zwei Weihnachtsfeiern.",
+   "flop": "Aus zwei Abteilungen wurden drei. Niemand kann erklären, wie."
+  },
+  {
+   "id": "medizin_neu",
+   "emoji": "🩺",
+   "name": "Wartezeiten halbieren",
+   "sectors": [
+    "gesundheit"
+   ],
+   "jahre": 2,
+   "schwer": 2,
+   "gut": "Wer kommt, kommt dran. Die Zeitschriften im Wartezimmer werden zum ersten Mal nicht ausgelesen.",
+   "mittel": "Man wartet kürzer, aber an zwei Schaltern.",
+   "flop": "Alle bekommen einen Termin am selben Dienstag."
+  },
+  {
+   "id": "produkt_neu",
+   "emoji": "🚀",
+   "name": "Das große neue Produkt",
+   "sectors": [
+    "it",
+    "medien",
+    "industrie",
+    "handel",
+    "finanzen"
+   ],
+   "jahre": 2,
+   "schwer": 3,
+   "gut": "Am ersten Tag bricht der Server unter der Nachfrage zusammen. Es ist der schönste Ausfall deines Lebens.",
+   "mittel": "Solide Zahlen, höfliche Presse. Deine Mutter hat drei gekauft.",
+   "flop": "Die Fachpresse nennt es „mutig“. Das Lager ist noch sehr voll."
+  },
+  {
+   "id": "modellschule",
+   "emoji": "🏫",
+   "name": "Alles anders machen als bisher",
+   "sectors": [
+    "bildung",
+    "sozial",
+    "staat",
+    "forschung"
+   ],
+   "jahre": 3,
+   "schwer": 2,
+   "gut": "Delegationen reisen an, um sich das anzusehen. Ihr müsst den Alltag jetzt zweimal täglich vorführen.",
+   "mittel": "Ein Gutachten lobt den Ansatz auf 80 Seiten und empfiehlt ein weiteres Gutachten.",
+   "flop": "Das Ministerium stoppt den Versuch, bevor es ihn verstanden hat."
+  },
+  {
+   "id": "speisekarte",
+   "emoji": "⭐",
+   "name": "Den Kritikerpreis holen",
+   "sectors": [
+    "gastro",
+    "dienstleistung",
+    "unterhaltung",
+    "kultur",
+    "natur"
+   ],
+   "jahre": 2,
+   "schwer": 2,
+   "gut": "Der Preis hängt am Eingang, leicht schief, damit es nicht eitel wirkt.",
+   "mittel": "Lobende Erwähnung. Ihr rahmt sie trotzdem, sehr groß.",
+   "flop": "Der Kritiker kommt am schlimmsten Tag des Jahres. Er beschreibt ihn auf zwei Seiten."
+  },
+  {
+   "id": "rekordbau",
+   "emoji": "📐",
+   "name": "Zwei Monate früher fertig sein",
+   "sectors": [
+    "bau",
+    "handwerk",
+    "logistik",
+    "immobilien",
+    "luftfahrt",
+    "recht",
+    "beratung",
+    "sport"
+   ],
+   "jahre": 1,
+   "schwer": 2,
+   "gut": "Ihr seid zehn Wochen zu früh fertig. Der Kunde ist noch im Urlaub.",
+   "mittel": "Pünktlich. In dieser Branche gilt das als Wunder.",
+   "flop": "Vier Monate zu spät, dafür in der falschen Farbe."
+  }
+ ],
+ "macken": [
+  "Kommt mit dem Einrad",
+  "Antwortet nur in Tabellen",
+  "Weiß alles, sagt es zu spät",
+  "Lacht vor schlechten Nachrichten",
+  "Hat für jeden Notfall einen Kuchen",
+  "Kündigt jeden Montag, bleibt jeden Dienstag",
+  "Führt Buch über gestohlene Joghurts",
+  "Nennt alle „Chef“, außer dich",
+  "Arbeitet nachts und schwört, es sei Tag",
+  "Spricht mit dem Drucker, mit Erfolg",
+  "War einmal kurz berühmt in Belgien",
+  "Sieht Fehler, bevor sie passieren",
+  "Trägt immer Wanderschuhe, wandert nie",
+  "Will deinen Posten und sagt es offen"
+ ]
+}
