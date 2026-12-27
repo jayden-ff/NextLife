@@ -21,6 +21,7 @@ export * from './insel-heim';
 export * from './ziele';
 export * from './haustiere';
 export * from './familie';
+export * from './ehekrise';
 export * from './klasse';
 export * from './schicksal';
 export * from './kinder';
