@@ -4,7 +4,7 @@
 Jede Person hat Rolle, Alter und Bindung 0 bis 100, die ohne Pflege sinkt. Neue Personen nur über `addPerson` (Vorname passend zum Land, nie doppelt). `Person.estate` ist bekanntes Vermögen für das Erbe, `otherParentId` der andere Elternteil.
 Aktionen aus anderen Modulen: `registerInteractions` (`untat.ts`, `nacht.ts`), mit `dark: true` hinter „Hinterhältig“, `chance` wird angezeigt.
 Nachtleben (`nacht.ts`, `nacht.json`, ab 18): Szene `nacht` einmal im Jahr, intime Aktionen mit Partner, Ex und Bekannten. Wer vergeben ist, riskiert das Flag `affaere`. Flags `wilde_nacht`, `peinlich_tattoo`.
-Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Freunde, Kinder, Hobbys, Rücklagen, Stress, Gesundheit).
+Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Freunde, Kinder, Hobbys, Rücklagen, Stress, Gesundheit). Darunter steigt es jährlich, darüber verblasst es (15 % des Abstands). Gewinne bei Glück und Intelligenz bremst `changeStat` (`core/effects.ts`) ab 60 zunehmend, Verluste zählen voll. Werte der Spielfigur deshalb nur über `addStat` oder Effekte ändern.
 
 ## Schulklasse (`klasse.ts`, `klasse.json`, `events-klasse`, `events-klassevonfrueher`)
 Ab der Einschulung acht feste Mitschüler (zwei je Clique, jeder mit Typ) und Lehrkräfte. Sie liegen in `life.klasse.list`, nicht im Bekanntenkreis; `joinCircle` holt sie bei Freundschaft oder Beziehung nach `people.list`, `Person.schule` bleibt. Der Jahreslauf besetzt Rivale (ab 8) und Schwarm (ab 12), mischt beim Schulwechsel zwei Plätze neu und gibt beim Abschluss jedem einen Beruf (`spaeter`). Schulfreunde aus `yearPeople` und `addPerson` kommen zuerst aus der Klasse.
