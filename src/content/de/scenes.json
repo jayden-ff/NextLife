@@ -159,7 +159,7 @@
      "id": "m_luecke",
      "group": "motivation",
      "text": "„Hier ist eine Lücke im Lebenslauf. Was war da los?“",
-     "when": {"minAge":22},
+     "when": {"minAge":22,"jobluecke":true},
      "choices": [
       {"label":"„Weltreise. Ich habe viel über mich gelernt.“","check":{"stat":"happiness","min":45},"pass":2,"fail":-1,"reply":"„Spannend! Wo waren Sie?“ Ihr plaudert über Thailand.","replyFail":"„Aha. Und davor? Und danach?“"},
       {"label":"„Ich habe mich um meine Familie gekümmert.“","score":2,"reply":"„Das verdient Respekt.“"},
@@ -567,7 +567,7 @@
      "id": "f_ex",
      "group": "funny",
      "text": "Im Auswahlteam sitzt ausgerechnet deine erste große Liebe aus der Schulzeit.",
-     "when": {"minAge":22},
+     "when": {"minAge":22,"flags":["hatte_erste_liebe"]},
      "choices": [
       {"label":"Professionell bleiben, als wäre nichts","check":{"stat":"happiness","min":45},"pass":2,"fail":0,"reply":"Souverän. Niemand merkt etwas.","replyFail":"Du stotterst bei deinem eigenen Namen."},
       {"label":"„Na, lange nicht gesehen!“","chance":0.5,"pass":3,"fail":-2,"reply":"Ihr lacht beide. Das Eis ist gebrochen.","replyFail":"Die Erinnerungen sind wohl nicht so schön wie deine."},
@@ -1551,6 +1551,7 @@
      "id": "d_katze",
      "group": "gespraech",
      "text": "{name} zeigt dir begeistert Fotos {s:ihrer|seiner} drei Katzen. Du bist allergisch.",
+     "when": {"nieTier":"katze"},
      "choices": [
       {"label":"Ehrlich sein","score":1,"reply":"„Schade! Aber gut zu wissen.“"},
       {"label":"„Ich liebe Katzen!“","chance":0.5,"pass":2,"fail":-2,"reply":"Fürs Erste klappt es.","replyFail":"Du niest schon beim Foto. Aufgeflogen."},
@@ -2043,7 +2044,7 @@
      "id": "d_ex2",
      "group": "moment",
      "text": "{name} fragt ganz direkt: „Warum ist deine letzte Beziehung zerbrochen?“",
-     "when": {"minAge":20},
+     "when": {"minAge":20,"hatEx":true},
      "choices": [
       {"label":"Ehrlich und fair antworten","score":3,"reply":"{name} schätzt die Reife."},
       {"label":"Über den/die Ex lästern","score":-3,"reply":"Rote Flagge. {name} notiert innerlich."},

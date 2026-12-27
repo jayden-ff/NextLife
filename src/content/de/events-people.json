@@ -6,7 +6,7 @@
    "title": "Laute Stimmen",
    "text": "Deine Eltern streiten sich nachts in der Küche. Du hörst jedes Wort.",
    "emoji": "🌙",
-   "conditions": {"minAge":4,"maxAge":16,"hasRole":["mutter"],"flagsNone":["eltern_getrennt"]},
+   "conditions": {"minAge":4,"maxAge":16,"hasRole":["mutter"],"flagsNone":["eltern_getrennt"],"eltern":2},
    "cooldown": 4,
    "choices": [
     {"label":"Dazwischengehen","outcomes":[{"text":"Sie hören sofort auf und nehmen dich in den Arm.","effects":{"stats":{"happiness":-2}}},{"text":"Du wirst zurück ins Bett geschickt.","effects":{"stats":{"happiness":-4}}}]},
@@ -15,7 +15,7 @@
     {"label":"Mit Oma oder Opa darüber reden","outcomes":[{"text":"Sie erzählen dir, dass sich deine Eltern schon immer gestritten und wieder vertragen haben.","effects":{"stats":{"happiness":3}}}]}
    ]
   },
-  {"id":"eltern_trennung","title":"Trennung der Eltern","text":"Deine Eltern erklären dir am Küchentisch, dass sie sich trennen.","emoji":"💔","conditions":{"minAge":3,"maxAge":17,"hasRole":["vater"],"flagsNone":["eltern_getrennt"]},"weight":0.4,"once":true,"choices":[{"label":"Still zuhören","outcomes":[{"text":"Ab jetzt hast du zwei Kinderzimmer.","effects":{"stats":{"happiness":-12},"setFlags":["eltern_getrennt"]}}]}]},
+  {"id":"eltern_trennung","title":"Trennung der Eltern","text":"Deine Eltern erklären dir am Küchentisch, dass sie sich trennen.","emoji":"💔","conditions":{"minAge":3,"maxAge":17,"hasRole":["vater"],"flagsNone":["eltern_getrennt"],"eltern":2},"weight":0.4,"once":true,"choices":[{"label":"Still zuhören","outcomes":[{"text":"Ab jetzt hast du zwei Kinderzimmer.","effects":{"stats":{"happiness":-12},"setFlags":["eltern_getrennt"]}}]}]},
   {
    "id": "geschwister_streit",
    "title": "Geschwisterkrieg",
@@ -45,7 +45,7 @@
    "title": "Die Klassenfahrt",
    "text": "Die Klasse fährt nach London. Deine Eltern können es sich nicht leisten.",
    "emoji": "🎒",
-   "conditions": {"minAge":12,"maxAge":16,"inSchool":true,"familyWealth":["arm"]},
+   "conditions": {"minAge":12,"maxAge":16,"inSchool":true,"familyWealth":["arm"],"eltern":1},
    "once": true,
    "choices": [
     {"label":"Förderverein fragen","outcomes":[{"chance":2,"text":"Der Förderverein übernimmt die Kosten. Du fährst mit!","effects":{"stats":{"happiness":8}}},{"text":"Du bleibst zu Hause.","effects":{"stats":{"happiness":-8}}}]},
@@ -59,7 +59,7 @@
    "title": "Internat?",
    "text": "Deine Eltern überlegen, dich auf ein teures Internat in der Schweiz zu schicken.",
    "emoji": "🏰",
-   "conditions": {"minAge":11,"maxAge":14,"familyWealth":["reich","wohlhabend"],"inSchool":true},
+   "conditions": {"minAge":11,"maxAge":14,"familyWealth":["reich","wohlhabend"],"inSchool":true,"eltern":1},
    "once": true,
    "choices": [
     {"label":"Hingehen","outcomes":[{"text":"Strenge Regeln, aber du lernst viel und knüpfst Kontakte.","effects":{"grades":10,"stats":{"smarts":4,"happiness":-2},"setFlags":["internat"],"addPerson":{"role":"freund","origin":"schule","ageRange":[0,1]}}}]},
@@ -72,7 +72,7 @@
    "title": "Mathe-Nachhilfe",
    "text": "Deine Noten in Mathe sind schlecht. Deine Eltern bieten dir Nachhilfe an.",
    "emoji": "🧮",
-   "conditions": {"minAge":10,"maxAge":17,"inSchool":true,"familyWealth":["mittel","wohlhabend","reich"]},
+   "conditions": {"minAge":10,"maxAge":17,"inSchool":true,"familyWealth":["mittel","wohlhabend","reich"],"eltern":1},
    "cooldown": 3,
    "choices": [
     {"label":"Annehmen","outcomes":[{"text":"Zwei Stunden die Woche. Es hilft.","effects":{"grades":7,"stats":{"smarts":2,"happiness":-1}}}]},
@@ -524,7 +524,7 @@
    "title": "Wasserschaden",
    "text": "Die Waschmaschine über dir ist ausgelaufen. Dein Wohnzimmer steht unter Wasser.",
    "emoji": "💧",
-   "conditions": {"minAge":20},
+   "conditions": {"minAge":20,"wohnt":["miete","wohnung"]},
    "weight": 0.5,
    "cooldown": 15,
    "choices": [

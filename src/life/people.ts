@@ -476,6 +476,8 @@ export interface SubjectSpec {
   klasse?: string | string[];
   /** Jemand aus der Gruppe auf der Insel (insel.ts): true, "feind", "freund", "flirt", "leben", "partner", "ex", "chef", "drueben" oder ein Typ. */
   insel?: string | boolean;
+  /** Anderer Elternteil eines minderjährigen Kindes, das nicht bei dieser Person lebt. */
+  unterhalt?: boolean;
   /** Nur Kinder und Enkel: Zug, Weg, Zwilling … (KidSpec in kinder.ts). */
   kid?: unknown;
 }
@@ -520,7 +522,8 @@ export function makeSubjectResolver(content: LifeContent) {
       if (pAge < 0 || p.spieler) return false;
       const roleOk = roles.length === 0 || roles.includes(p.role) || (wantPartner && p.role === 'ehepartner');
       return roleOk && (spec.minBond === undefined || p.bond >= spec.minBond) && (spec.maxBond === undefined || p.bond <= spec.maxBond) &&
-        (spec.minAge === undefined || pAge >= spec.minAge) && (spec.maxAge === undefined || pAge <= spec.maxAge) && (spec.kid === undefined || kidMatcher(state, p, spec.kid));
+        (spec.minAge === undefined || pAge >= spec.minAge) && (spec.maxAge === undefined || pAge <= spec.maxAge) && (spec.kid === undefined || kidMatcher(state, p, spec.kid)) &&
+        (!spec.unterhalt || living(state, 'kind').some((k) => k.otherParentId === p.id && k.custody !== 'ex' && personAge(state, k) >= 0 && personAge(state, k) < 18));
     });
     return list.length ? rng.pick(list).id : null;
   };

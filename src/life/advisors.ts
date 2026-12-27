@@ -3,11 +3,13 @@ import advisorDataRaw from '../content/de/advisors.json';
 import { assets, investmentDef } from './assets';
 import { book, registerCostFactor, registerHouseholdCost, registerTaxRelief } from './hooks';
 import { justice, justiceRule } from './justice';
+import { market } from './market';
 import { registerPrompt, registerPromptAdvice, type MarketPrompt, type PromptOption } from './prompts';
 import { percent } from './random';
 import { registerSceneExtras, registerSceneOpen, type SceneChoiceDef, type SceneKind, type SceneState } from './scenes';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag } from './util';
+import { klagePasst } from './vorgeschichte';
 import { world } from './world';
 import { localize, tr } from '../i18n';
 
@@ -47,7 +49,7 @@ export interface AdvisorDef {
   health?: number[];
 }
 
-const DATA = localize(advisorDataRaw) as unknown as { advisors: AdvisorDef[]; lawsuits: { text: string; min: number; max: number }[] };
+const DATA = localize(advisorDataRaw) as unknown as { advisors: AdvisorDef[]; lawsuits: { text: string; min: number; max: number; braucht?: string }[] };
 export const ADVISORS: AdvisorDef[] = DATA.advisors;
 export const MAX_TIER = 3;
 
@@ -463,7 +465,12 @@ registerPrompt({
   cooldown: 7,
   weight: (s) => (s.character.age >= 20 ? 0.35 + (hasBusiness(s) ? 0.3 : 0) + (assets(s).homes.length ? 0.15 : 0) : 0),
   make: (s, _c, rng) => {
-    const suit = rng.pick(DATA.lawsuits);
+    // Nur Klagen, zu denen es eine Vorgeschichte gibt, und zuerst die noch nicht erlebten.
+    const counts = (market(s).promptCounts ??= {});
+    const moeglich = DATA.lawsuits.filter((x) => klagePasst(s, x.braucht));
+    const neu = moeglich.filter((x) => !counts[`klage:${DATA.lawsuits.indexOf(x)}`]);
+    const suit = rng.pick(neu.length ? neu : moeglich);
+    counts[`klage:${DATA.lawsuits.indexOf(suit)}`] = 1;
     const claim = roundNice(world.localPrice(s, rng.int(suit.min, suit.max)));
     const h = hiredAdvisor(s, 'anwalt');
     const fee = roundNice(world.localPrice(s, 2500 * lawyerCostFactor(s)));

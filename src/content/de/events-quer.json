@@ -293,7 +293,7 @@
    "emoji": "📝",
    "conditions": {"minAge":22,"job":["schule","nachhilfeschule","fahrschule","musikschule"]},
    "choices": [
-    {"label":"Bei der Note bleiben","outcomes":[{"chance":2,"text":"Lange Stille. Dann öffnet {name} den Kasten. Es ist eine Geige. „Endlich jemand, der ihn ernst nimmt.“","effects":{"stats":{"happiness":9},"jobPerformance":8,"vars":{"herz":1},"setFlags":["gefallen_gut"]}},{"text":"Am nächsten Morgen hat dein Auto keine Reifen mehr. Aber es steht ordentlich auf vier Mathebüchern.","effects":{"stats":{"happiness":-6},"moneyLocal":-900,"jobPerformance":5}}]},
+    {"label":"Bei der Note bleiben","conditions":{"auto":true},"outcomes":[{"chance":2,"text":"Lange Stille. Dann öffnet {name} den Kasten. Es ist eine Geige. „Endlich jemand, der ihn ernst nimmt.“","effects":{"stats":{"happiness":9},"jobPerformance":8,"vars":{"herz":1},"setFlags":["gefallen_gut"]}},{"text":"Am nächsten Morgen hat dein Auto keine Reifen mehr. Aber es steht ordentlich auf vier Mathebüchern.","effects":{"stats":{"happiness":-6},"moneyLocal":-900,"jobPerformance":5}}]},
     {"label":"Kostenlose Nachhilfe anbieten, zweimal die Woche","outcomes":[{"text":"Emil ist gar nicht dumm, er ist nur müde. Er muss nachts Schmiere stehen. Ihr ändert zusammen den Dienstplan.","effects":{"stats":{"happiness":8},"vars":{"herz":2},"underworld":3,"followUp":{"event":"quer_klassenbester","inYears":[8,14]}}}]},
     {
      "label": "Aus der Fünf eine Zwei machen",

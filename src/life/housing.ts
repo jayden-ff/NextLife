@@ -108,6 +108,11 @@ export interface HousingData {
   arrears: number;
   /** Später auftretende Mängel (Pfusch). */
   pending: { atAge: number; uid: string }[];
+  /** Mietwohnung beim letzten Jahreswechsel und Alter beim letzten Auszug aus einer (vorgeschichte.ts). */
+  miete?: string | null;
+  mieteBis?: number;
+  /** Zuletzt beauftragter Betrieb: Id der Renovierung und Alter. */
+  handwerker?: { was: string; age: number };
 }
 
 // ---------------------------------------------------------------------------
@@ -796,6 +801,7 @@ export function renovate(state: GameState, uid: string, renoId: string, contract
     h.price = (h.price ?? h.value) + cost;
     h.renovations ??= {};
     h.renovations[def.id] = age;
+    if (contractorId !== 'selbst') hd.handwerker = { was: def.id, age };
     const f = good ? 1 : 0.35;
     h.condition = clamp(Math.round((h.condition ?? 70) + q.conditionGain * (good ? 1 : 0.4)), 0, 100);
     h.value += Math.round(q.valueGain * f);
