@@ -3,7 +3,7 @@
   {
    "id": "staat_bauamt",
    "title": "Drei Zentimeter zu hoch",
-   "text": "Das Bauamt hat den Zaun an deinem Kleingarten gemessen: drei Zentimeter zu hoch. Abriss bis Freitag oder {€800} Strafe. Der Beamte steht noch da, einen Fuß auf deiner Seite.",
+   "text": "Seit dem Frühjahr pachtest du einen Kleingarten. Jetzt hat das Bauamt den Zaun gemessen: drei Zentimeter zu hoch. Abriss bis Freitag oder {€800} Strafe. Der Beamte steht noch da, einen Fuß auf deiner Seite.",
    "emoji": "📏",
    "conditions": {"minAge":24,"maxAge":72,"staat":false,"flagsNone":["inHaft"]},
    "weight": 2,

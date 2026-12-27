@@ -94,6 +94,7 @@ export function SelfTab({ game }: { game: Game }) {
                         {tr`Können`} {h.skill}{next ? tr` · nächste Stufe „${next.name}“ ab ${next.min}` : ''}
                         {h.lastIncome ? tr` · zuletzt ${formatMoney(h.lastIncome, state)} verdient` : ''}
                         {h.wins ? tr` · ${h.wins}× gewonnen` : ''}
+                        {comp?.eligible ? ` · ${comp.def.compete!.label} ${comp.ligaName}: ${comp.fee > 0 ? tr`Startgeld ${formatMoney(comp.fee, state)}, ` : ''}${tr`Preis ${formatMoney(comp.prize, state)}`}` : ''}
                       </span>
                       <div className="bond" aria-hidden="true"><span style={{ transform: `scaleX(${hobbyProgress(h.skill)})` }} /></div>
                       <span className="muted small hobby-perks">{perks.join(' · ')}</span>
@@ -130,7 +131,7 @@ export function SelfTab({ game }: { game: Game }) {
               <button type="button" className="btn btn-ghost" onClick={() => setShowHobbies(true)}>{tr`➕ Neues Hobby (${available.length} zur Auswahl)`}</button>
             )
           )}
-          <p className="muted small">{tr`Wer übt, steigt auf: Ab „Fortgeschritten“ gibt es Wettbewerbe und Kontakte, ab „Könner“ Nebeneinkommen. Ungeübt verlernt man.`}</p>
+          <p className="muted small">{tr`Wer übt, steigt auf: Ab „Fortgeschritten“ gibt es Wettbewerbe und Kontakte, ab „Könner“ Nebeneinkommen. Jeder Sieg führt zu stärkeren Gegnern. Ungeübt verlernt man.`}</p>
         </section>
       )}
 

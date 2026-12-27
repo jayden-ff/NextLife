@@ -62,8 +62,8 @@
    "title": "Kratzer im Lichtschalter",
    "text": "Beim Umzug in die nächste Wohnung behält der alte Vermieter die Kaution ein. Begründung: „Kratzer im Lichtschalter, Geruch von Leben.“",
    "emoji": "🔑",
-   "conditions": {"minAge":19,"rents":true,"flagsNone":["inHaft"]},
-   "weight": 2.5,
+   "conditions": {"minAge":19,"flagsNone":["inHaft"],"ausgezogen":1},
+   "weight": 9,
    "cooldown": 12,
    "choices": [
     {"label":"Übergabeprotokoll und Fotos heraussuchen","outcomes":[{"chance":1,"text":"Alles da, sogar der Lichtschalter. Makellos.","effects":{"legalCase":{"kind":"kaution","secured":true}}}]},
@@ -118,8 +118,8 @@
    "title": "Fließend Wasser, überall",
    "text": "Das neue Bad ist fertig. Die Dusche geht an, wenn man das Licht einschaltet. Die Firma ist nicht mehr zu erreichen.",
    "emoji": "🔨",
-   "conditions": {"minAge":25,"money":{"min":8000},"flagsNone":["inHaft"]},
-   "weight": 2,
+   "conditions": {"minAge":25,"flagsNone":["inHaft"],"handwerker":{"jahre":2,"was":["bad","kern"]}},
+   "weight": 25,
    "cooldown": 12,
    "choices": [
     {"label":"Ein Gutachten machen lassen ({€400})","outcomes":[{"chance":1,"text":"19 Seiten Mängel, mit Farbfotos. Ein Meisterwerk, anders als das Bad.","effects":{"moneyLocal":-400,"legalCase":{"kind":"pfusch","secured":true}}}]},
@@ -163,11 +163,11 @@
    "conditions": {"minAge":20,"youngestChild":{"min":0,"max":17},"flagsNone":["inHaft"]},
    "weight": 6,
    "cooldown": 14,
-   "subject": {"role":"ex","minAge":18},
+   "subject": {"role":"ex","unterhalt":true,"minAge":18},
    "choices": [
-    {"label":"Alle Kontoauszüge abheften","outcomes":[{"chance":1,"text":"Neun Monate, neun leere Zeilen. Du hast sie gelb markiert.","effects":{"legalCase":{"kind":"unterhalt","secured":true},"bond":-5}}]},
+    {"label":"Alle Kontoauszüge abheften","outcomes":[{"text":"Neun Monate, neun leere Zeilen. Du hast sie gelb markiert.","effects":{"legalCase":{"kind":"unterhalt","secured":true},"bond":-5}}]},
     {"label":"In Ruhe reden","outcomes":[{"chance":2,"text":"{name} hat den Job verloren und sich geschämt. Ihr findet eine Lösung.","effects":{"moneyLocal":1200,"bond":8,"stats":{"happiness":3}}},{"chance":2,"text":"„Die Surfbretter sind geliehen.“","effects":{"legalCase":"unterhalt","bond":-8,"stats":{"happiness":-4}}}]},
-    {"label":"Es allein schaffen","outcomes":[{"chance":1,"text":"Du schaffst es. Müde, aber du schaffst es.","effects":{"legalCase":"unterhalt","moneyLocal":-1500,"stats":{"happiness":-3}}}]}
+    {"label":"Es allein schaffen","outcomes":[{"text":"Du schaffst es. Müde, aber du schaffst es.","effects":{"legalCase":"unterhalt","moneyLocal":-1500,"stats":{"happiness":-3}}}]}
    ]
   },
   {
@@ -215,15 +215,15 @@
   {
    "id": "recht_reitstall",
    "title": "Post vom Finanzamt",
-   "text": "Laut Finanzamt besitzt du einen Reitstall mit zwölf Angestellten. Du sollst {€2800} nachzahlen. Du hast eine Katzenallergie und kein Pferd.",
+   "text": "Laut Finanzamt besitzt du einen Reitstall mit zwölf Angestellten. Du sollst {€2800} nachzahlen. Du hast kein Pferd. Du hast nicht einmal Gummistiefel.",
    "emoji": "🐴",
    "conditions": {"minAge":20,"money":{"min":1000},"flagsNone":["inHaft"]},
    "weight": 1.2,
    "cooldown": 12,
    "choices": [
-    {"label":"Einspruch einlegen, mit allen Belegen","outcomes":[{"chance":1,"text":"Drei Ordner. Auf dem letzten steht „Beweis, dass ich kein Pferd habe“.","effects":{"moneyLocal":-2800,"legalCase":{"kind":"bescheid","secured":true,"claim":2800}}}]},
-    {"label":"Dort anrufen","outcomes":[{"chance":1,"text":"Nach 90 Minuten: „Ach, Sie sind das gar nicht.“ Erledigt.","effects":{"stats":{"happiness":4}}},{"chance":1,"text":"„Und wie heißen die Pferde?“ Das Gespräch läuft nicht gut.","effects":{"moneyLocal":-2800,"legalCase":{"kind":"bescheid","claim":2800},"stats":{"happiness":-5}}}]},
-    {"label":"Zahlen und nach den Pferden fragen","outcomes":[{"chance":1,"text":"Du bekommst eine Steuernummer für den Stall. Pferde sind nicht dabei.","effects":{"moneyLocal":-2800,"legalCase":{"kind":"bescheid","claim":2800},"stats":{"happiness":-2}}}]}
+    {"label":"Einspruch einlegen, mit allen Belegen","outcomes":[{"text":"Drei Ordner. Auf dem letzten steht „Beweis, dass ich kein Pferd habe“.","effects":{"moneyLocal":-2800,"legalCase":{"kind":"bescheid","secured":true,"claim":2800}}}]},
+    {"label":"Dort anrufen","outcomes":[{"text":"Nach 90 Minuten: „Ach, Sie sind das gar nicht.“ Erledigt.","effects":{"stats":{"happiness":4}}},{"text":"„Und wie heißen die Pferde?“ Das Gespräch läuft nicht gut.","effects":{"moneyLocal":-2800,"legalCase":{"kind":"bescheid","claim":2800},"stats":{"happiness":-5}}}]},
+    {"label":"Zahlen und nach den Pferden fragen","outcomes":[{"text":"Du bekommst eine Steuernummer für den Stall. Pferde sind nicht dabei.","effects":{"moneyLocal":-2800,"legalCase":{"kind":"bescheid","claim":2800},"stats":{"happiness":-2}}}]}
    ]
   },
   {
@@ -231,8 +231,8 @@
    "title": "Das Schlagloch",
    "text": "Das Schlagloch vor deiner Tür ist seit Jahren bekannt. Heute hat es dein Vorderrad behalten.",
    "emoji": "🕳️",
-   "conditions": {"minAge":18,"flagsAny":["fuehrerschein"],"flagsNone":["inHaft"]},
-   "weight": 1.2,
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"auto":true},
+   "weight": 1.8,
    "cooldown": 12,
    "choices": [
     {"label":"Das Loch ausmessen und fotografieren","outcomes":[{"chance":1,"text":"41 Zentimeter tief. Unten liegt noch ein anderes Rad.","effects":{"moneyLocal":-900,"legalCase":{"kind":"schlagloch","secured":true}}}]},
@@ -245,8 +245,8 @@
    "title": "Ein leises Knirschen",
    "text": "Beim Ausparken knirscht es. Am Auto nebenan ist jetzt eine Delle. Niemand schaut.",
    "emoji": "🚗",
-   "conditions": {"minAge":18,"flagsAny":["fuehrerschein"],"flagsNone":["inHaft"]},
-   "weight": 1.2,
+   "conditions": {"minAge":18,"flagsNone":["inHaft"],"auto":true},
+   "weight": 1.8,
    "cooldown": 12,
    "choices": [
     {"label":"Warten und den Schaden regeln ({€600})","outcomes":[{"chance":1,"text":"Nach 40 Minuten kommt jemand mit Eis zurück. Ihr trinkt noch einen Kaffee.","effects":{"moneyLocal":-600,"stats":{"happiness":3}}}]},

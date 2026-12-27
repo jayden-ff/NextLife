@@ -219,15 +219,15 @@
   {
    "id": "lage_feuer",
    "title": "Der Himmel ist orange",
-   "text": "Die Hügel hinter der Stadt brennen seit Tagen. Auf deinem Auto liegt Asche, und im Garten sitzt ein erschöpftes Wildtier und schaut dich an.",
+   "text": "Die Hügel hinter der Stadt brennen seit Tagen. Auf den Autos liegt Asche, und im Garten sitzt ein erschöpftes Wildtier und schaut dich an.",
    "emoji": "🔥",
    "conditions": {"weltlage":{"id":"katastrophe","first":true},"minAge":6,"country":["AU","CA","ES","AR","ZA"],"flagsNone":["inHaft"]},
    "weight": 5000,
    "cooldown": 4,
    "choices": [
-    {"label":"Wasser hinstellen und die Rettung rufen","outcomes":[{"chance":1,"text":"Es trinkt, blinzelt und schläft ein. Drei Wochen später darfst du es freilassen.","effects":{"stats":{"happiness":9},"vars":{"karma":1}}}]},
-    {"label":"Beim Löschen helfen","conditions":{"minAge":18},"outcomes":[{"chance":2,"text":"Zwölf Stunden Schaufeln. Die Linie hält, das Viertel steht noch.","effects":{"stats":{"happiness":7,"fitness":3,"health":-4},"vars":{"karma":1}}},{"chance":1,"text":"Zu viel Rauch. Du wachst mit einer Sauerstoffmaske auf.","effects":{"stats":{"health":-9,"happiness":2}}}]},
-    {"label":"Koffer packen und zu Verwandten","outcomes":[{"chance":1,"text":"Du nimmst mit: Ausweis, Fotos und aus Versehen die Fernbedienung.","effects":{"stats":{"happiness":-1}}}]}
+    {"label":"Wasser hinstellen und die Rettung rufen","outcomes":[{"text":"Es trinkt, blinzelt und schläft ein. Drei Wochen später darfst du es freilassen.","effects":{"stats":{"happiness":9},"vars":{"karma":1}}}]},
+    {"conditions":{"minAge":18},"label":"Beim Löschen helfen","outcomes":[{"chance":2,"text":"Zwölf Stunden Schaufeln. Die Linie hält, das Viertel steht noch.","effects":{"stats":{"happiness":7,"fitness":3,"health":-4},"vars":{"karma":1}}},{"text":"Zu viel Rauch. Du wachst mit einer Sauerstoffmaske auf.","effects":{"stats":{"health":-9,"happiness":2}}}]},
+    {"label":"Koffer packen und zu Verwandten","outcomes":[{"text":"Du nimmst mit: Ausweis, Fotos und aus Versehen die Fernbedienung.","effects":{"stats":{"happiness":-1}}}]}
    ]
   },
   {
@@ -806,7 +806,7 @@
   },
   {
    "id": "lage_bienen_koenigin",
-   "title": "In deinem Schuppen summt es",
+   "title": "Im Schuppen summt es",
    "text": "Du holst die Gießkanne aus dem Schuppen und erstarrst. Da summt etwas. Ein ganzes Volk, echt, lebendig, die Letzten ihrer Art vielleicht. Sie sehen dich an.",
    "emoji": "🍯",
    "conditions": {"weltlage":{"id":"bienen","first":false},"minAge":8,"flagsNone":["inHaft"]},

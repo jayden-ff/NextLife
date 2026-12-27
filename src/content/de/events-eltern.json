@@ -65,7 +65,7 @@
    "title": "Aber sag Mama nichts",
    "text": "Deine Oma drückt dir beim Abschied einen gefalteten Schein in die Hand. „Kauf dir was Schönes. Und sag deiner Mutter nichts.“",
    "emoji": "👵",
-   "conditions": {"minAge":6,"maxAge":24,"hasRole":["mutter","vater"]},
+   "conditions": {"minAge":6,"maxAge":24,"hasRole":["mutter"]},
    "weight": 2,
    "cooldown": 6,
    "choices": [
