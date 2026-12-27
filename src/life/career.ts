@@ -710,6 +710,7 @@ export function takeSideJob(state: GameState, content: LifeContent, id: string):
   if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   life(next).sideJob = { id, title: genderTitle(offer.job.title, playerGender(next)), salary: world.localWage(next, offer.job.salary), sinceAge: next.character.age };
+  life(next).sideJobsHeld = [...new Set([...(life(next).sideJobsHeld ?? []), id])];
   const text = tr`Neuer Nebenjob: ${life(next).sideJob!.title}.`;
   log(next, text);
   return { state: next, success: true, text };

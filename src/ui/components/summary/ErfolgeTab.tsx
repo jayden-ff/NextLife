@@ -11,6 +11,8 @@ import { formatPoints, RARITY_INFO } from '../meta/metaFormat';
 /** Zahlen, die am Ende gezeigt werden, wenn sie größer als null sind: Metrik (life-metrics.ts), Symbol, Einzahl, Mehrzahl. */
 const NUMBERS: [string, string, string, string][] = [
   ['jobs', '💼', tr`Beruf`, tr`Berufe`],
+  ['jobTitles', '🪪', tr`Jobtitel`, tr`Jobtitel`],
+  ['sideJobs', '🧃', tr`Nebenjob`, tr`Nebenjobs`],
   ['businesses', '🏢', tr`Firma`, tr`Firmen`],
   ['partners', '💞', tr`Beziehung`, tr`Beziehungen`],
   ['children', '👶', tr`Kind`, tr`Kinder`],
@@ -38,12 +40,14 @@ export function ErfolgeTab({ state, content }: { state: GameState; content: Life
     // Ohne Gedächtnis (sehr alte Spielstände) zählen nur Zahlen, die im Spielstand selbst stehen.
     const ctx = metaContext(state, content, peekAchievements(state)?.mem);
     const l = life(state);
-    const out = NUMBERS.map(([id, emoji, one, many]) => ({ emoji, value: Math.round(metricValue(ctx, id)), one, many }));
-    out.push({ emoji: '✈️', value: l.reisen?.length ?? 0, one: tr`Reiseland`, many: tr`Reiseländer` });
-    out.push({ emoji: '📜', value: l.law?.stats.won ?? 0, one: tr`Klage gewonnen`, many: tr`Klagen gewonnen` });
-    out.push({ emoji: '📱', value: peekFame(state)?.posts ?? 0, one: tr`Beitrag gepostet`, many: tr`Beiträge gepostet` });
-    out.push({ emoji: '🔥', value: peekFame(state)?.viral ?? 0, one: tr`Mal viral`, many: tr`Mal viral` });
-    return out.filter((x) => x.value > 0);
+    const out = NUMBERS.map(([id, emoji, one, many]) => ({ id, emoji, value: Math.round(metricValue(ctx, id)), one, many }));
+    out.push({ id: '', emoji: '✈️', value: l.reisen?.length ?? 0, one: tr`Reiseland`, many: tr`Reiseländer` });
+    out.push({ id: '', emoji: '📜', value: l.law?.stats.won ?? 0, one: tr`Klage gewonnen`, many: tr`Klagen gewonnen` });
+    out.push({ id: '', emoji: '📱', value: peekFame(state)?.posts ?? 0, one: tr`Beitrag gepostet`, many: tr`Beiträge gepostet` });
+    out.push({ id: '', emoji: '🔥', value: peekFame(state)?.viral ?? 0, one: tr`Mal viral`, many: tr`Mal viral` });
+    // Jobtitel nur zeigen, wenn es mehr sind als Berufe, sonst steht zweimal dasselbe da.
+    const jobs = metricValue(ctx, 'jobs');
+    return out.filter((x) => x.value > 0 && (x.id !== 'jobTitles' || x.value > jobs));
   }, [state, content]);
   const goals = goalViews(state, content).filter((g) => g.active || g.doneAge !== undefined);
   // Seltenste zuerst, bei gleicher Seltenheit in der Reihenfolge des Lebens.
