@@ -12,6 +12,7 @@ import { DailyBoard } from '../daily/DailyBoard';
 import { DynastyCard } from '../DynastyCard';
 import { Disc, ringsOf } from './Disc';
 import { PlayerFace } from './Header';
+import { LogbuchSheet } from './LogbuchSheet';
 import { shareDisc } from './share-disc';
 
 const SIZE = 330;
@@ -26,6 +27,7 @@ export function EndView({ game, line, onTrophies, onSettings }: { game: Game; li
   // Solange ein normales Leben wartet, endet das Leben des Tages hier.
   const d = peekDuell(state);
   const heirs = game.waiting || d ? [] : heirOptions(state);
+  const [findOpen, setFindOpen] = useState(false);
   const [heirOpen, setHeirOpen] = useState(false);
   const [scrub, setScrub] = useState<number | null>(null);
   const [shared, setShared] = useState<string | null>(null);
@@ -36,6 +38,7 @@ export function EndView({ game, line, onTrophies, onSettings }: { game: Game; li
     <div className="end">
       <div className="end-scroll">
         <div className="end-tools">
+          <button type="button" className="btn-round" onClick={() => setFindOpen(true)} aria-label={tr`Lebenslauf durchsuchen`}><Sym id="search" /></button>
           <button type="button" className="btn-round" onClick={onTrophies} aria-label={tr`Erfolge und Sammlung`}><Sym id="trophy" /></button>
           <button type="button" className="btn-round" onClick={onSettings} aria-label={tr`Einstellungen und Spielstand`}><Sym id="gear" /></button>
         </div>
@@ -70,6 +73,7 @@ export function EndView({ game, line, onTrophies, onSettings }: { game: Game; li
           { key: 'neu', label: game.waiting ? tr`Zurück zu ${game.waiting}` : t('action.newLife'), onChoose: game.restart },
         ]}
       />
+      {findOpen && <LogbuchSheet state={state} onClose={() => setFindOpen(false)} />}
       {heirOpen && heirs.length > 0 && (
         <HeirSheet
           state={state}

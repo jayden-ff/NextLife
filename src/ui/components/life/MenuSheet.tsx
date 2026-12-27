@@ -11,7 +11,7 @@ import { LifeInfo } from '../LifeInfo';
 import { Sheet } from '../Sheet';
 
 /** Steckbrief und alles, was man selten braucht: Erfolge, Einstellungen, neues Leben. */
-export function MenuSheet({ game, onClose, onTrophies, onSettings, onRestart, onDuell }: { game: Game; onClose: () => void; onTrophies: () => void; onSettings: () => void; onRestart: () => void; onDuell: () => void }) {
+export function MenuSheet({ game, onClose, onFind, onTrophies, onSettings, onRestart, onDuell }: { game: Game; onClose: () => void; onFind: () => void; onTrophies: () => void; onSettings: () => void; onRestart: () => void; onDuell: () => void }) {
   const t = useT();
   const [sure, setSure] = useState(false);
   const { character } = game.state;
@@ -30,6 +30,7 @@ export function MenuSheet({ game, onClose, onTrophies, onSettings, onRestart, on
       <LifeInfo state={game.state} content={game.content} />
       <DynastyCard state={game.state} />
       <ul className="menu">
+        {entry('search', tr`Lebenslauf durchsuchen`, onFind)}
         {entry('trophy', tr`Erfolge und Sammlung`, onTrophies, game.unseen > 0 ? tr`${game.unseen} neu` : undefined)}
         {entry('rings', tr`Leben des Tages`, () => { onClose(); game.openDaily(dailyNr()); })}
         {zuZweit
