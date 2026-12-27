@@ -9,6 +9,7 @@ import { useT } from '../../../i18n/useT';
 import { formatLocalMoney, getCity, highestQualification, qualificationName, world } from '../../../world';
 import { phaseOf, PHASES } from '../../theme';
 import { LineChart } from '../charts/LineChart';
+import { LogbuchSheet } from '../life/LogbuchSheet';
 import { entryParts } from '../life/Story';
 import { PersonFace } from '../PersonFace';
 import { TreePic } from './TreePic';
@@ -19,6 +20,7 @@ const RARE = new Map((allEvents as { id: string; weight?: number; once?: boolean
 export function Rueckblick({ state, content }: { state: GameState; content: LifeContent }) {
   const t = useT();
   const s = summarizeLife(state);
+  const [find, setFind] = useState(false);
   const health = krankenbilanz(state, content);
   const wood = useMemo(() => lifeWood(state, content), [state, content]);
   const speech = useMemo(() => eulogy(state, content), [state, content]);
@@ -67,6 +69,8 @@ export function Rueckblick({ state, content }: { state: GameState; content: Life
       <div className="chapters">
         {chapters.map((c) => <ChapterBand key={c.from} c={c} state={state} />)}
       </div>
+      <button type="button" className="btn btn-secondary chapters-find" onClick={() => setFind(true)}>{tr`Lebenslauf durchsuchen`}</button>
+      {find && <LogbuchSheet state={state} onClose={() => setFind(false)} />}
 
       {mood.values.length > 1 && (
         <>

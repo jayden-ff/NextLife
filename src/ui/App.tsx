@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { pendingChoices, type StatKey } from '../core';
 import { useGame, type Game } from '../app/useGame';
 import { beantworteDuell, duellFrage, geistRufen, geistWartet, gegner, peekDuell, weitergeben, zugVorbei, classRoleForChoice, answerBusinessPrompt, answerFamePrompt, answerMarketPrompt, answerPoliticsPrompt, answerProjectPrompt, blockedChoices, businessPrompt, chaosOf, chaosScene, chaosSeen, choiceOdds, famePrompt, isSecondEvent, jahr, life, marketPrompt, politicsPrompt, previewChoice, projectPrompt, sceneView, traitForChoice } from '../life';
@@ -28,6 +28,7 @@ import { EndView } from './components/life/EndView';
 import { Header } from './components/life/Header';
 import { MenuSheet } from './components/life/MenuSheet';
 import { StatSheet } from './components/life/StatSheet';
+import { LogbuchSheet } from './components/life/LogbuchSheet';
 import { Story } from './components/life/Story';
 import { AchievementsSheet } from './components/meta/AchievementsSheet';
 import { MetaToasts } from './components/meta/MetaToasts';
@@ -111,6 +112,8 @@ function LifeView({ game, line, onTrophies, onSettings, onDuell }: { game: Game;
   const { buds, visit, toggle, last, isBud } = usePlaces(state);
   const [stat, setStat] = useState<StatKey | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [findOpen, setFindOpen] = useState(false);
+  const find = useCallback(() => setFindOpen(true), []);
   const [scrub, setScrub] = useState<number | null>(null);
 
   const rings = useMemo(() => ringsOf(state), [state]);
@@ -198,7 +201,7 @@ function LifeView({ game, line, onTrophies, onSettings, onDuell }: { game: Game;
       <div className="life" data-mode={inArea ? 'area' : 'life'} data-buds={buds.some(Boolean) || undefined}>
         <Header state={state} compact={inArea || (blocked && !wide)} unseen={game.unseen} onStat={setStat} onMoney={() => (character.age >= 16 ? openTopic('besitz') : game.run((s) => ({ state: s, text: tr`Um dein eigenes Geld kümmerst du dich ab 16.` })))} onMenu={() => setMenuOpen(true)} />
         <div className="below">
-          {inArea ? page : <Story entries={character.log} rings={rings} agenda={agenda.slice(0, 3)} focus={scrub} onOpen={openTopic} born={jahr(game.state, 0)} stand={stand} />}
+          {inArea ? page : <Story entries={character.log} rings={rings} agenda={agenda.slice(0, 3)} focus={scrub} onOpen={openTopic} onFind={find} born={jahr(game.state, 0)} stand={stand} />}
           <Dial
             mode={blocked ? 'hidden' : inArea ? 'area' : 'life'}
             age={character.age}
@@ -244,10 +247,12 @@ function LifeView({ game, line, onTrophies, onSettings, onDuell }: { game: Game;
       </div>
       {wide && <div className="side" inert={blocked}>{page}</div>}
       {stat && <StatSheet game={game} stat={stat} onStat={setStat} onClose={() => setStat(null)} />}
+      {findOpen && <LogbuchSheet state={state} onClose={() => setFindOpen(false)} />}
       {menuOpen && (
         <MenuSheet
           game={game}
           onClose={() => setMenuOpen(false)}
+          onFind={() => { setMenuOpen(false); setFindOpen(true); }}
           onTrophies={() => { setMenuOpen(false); onTrophies(); }}
           onSettings={() => { setMenuOpen(false); onSettings(); }}
           onRestart={() => { setMenuOpen(false); game.restart(); }}

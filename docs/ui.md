@@ -72,6 +72,10 @@ Teures (Simulationen, Chancen) nie beim Öffnen einer Ansicht für alle Zeilen r
 - **Firmen**: `businessRecordOf` (business.ts) hebt Geschäftsjahre, Investoren und Schlüsselpersonen auf. Besonderes als fertiger Satz in `highlights` erscheint von selbst bei der Firma.
 - **Geld**: `lifeLedger` addiert die Jahresbilanzen des ganzen Lebens (`foldLedger` in finance.ts), Beschriftung über `lineInfo`.
 
+## Lebenslauf durchsuchen
+
+`ui/logbuch.ts` (Suche, Themen, Text zum Sichern) und `components/life/LogbuchSheet.tsx`. Zu öffnen über das Menü, über die Lupe beim Zurückblättern und am Lebensende. Ein neues Thema ist eine Zeile in `FILTER` und eine in `THEMA` (Wörter in beiden Sprachen, nur für die Anzeige). „Ohne Alltag“ blendet Einträge ohne Ereignis aus, die in einem Leben mindestens viermal gleich vorkommen. Gesichert wird, was gerade gefiltert ist, immer in voller Länge.
+
 ## Name und Pflichtangaben
 Der Name steht in `src/app/brand.ts`, dazu in `index.html`, `public/manifest.webmanifest` und `public/datenschutz.html`. Speicherschlüssel behalten alte Namen. Datenschutz, Kontakt und Lizenzen stehen in den Einstellungen, die öffentliche Seite für die Stores ist `public/datenschutz.html`. Neue Abhängigkeiten in `public/lizenzen.txt` ergänzen. Der Service Worker zeigt die gespeicherte App auch dann, wenn die Adresse 404 liefert.
 

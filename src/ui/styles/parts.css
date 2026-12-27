@@ -520,3 +520,24 @@ a.btn { display: inline-flex; align-items: center; justify-content: center; colo
 .meter-gesicht { position: relative; display: flex; align-items: center; gap: 14px; margin: 0; padding: 7px 0; min-height: 60px; }
 .meter-gesicht > .job-info { flex: 1; position: static; }
 .meter-gesicht > .person-face, .meter-gesicht .muted { position: relative; z-index: 1; }
+
+/* --- Lebenslauf durchsuchen: Suche und Filter stehen fest, darunter rollt die Liste --- */
+.sheet.logbuch { height: 100%; }
+.logbuch > .sheet-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.logbuch-kopf { flex: none; padding: 4px var(--side) 8px; }
+.logbuch-kopf .input::placeholder { color: var(--muted); opacity: 1; }
+.logbuch-filter { display: flex; gap: 8px; margin: 10px calc(-1 * var(--side)) 0; padding: 0 var(--side); overflow-x: auto; scrollbar-width: none; }
+.logbuch-filter::-webkit-scrollbar { display: none; }
+.logbuch-filter .chip { flex: none; }
+.logbuch-stand { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; color: var(--muted); }
+.logbuch-stand button { min-height: 44px; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.logbuch-stand button:disabled { opacity: 0.45; }
+.logbuch-liste { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(26px + var(--safe-bottom)); }
+.logbuch-liste > .muted { padding: 18px var(--side); }
+.logbuch-jahr { display: grid; grid-template-columns: 58px minmax(0, 1fr); content-visibility: auto; contain-intrinsic-size: auto 240px; }
+.logbuch-jahr h3 { padding: 11px 0; text-align: center; background: var(--row-2); font: 800 19px/1 var(--display); font-stretch: 85%; }
+.logbuch-jahr small { display: block; margin-top: 4px; font: 600 11.5px/1 var(--display); color: var(--muted); }
+.logbuch-jahr ul { display: grid; gap: 8px; padding: 10px var(--side) 14px 16px; }
+.logbuch-jahr li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 9px; line-height: 1.36; overflow-wrap: anywhere; }
+.logbuch mark { background: var(--strong); color: var(--page); border-radius: 3px; }
+.chapters-find { margin-top: 14px; }

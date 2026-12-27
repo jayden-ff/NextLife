@@ -23,6 +23,8 @@ interface Props {
   /** Alter, zu dem gerade gesprungen wird (Finger auf der Scheibe). */
   focus: number | null;
   onOpen: (topic: TopicId) => void;
+  /** Öffnet Suche und Filter. */
+  onFind: () => void;
   /** Geburtsjahr, für das Kalenderjahr unter dem Alter. */
   born: number;
   /** Spielstand für die Gesichter. Wechselt nur, wenn sich Menschen oder Alter ändern (gesichterStand), sonst zeichnet der Lebenslauf zu oft neu. */
@@ -66,7 +68,7 @@ const FIRST_YEARS = 10;
  * Lebenslauf als abgerollte Scheibe: links läuft das Farbband der Jahresringe durch, daneben steht, was war.
  * Das aktuelle Jahr ist groß gesetzt, darunter bis zu drei Hinweise auf das, was ansteht.
  */
-export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen, born, stand }: Props) {
+export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen, onFind, born, stand }: Props) {
   const t = useT();
   const box = useRef<HTMLDivElement>(null);
   const age = rings.length ? rings[rings.length - 1].age : 0;
@@ -192,7 +194,12 @@ export const Story = memo(function Story({ entries, rings, agenda, focus, onOpen
         })}
       </ol>
     </div>
-    {away && focus === null && <button type="button" className="to-now" onClick={toNow}>{tr`Zurück zu heute`}</button>}
+    {away && focus === null && (
+      <div className="story-tools">
+        <button type="button" className="to-find" onClick={onFind} aria-label={tr`Lebenslauf durchsuchen`}><Sym id="search" /></button>
+        <button type="button" className="to-now" onClick={toNow}>{tr`Zurück zu heute`}</button>
+      </div>
+    )}
     </>
   );
 });
