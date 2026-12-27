@@ -3,7 +3,7 @@ import { canWork, jobDef, makeJobOffer, type JobOfferData } from './career';
 import { openScene } from './scenes';
 import { advisorTier, book, classSubject, inselSubject, registerContactBonus, registerHouseholdCost, schoolFriend, textWords, travelBlock } from './hooks';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, hasFlag, hash, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
 import { heirTax } from './inheritance';
 import { getLocale, oneDot, tr } from '../i18n';
@@ -299,7 +299,7 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
     if (pAge === 0 && p.role === 'geschwister') log(state, tr`Du hast ein Geschwisterchen bekommen: ${p.firstName}.`, age);
     p.bond = clampStat(p.bond - (FAMILY.includes(p.role) ? rng.int(0, 2) : rng.int(1, 3)));
     if (p.role === 'chef' || p.role === 'kollege') p.bond = clampStat(p.bond + 1);
-    if (pAge > 0 && rng.chance(deathChance(pAge, 65))) personDies(state, p, age, tr`Altersgründe`, rng);
+    if (pAge > 0 && rng.chance(deathChance(pAge, 65))) personDies(state, p, age, naturalCause(state, p, age), rng);
   }
 
   const partner = partnerOf(state);
@@ -404,6 +404,22 @@ function yearOffers(state: GameState, content: LifeContent, rng: Rng, age: numbe
       say(offer, (o) => tr`Über das Alumni-Netzwerk der ${uni} meldet sich jemand: ${where(o)}.`);
     }
   }
+}
+
+/**
+ * Todesursache einer Nebenfigur, passend zu ihrem Alter. „Altersgründe“ gibt es erst ab 80.
+ * Eigener Zufall aus dem Seed, damit der Jahreslauf keine zusätzliche Zahl zieht.
+ */
+export function naturalCause(state: GameState, p: Person, age: number): string {
+  const pAge = age + p.ageOffset;
+  if (p.fate?.lage === 'krank') return tr`nach langer Krankheit`;
+  const causes =
+    pAge < 15 ? [tr`Verkehrsunfall`, tr`angeborener Herzfehler`, tr`Hirnhautentzündung`, tr`Leukämie`]
+    : pAge < 40 ? [tr`Autounfall`, tr`Motorradunfall`, tr`Badeunfall`, tr`Bergunfall`, tr`unerkannter Herzfehler`, tr`Hirnblutung`, tr`Leukämie`]
+    : pAge < 65 ? [tr`plötzlicher Herzinfarkt`, tr`Krebserkrankung`, tr`schwerer Schlaganfall`, tr`Autounfall`, tr`Lungenembolie`, tr`Unfall im Haushalt`]
+    : pAge < 80 ? [tr`plötzlicher Herzinfarkt`, tr`Krebserkrankung`, tr`schwerer Schlaganfall`, tr`Herzschwäche`, tr`Lungenentzündung`]
+    : [tr`Altersgründe`, tr`Altersgründe`, tr`friedlich im Schlaf`, tr`Herzschwäche`, tr`Lungenentzündung`, tr`schwerer Schlaganfall`];
+  return causes[hash(`${state.seed}:tod:${p.id}`) % causes.length];
 }
 
 export function personDies(state: GameState, p: Person, age: number, cause: string, rng?: Rng) {
