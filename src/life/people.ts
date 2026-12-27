@@ -3,7 +3,7 @@ import { canWork, jobDef, makeJobOffer, type JobOfferData } from './career';
 import { openScene } from './scenes';
 import { advisorTier, book, classSubject, inselSubject, registerContactBonus, registerHouseholdCost, schoolFriend, textWords, travelBlock } from './hooks';
 import type { LifeContent } from './types';
-import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
+import { addStat, clamp, clone, formatMoney, hasFlag, hash, life, log, setFlag, withRng } from './util';
 import { bestUniName, bestUniPrestige, currentStudy, TARGET_PRESTIGE, world } from './world';
 import { heirTax } from './inheritance';
 import { getLocale, oneDot, tr } from '../i18n';
@@ -62,6 +62,11 @@ export interface Person {
   parentId?: string;
   /** Wie die Hochzeit lief (hochzeit.ts). */
   wedding?: import('./hochzeit').WeddingRecord;
+  /** Nur Ehepartner: laufende Ehekrise und wann die letzte endete (ehekrise.ts). */
+  krise?: import('./ehekrise').EheKrise;
+  krisenEnde?: number;
+  /** Beziehung ohne Trauschein: Alter, in dem es zu kriseln begann. Vorher trennt sich niemand. */
+  wackelt?: number;
   /** Nur minderjährige Kinder nach einer Trennung: bei wem sie leben (familie.ts). */
   custody?: import('./familie').Custody;
   /** Eigenes Vermögen, das beim Tod vererbt wird (z. B. Erbteil des verwitweten Elternteils). Ersetzt die Schätzung nach Familienwohlstand. */
@@ -294,12 +299,17 @@ export function yearPeople(state: GameState, content: LifeContent, rng: Rng, age
     if (pAge === 0 && p.role === 'geschwister') log(state, tr`Du hast ein Geschwisterchen bekommen: ${p.firstName}.`, age);
     p.bond = clampStat(p.bond - (FAMILY.includes(p.role) ? rng.int(0, 2) : rng.int(1, 3)));
     if (p.role === 'chef' || p.role === 'kollege') p.bond = clampStat(p.bond + 1);
-    if (pAge > 0 && rng.chance(deathChance(pAge, 65))) personDies(state, p, age, tr`Altersgründe`, rng);
+    if (pAge > 0 && rng.chance(deathChance(pAge, 65))) personDies(state, p, age, naturalCause(state, p, age), rng);
   }
 
   const partner = partnerOf(state);
-  if (partner && !partner.spieler && partner.bond < 15 && rng.chance(0.4)) {
-    breakUp(state, partner, tr`${partner.firstName} hat sich von dir getrennt.`);
+  // Ehen enden nur über die Ehekrise (ehekrise.ts). Ohne Trauschein gibt es ein Jahr vorher eine Warnung.
+  if (partner?.role === 'partner' && !partner.spieler) {
+    if (partner.bond >= 25) delete partner.wackelt;
+    else if (partner.wackelt === undefined) {
+      partner.wackelt = age;
+      log(state, tr`⚠️ ${partner.firstName} wirkt abwesend. Eure Beziehung wackelt.`, age);
+    } else if (partner.bond < 15 && rng.chance(0.4)) breakUp(state, partner, tr`${partner.firstName} hat sich von dir getrennt.`);
   }
 
   // Kinder werden erwachsen und ziehen aus.
@@ -396,6 +406,22 @@ function yearOffers(state: GameState, content: LifeContent, rng: Rng, age: numbe
   }
 }
 
+/**
+ * Todesursache einer Nebenfigur, passend zu ihrem Alter. „Altersgründe“ gibt es erst ab 80.
+ * Eigener Zufall aus dem Seed, damit der Jahreslauf keine zusätzliche Zahl zieht.
+ */
+export function naturalCause(state: GameState, p: Person, age: number): string {
+  const pAge = age + p.ageOffset;
+  if (p.fate?.lage === 'krank') return tr`nach langer Krankheit`;
+  const causes =
+    pAge < 15 ? [tr`Verkehrsunfall`, tr`angeborener Herzfehler`, tr`Hirnhautentzündung`, tr`Leukämie`]
+    : pAge < 40 ? [tr`Autounfall`, tr`Motorradunfall`, tr`Badeunfall`, tr`Bergunfall`, tr`unerkannter Herzfehler`, tr`Hirnblutung`, tr`Leukämie`]
+    : pAge < 65 ? [tr`plötzlicher Herzinfarkt`, tr`Krebserkrankung`, tr`schwerer Schlaganfall`, tr`Autounfall`, tr`Lungenembolie`, tr`Unfall im Haushalt`]
+    : pAge < 80 ? [tr`plötzlicher Herzinfarkt`, tr`Krebserkrankung`, tr`schwerer Schlaganfall`, tr`Herzschwäche`, tr`Lungenentzündung`]
+    : [tr`Altersgründe`, tr`Altersgründe`, tr`friedlich im Schlaf`, tr`Herzschwäche`, tr`Lungenentzündung`, tr`schwerer Schlaganfall`];
+  return causes[hash(`${state.seed}:tod:${p.id}`) % causes.length];
+}
+
 export function personDies(state: GameState, p: Person, age: number, cause: string, rng?: Rng) {
   if (!p.alive) return;
   if (isLost(state, p)) joinCircle(state, p);
@@ -429,8 +455,19 @@ export function personDies(state: GameState, p: Person, age: number, cause: stri
   }
 }
 
-export function breakUp(state: GameState, p: Person, text: string) {
+/** Ein schwerer Schlag (Effekt breakUp: "krise"): Verheiratete rutschen in die Krise, statt sofort geschieden zu sein. */
+export function schockKrise(state: GameState, p: Person) {
+  p.bond = Math.min(p.bond, 28);
+  p.krise ??= { seit: state.character.age, stufe: 1 };
+  addStat(state, 'happiness', -6);
+  log(state, tr`⚠️ ${p.firstName} spricht zum ersten Mal von Scheidung. Noch ist nichts unterschrieben.`);
+}
+
+/** fair: einvernehmlich mit Mediation, kostet nur die Hälfte. */
+export function breakUp(state: GameState, p: Person, text: string, fair = false) {
   const wasMarried = p.role === 'ehepartner';
+  delete p.krise;
+  delete p.wackelt;
   p.role = 'ex';
   p.splitAge = state.character.age;
   p.bond = Math.min(p.bond, 20);
@@ -441,8 +478,8 @@ export function breakUp(state: GameState, p: Person, text: string) {
     // Zugewinnausgleich und Anwalt: grob ein Drittel des Guthabens.
     // Ein eigener Anwalt unter Vertrag (advisors.ts) verhandelt besser und kostet nichts extra.
     const lawyer = advisorTier(state, 'anwalt');
-    const loss = state.character.money > 0 ? Math.round((state.character.money / 3) * (1 - 0.12 * lawyer)) : 0;
-    const fee = lawyer > 0 ? 0 : world.localPrice(state, 3000);
+    const loss = state.character.money > 0 ? Math.round((state.character.money / (fair ? 6 : 3)) * (1 - 0.12 * lawyer)) : 0;
+    const fee = lawyer > 0 ? 0 : world.localPrice(state, fair ? 1500 : 3000);
     state.character.money -= loss + fee;
     setFlag(state, 'geschieden', true);
     log(state, lawyer > 0 ? tr`${text} Dein Anwalt verhandelt hart. Die Scheidung kostet dich ${formatMoney(loss, state)}.` : tr`${text} Die Scheidung kostet dich ${formatMoney(loss + fee, state)}.`);
@@ -476,6 +513,8 @@ export interface SubjectSpec {
   klasse?: string | string[];
   /** Jemand aus der Gruppe auf der Insel (insel.ts): true, "feind", "freund", "flirt", "leben", "partner", "ex", "chef", "drueben" oder ein Typ. */
   insel?: string | boolean;
+  /** Anderer Elternteil eines minderjährigen Kindes, das nicht bei dieser Person lebt. */
+  unterhalt?: boolean;
   /** Nur Kinder und Enkel: Zug, Weg, Zwilling … (KidSpec in kinder.ts). */
   kid?: unknown;
 }
@@ -520,7 +559,8 @@ export function makeSubjectResolver(content: LifeContent) {
       if (pAge < 0 || p.spieler) return false;
       const roleOk = roles.length === 0 || roles.includes(p.role) || (wantPartner && p.role === 'ehepartner');
       return roleOk && (spec.minBond === undefined || p.bond >= spec.minBond) && (spec.maxBond === undefined || p.bond <= spec.maxBond) &&
-        (spec.minAge === undefined || pAge >= spec.minAge) && (spec.maxAge === undefined || pAge <= spec.maxAge) && (spec.kid === undefined || kidMatcher(state, p, spec.kid));
+        (spec.minAge === undefined || pAge >= spec.minAge) && (spec.maxAge === undefined || pAge <= spec.maxAge) && (spec.kid === undefined || kidMatcher(state, p, spec.kid)) &&
+        (!spec.unterhalt || living(state, 'kind').some((k) => k.otherParentId === p.id && k.custody !== 'ex' && personAge(state, k) >= 0 && personAge(state, k) < 18));
     });
     return list.length ? rng.pick(list).id : null;
   };
@@ -608,6 +648,8 @@ export interface Interaction {
   cost?: number;
   /** Fiese Aktion: steht in der Ansicht hinter dem Knopf „Hinterhältig“. */
   dark?: boolean;
+  /** Gerade dringend: steht ganz vorne. */
+  first?: boolean;
   /** Erziehen oder Einmischen: steht hinter einem eigenen Knopf (kinder.ts). */
   raise?: boolean;
   /** Erfolgschance 0 bis 1, falls sie angezeigt werden soll. */
@@ -655,7 +697,7 @@ export function interactionsFor(state: GameState, p: Person): Interaction[] {
   if (p.role === 'partner' && age >= 18) list.push({ id: 'antrag', label: tr`Heiratsantrag`, emoji: '💍', cost: world.localPrice(state, 1500) });
   if ((p.role === 'partner' || p.role === 'ehepartner') && age >= 18 && age <= 55 && childChance(state, p) > 0) list.push({ id: 'kind', label: tr`Kinderwunsch`, emoji: '👶' });
   if (p.role === 'partner' || p.role === 'ehepartner') list.push({ id: 'trennen', label: p.role === 'ehepartner' ? tr`Scheidung` : tr`Trennen`, emoji: '💔' });
-  for (const src of interactionSources) list.push(...src.options(state, p));
+  for (const src of interactionSources) for (const a of src.options(state, p)) a.first ? list.unshift(a) : list.push(a);
   if (age >= 6) list.push({ id: 'streit', label: tr`Streit anfangen`, emoji: '😤' });
   if (!FAMILY.includes(p.role) && p.role !== 'ehepartner') list.push({ id: 'abbrechen', label: tr`Kontakt abbrechen`, emoji: '🚫' });
   return list;

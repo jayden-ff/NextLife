@@ -366,8 +366,8 @@
    "title": "Zur falschen Zeit im Parkhaus",
    "text": "Du suchst dein Auto auf Ebene minus drei und siehst, wie jemand sehr Elegantes jemand sehr Lebloses in einen Teppich rollt. Eure Blicke treffen sich. „Haben Sie zufällig Klebeband?“",
    "emoji": "🅿️",
-   "conditions": {"minAge":20,"maxAge":65,"flagsNone":["inHaft"]},
-   "weight": 3.5,
+   "conditions": {"minAge":20,"maxAge":65,"flagsNone":["inHaft"],"auto":true},
+   "weight": 5,
    "once": true,
    "choices": [
     {"label":"Klebeband reichen","outcomes":[{"text":"„Endlich jemand mit Manieren.“ Am nächsten Tag liegt ein Umschlag im Briefkasten. Und eine Visitenkarte ohne Namen.","effects":{"moneyLocal":2800,"underworld":15,"vars":{"fies":2},"followUp":{"event":"pfad_zeuge_2m","inYears":1}}}]},
@@ -422,7 +422,7 @@
   {
    "id": "pfad_ich_2",
    "title": "Zu viel von dir",
-   "text": "Dein Doppelgänger ist beliebter als du. Freunde lachen lauter, der Hund wedelt schneller, deine Mutter sagt: „Du hast dich so gut entwickelt.“ Und meint nicht dich.",
+   "text": "Dein Doppelgänger ist beliebter als du. Freunde lachen lauter, der Nachbarshund wedelt schneller, die Bäckerin sagt: „Du hast dich so gut entwickelt.“ Und meint nicht dich.",
    "emoji": "🪞",
    "conditions": {"minAge":18,"flagsNone":["inHaft"]},
    "weight": 0,

@@ -14,6 +14,7 @@ Dateien `src/content/de/events-*.json` werden automatisch geladen. Übersicht mi
 ## Bedingungen
 - Kern: `minAge`, `maxAge`, `stats`, `money`, `flagsAll`, `flagsAny`, `flagsNone`, `inSchool`, `hasJob`
 - Leben: `job` (Ids), `sector`, `jobLevel {min,max}`, `jobYears`, `performance`, `sideJob`, `retired`, `everJob`, `country`, `minIsced`, `qual`, `hasRole`, `hasPartner`, `married`, `children`, `youngestChild`, `subjectBond`, `subjectAlive`, `familyWealth`, `vars: { ruf: { min: 2 } }`, `gender`, `rents`
+- **Vorgeschichte** (`src/life/vorgeschichte.ts`): Ein Ereignis darf nichts behaupten, was es im Leben nie gab. Besitz und Menschen immer als Bedingung angeben, auch an einzelnen Antworten: `auto` (besitzt eins, der Führerschein allein reicht nicht), `wohnt` (`eltern`, `miete`, `miethaus`, `penthouse`, `wohnung`, `haus`, `boot`), `ausgezogen: 1` (Jahre seit dem Auszug aus einer Mietwohnung), `handwerker: { jahre, was? }` (Betrieb beauftragt), `vermietet`, `nieTier: "katze"`, `eltern: 1` (so viele leben noch). In Szenen (`when`): `nieTier`, `jobluecke`, `hatEx`. Klagen in `advisors.json` nennen ihre Voraussetzung in `braucht`. `subject: { role: "ex", unterhalt: true }` findet den anderen Elternteil. Alternative ohne Bedingung: Der Text führt die Sache selbst ein („Seit dem Frühjahr pachtest du …“).
 - Kriminalität: `underworld`, `wanted` (0 bis 5), `openCase`, `inOrg`, `record`. Ruhm: `fame {min,max}`
 - Sport: `sport: { stage?: ["jugend","amateur","profi","ende"], pro?, tier?, sports?, kind?: "team"|"solo", injured?, national? }`
 - Militär: `militaer: { active?, service?: ["wehrdienst","zeit","beruf","zivildienst"], track?, branch?, rank?, veteran?, study? }`
@@ -68,7 +69,7 @@ Auch diese Fenster haben Pools. Die festen Antworten stehen im Code, die zusätz
 - `pay` bucht einen Anteil des Betrags (`{betrag}`, Schlüssel `base` am Fenster), negativ gibt es Geld. Dazu alle Wirkungen für Ereignisse.
 - `[when:{"sieg":1}]` hinter der Antwort: nur, wenn das Fenster diese Angabe hat. `politik` ändert Zustimmung und Partei, `firma` die eigene Firma, z. B. `firma:{"morale":5}` (Schlüssel: `BizEffects` in `business-events.ts`).
 - Am Fenster: `fest` nennt feste Antworten, die immer dastehen. `frei` hält Plätze für Abwechslung frei, ohne die Angabe bleibt jede feste Entscheidung immer möglich. `book` ist der Posten in der Jahresübersicht.
-- Einstiegstexte abwechseln, ohne den Seed-Zufall zu verschieben: ``anders(s, 'crash', [tr`…`, tr`…`])`` in `prompts.ts` nimmt bei jedem Mal den nächsten.
+- Einstiegstexte abwechseln, ohne den Seed-Zufall zu verschieben: ``anders(s, 'crash', [tr`…`, tr`…`])`` in `prompts.ts` nimmt bei jedem Mal den nächsten. Auffällige Fenster (Froschmünze, Kaufangebot) kommen höchstens zweimal (`maxTimes`), das zweite Mal mit eigener Geschichte (`wieder`).
 
 ## 18+ Inhalte (`volljaehrig.ts`, `events-nacht`)
 Frech und anzüglich, nie explizit, nur Text. Alles läuft über `adultOk(state, …personen)`: Figur, Beziehung und jede genannte Person ab 18, Schalter in den Einstellungen an. Neue Bekanntschaften in solchen Inhalten immer mit `minAge: 18`, Kinder kommen darin nicht vor, auch nicht als Pointe.

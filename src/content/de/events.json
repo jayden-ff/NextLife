@@ -21,7 +21,7 @@
    "title": "Hohes Fieber",
    "emoji": "🤒",
    "text": "Seit zwei Tagen glühst du wie eine Herdplatte. Deine Eltern haben zusammen vier Stunden geschlafen.",
-   "conditions": {"minAge":1,"maxAge":4},
+   "conditions": {"minAge":1,"maxAge":4,"eltern":2},
    "weight": 2,
    "once": true,
    "choices": [
@@ -35,7 +35,7 @@
    "title": "Ein eigenes Haustier?",
    "text": "Im Tierheim um die Ecke sitzt ein zerzauster Kater, der dich nicht mehr aus den Augen lässt. Bettelst du deine Eltern an?",
    "emoji": "🐱",
-   "conditions": {"minAge":5,"maxAge":11,"flagsNone":["hat_haustier"]},
+   "conditions": {"minAge":5,"maxAge":11,"flagsNone":["hat_haustier"],"eltern":1},
    "weight": 2,
    "once": true,
    "choices": [
@@ -151,7 +151,7 @@
    "title": "Die große Party",
    "text": "Alle aus deinem Jahrgang gehen am Freitag auf eine Party. Deine Eltern haben es dir verboten.",
    "emoji": "🎉",
-   "conditions": {"minAge":14,"maxAge":17},
+   "conditions": {"minAge":14,"maxAge":17,"eltern":1},
    "weight": 2,
    "choices": [
     {"label":"Heimlich hingehen","outcomes":[{"chance":0.6,"text":"Es wird die Nacht des Jahres.","effects":{"stats":{"happiness":10}}},{"chance":0.4,"text":"Deine Eltern erwischen dich beim Reinschleichen. Hausarrest.","effects":{"stats":{"happiness":-8}}}]},
@@ -236,13 +236,13 @@
   {
    "id": "erwachsen_marathon",
    "title": "Stadtmarathon",
-   "text": "Kollegen fragen, ob du beim Stadtlauf mitmachst.",
+   "text": "Bekannte fragen, ob du beim Stadtlauf mitmachst.",
    "emoji": "🏃",
    "conditions": {"minAge":18,"maxAge":65},
    "weight": 2,
    "choices": [
     {"label":"Anmelden und trainieren","outcomes":[{"chance":0.7,"text":"Du kommst ins Ziel und bist stolz wie nie.","effects":{"stats":{"fitness":10,"health":4,"happiness":6}}},{"chance":0.3,"text":"Bei Kilometer 30 streikt das Knie.","effects":{"stats":{"fitness":4,"health":-6}}}]},
-    {"label":"Lieber vom Rand anfeuern","outcomes":[{"chance":1,"text":"Mit Bratwurst in der Hand feuerst du alle an.","effects":{"stats":{"happiness":2}}}]},
+    {"label":"Lieber vom Rand anfeuern","outcomes":[{"text":"Mit Bratwurst in der Hand feuerst du alle an.","effects":{"stats":{"happiness":2}}}]},
     {"label":"Mitlaufen, aber im Kostüm","outcomes":[{"text":"Als Banane läufst du ins Ziel und bist in der Zeitung.","effects":{"stats":{"happiness":8,"fitness":3}}},{"text":"Das Kostüm ist zu warm. Du steigst bei Kilometer 5 aus und isst Eis.","effects":{"stats":{"happiness":3}}}]},
     {"label":"Die Staffel organisieren","outcomes":[{"text":"Euer Team wird Dritter in der Firmenwertung.","effects":{"stats":{"happiness":5,"fitness":2},"jobPerformance":3}}]}
    ]

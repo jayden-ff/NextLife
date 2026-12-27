@@ -1,0 +1,99 @@
+{
+ "events": [
+  {
+   "id": "mal_auftrag",
+   "title": "Der Mops als Kaiser",
+   "text": "Jemand aus der Straße hat deine Bilder gesehen und will den eigenen Mops in Öl. Als Kaiser. Mit Pferd.",
+   "emoji": "🖌️",
+   "conditions": {"hobby":"malen","minAge":16},
+   "weight": 3,
+   "cooldown": 15,
+   "choices": [
+    {"label":"Ernst nehmen und zwei Monate daran arbeiten","outcomes":[{"chance":3,"text":"Der Blick des Mopses verfolgt einen durch den ganzen Raum. Es gibt Tränen und ein ordentliches Honorar.","effects":{"stats":{"happiness":7},"moneyLocal":300}},{"text":"Der Mops erkennt sich und bellt das Bild seitdem an.","effects":{"stats":{"happiness":3},"moneyLocal":150}}]},
+    {"label":"Den Besitzer als Pferd malen","outcomes":[{"text":"Nach langer Stille: „Das ist ehrlich gesagt besser.“","effects":{"stats":{"happiness":8},"moneyLocal":250}},{"text":"Man sucht sich jemand anderen. Der Mops hätte es verstanden.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Absagen, du malst nur, was du willst","outcomes":[{"text":"Du malst, was du willst. Eine Woche später ist es ein Mops.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Es umsonst machen","outcomes":[{"text":"Es spricht sich herum. Du hast jetzt elf Freunde mit Haustieren.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Den Mops selbst malen lassen, mit den Pfoten","outcomes":[{"text":"Abstrakt, wild, vier Zehen. Es ist sein bestes Werk.","effects":{"stats":{"happiness":9}}},{"text":"Auch das Sofa ist jetzt abstrakt.","effects":{"stats":{"happiness":1},"moneyLocal":-120}}]},
+    {"label":"Eine unverschämte Summe nennen","outcomes":[{"chance":2,"text":"Man lacht und geht.","effects":{"stats":{"happiness":-1}}},{"text":"Man zückt das Portemonnaie. Du hättest noch höher gehen können.","effects":{"stats":{"happiness":6},"moneyLocal":900}}]},
+    {"label":"Eine Schneekugel daraus machen","outcomes":[{"text":"Der Kaiser im Schneesturm. Historisch zweifelhaft, sehr beliebt.","effects":{"stats":{"happiness":6},"moneyLocal":120}}]},
+    {"label":"Fragen, ob der Mops das überhaupt will","outcomes":[{"text":"Lange Diskussion. Der Mops schläft dabei ein. Ihr nehmt das als Nein.","effects":{"stats":{"happiness":4}}}]}
+   ]
+  },
+  {
+   "id": "mal_blockade",
+   "title": "Die weiße Leinwand",
+   "text": "Seit vier Monaten steht dieselbe leere Leinwand im Zimmer. Langsam wirkt sie vorwurfsvoll.",
+   "emoji": "⬜",
+   "conditions": {"hobby":"malen","minAge":14},
+   "weight": 3,
+   "cooldown": 12,
+   "choices": [
+    {"label":"Jeden Tag eine Viertelstunde, egal wie schlecht","outcomes":[{"text":"Tag 1 bis 19 sind schlimm. Tag 20 ist gut.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Mit der anderen Hand malen","outcomes":[{"chance":2,"text":"Alles ist krumm und zum ersten Mal lebendig.","effects":{"stats":{"happiness":8}}},{"text":"Es sieht aus wie ein Unfall mit Marmelade.","effects":{"stats":{"happiness":-1}}}]},
+    {"label":"Die Leinwand umdrehen und Pause machen","outcomes":[{"text":"Nach drei Wochen juckt es dich in den Fingern.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Eine fremde Technik lernen","outcomes":[{"text":"Linolschnitt! Du hast sechs Pflaster und eine neue Liebe.","effects":{"stats":{"happiness":7,"smarts":2,"health":-1},"moneyLocal":-80}}]},
+    {"label":"Sie genau so rahmen und aufhängen","outcomes":[{"text":"Besuch bleibt davor stehen und spricht über Verlust.","effects":{"stats":{"happiness":6}}}]},
+    {"label":"Ein altes Bild übermalen","outcomes":[{"text":"Das alte schimmert durch. Genau das hat gefehlt.","effects":{"stats":{"happiness":7}}},{"text":"Danach merkst du, dass das alte dein bestes war.","effects":{"stats":{"happiness":-5}}}]},
+    {"label":"Sie anschreien","outcomes":[{"text":"Die Nachbarn klopfen. Die Leinwand schweigt. Dir geht es besser.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Ein ganzes Wochenende ins Museum gehen","outcomes":[{"text":"Vor einem winzigen Bild von einer Zitrone bekommst du Gänsehaut. Montag malst du wieder.","effects":{"stats":{"happiness":7,"smarts":1},"moneyLocal":-60}}]}
+   ]
+  },
+  {
+   "id": "mal_fassade",
+   "title": "Zwölf Meter Wand",
+   "text": "Die Stadt sucht jemanden für eine graue Hauswand, zwölf Meter hoch. Du dürftest. Thema: „irgendwas mit Zukunft“.",
+   "emoji": "🏙️",
+   "conditions": {"hobby":"malen","minAge":18,"stats":{"health":{"min":35}}},
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {"label":"Mit den Kindern aus dem Viertel entwerfen","outcomes":[{"text":"Die Zukunft hat Dinosaurier, Rutschen und keine Montage. Alle lieben sie.","effects":{"stats":{"happiness":10},"moneyLocal":500,"vars":{"herz":1}}}]},
+    {"label":"Dein größtes, mutigstes Bild malen","outcomes":[{"chance":2,"text":"Autos halten an. Leute ziehen extra um, um es zu sehen.","effects":{"stats":{"happiness":11},"moneyLocal":600}},{"text":"Es entbrennt ein Streit in den Leserbriefen, der drei Jahre dauert.","effects":{"stats":{"happiness":3},"moneyLocal":600}}]},
+    {"label":"Absagen, du hast Höhenangst","outcomes":[{"text":"Eine andere malt einen Leuchtturm. Er ist okay.","effects":{"stats":{"happiness":-2}}}]},
+    {"label":"Die Wand perfekt grau streichen","outcomes":[{"text":"Titel: „Zukunft, realistisch“. Die Stadt bezahlt nach langer Beratung.","effects":{"stats":{"happiness":7},"moneyLocal":300}},{"text":"Die Stadt bezahlt nicht. Die Wand sieht aber wirklich gut aus.","effects":{"stats":{"happiness":1},"moneyLocal":-150}}]},
+    {"label":"Den Bürgermeister hineinmalen, als Putzkraft","outcomes":[{"text":"Es wird das beliebteste Fotomotiv der Stadt. Offiziell ist niemand gemeint.","effects":{"stats":{"happiness":9},"moneyLocal":400}},{"text":"Nach zwei Tagen ist die Wand wieder grau.","effects":{"stats":{"happiness":-3}}}]},
+    {"label":"Eine Wand malen, auf der eine Wand ist","outcomes":[{"text":"Drei Tauben fliegen dagegen, obwohl da schon eine war.","effects":{"stats":{"happiness":6},"moneyLocal":400}}]},
+    {"label":"Nachts arbeiten, damit es keiner sieht","outcomes":[{"text":"Eines Morgens ist es einfach da. Die ganze Straße rät, wer es war.","effects":{"stats":{"happiness":9},"moneyLocal":500}},{"text":"Im Hellen siehst du: Der Himmel ist pink. Bleibt so.","effects":{"stats":{"happiness":5},"moneyLocal":500}}]},
+    {"label":"Erst mal nach dem Vertrag fragen","outcomes":[{"text":"Du verhandelst Gerüst, Versicherung und Mittagessen heraus.","effects":{"stats":{"happiness":6,"smarts":1},"moneyLocal":900}}]}
+   ]
+  },
+  {
+   "id": "mal_serie",
+   "title": "Zwanzigmal dasselbe",
+   "text": "Eine Galerie will dich. Genauer: Sie will zwanzig Stück von dem einen Bild, das sich so gut verkauft.",
+   "emoji": "🖼️",
+   "conditions": {"hobby":"malen","minAge":20,"flagsAll":["talent_malen"]},
+   "weight": 4,
+   "cooldown": 18,
+   "choices": [
+    {"label":"Zwanzigmal malen, Geld ist Geld","outcomes":[{"text":"Bei Nummer vierzehn hasst du die Farbe Türkis. Das Konto nicht.","effects":{"stats":{"happiness":-8},"moneyLocal":1800}}]},
+    {"label":"Nur neue Bilder oder gar nichts","outcomes":[{"text":"Die Galerie schluckt und nimmt fünf neue. Eins davon hängt heute noch.","effects":{"stats":{"happiness":9},"moneyLocal":700}},{"text":"Die Galerie nimmt gar nichts. Du schläfst trotzdem gut.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"In jedes Bild einen kleinen Fehler einbauen","outcomes":[{"text":"Sammler tauschen sich im Internet darüber aus. Nummer elf hat drei Monde.","effects":{"stats":{"happiness":7},"moneyLocal":1500}}]},
+    {"label":"Zehn liefern und behaupten, das sei die Serie","outcomes":[{"text":"„Limitiert!“ Die Galerie erhöht den Preis.","effects":{"stats":{"happiness":5},"moneyLocal":1300}},{"text":"Die Galerie kann zählen.","effects":{"stats":{"happiness":-2},"moneyLocal":600}}]},
+    {"label":"Freunde einladen und zusammen malen","outcomes":[{"text":"Keine zwei sehen gleich aus. Die Galerie nennt es „Kollektiv“. Das Geld geht für Pizza drauf.","effects":{"stats":{"happiness":10},"moneyLocal":200}}]},
+    {"label":"Das eine Bild zurückkaufen","outcomes":[{"text":"Es hängt jetzt bei dir und verkauft sich nie wieder.","effects":{"stats":{"happiness":6},"moneyLocal":-400}}]},
+    {"label":"Zwanzig leere Rahmen liefern","outcomes":[{"text":"Ausverkauft. Du verstehst die Welt nicht, aber sie zahlt.","effects":{"stats":{"happiness":6},"moneyLocal":900}},{"chance":2,"text":"Sie kommen per Nachnahme zurück.","effects":{"stats":{"happiness":-3},"moneyLocal":-90}}]},
+    {"label":"Um Bedenkzeit bitten","outcomes":[{"text":"Nach zwei Monaten Bedenkzeit verkauft die Galerie Teppiche.","effects":{"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "mal_flohmarkt",
+   "title": "Dein Bild auf dem Flohmarkt",
+   "text": "Zwischen Lampen und Fonduesets steht ein Bild von dir. Vier Euro, mit Rahmen.",
+   "emoji": "🧺",
+   "conditions": {"hobby":"malen","minAge":25},
+   "weight": 3,
+   "once": true,
+   "choices": [
+    {"label":"Es kaufen und nichts sagen","outcomes":[{"text":"Für den Rahmen allein hätte es sich gelohnt, sagt der Verkäufer.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Handeln: „Zwei Euro, höchstens.“","outcomes":[{"text":"Du bekommst es für zwei fünfzig und bist stolz und beleidigt zugleich.","effects":{"stats":{"happiness":5}}}]},
+    {"label":"Es heimlich signieren, damit es mehr wert ist","outcomes":[{"text":"Als du wiederkommst, kostet es drei Euro. „Da hat einer draufgekritzelt.“","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Fragen, woher es kommt","outcomes":[{"text":"Aus einem Nachlass. Es hing jahrelang über einem Bett. „Sie hat es geliebt.“","effects":{"stats":{"happiness":9},"vars":{"herz":1}}}]},
+    {"label":"Laut sagen, das sei ein bedeutendes Werk","outcomes":[{"text":"Zwei Leute überbieten sich bis neunzig Euro. Du hast nichts davon außer Glück.","effects":{"stats":{"happiness":9}}},{"text":"„Dann nehmen Sie es doch.“ Alle schauen dich an.","effects":{"stats":{"happiness":1}}}]},
+    {"label":"Stehen lassen und beobachten, wer es kauft","outcomes":[{"text":"Ein Student. Er trägt es wie etwas Zerbrechliches nach Hause.","effects":{"stats":{"happiness":8}}},{"text":"Jemand kauft es, nimmt den Rahmen und lässt das Bild liegen.","effects":{"stats":{"happiness":-6}}}]},
+    {"label":"Es gegen ein Fondueset tauschen","outcomes":[{"text":"Du besitzt weder Bild noch Rahmen, aber endlich ein Fondueset.","effects":{"stats":{"happiness":4}}}]},
+    {"label":"Dich danebenstellen und auf Entdeckung warten","outcomes":[{"text":"Nach zwei Stunden fragt jemand, was du kostest.","effects":{"stats":{"happiness":5}}}]}
+   ]
+  }
+ ]
+}

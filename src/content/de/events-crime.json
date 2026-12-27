@@ -80,7 +80,7 @@
    "cooldown": 10,
    "choices": [{"label":"Annehmen","outcomes":[{"text":"Die Ermittlungen gegen dich werden eingestellt. In der Unterwelt bist du ab jetzt eine Ratte.","effects":{"closeCases":true,"underworld":-40,"leaveOrg":true,"setFlags":["verraeter"]}}]},{"label":"Ablehnen","outcomes":[{"text":"„Wie Sie meinen. Wir sehen uns.“","effects":{"heat":5}}]}]
   },
-  {"id":"krimi_rache","title":"Eine Botschaft","text":"Deine Autoreifen sind zerstochen. Unter dem Scheibenwischer klebt ein Zettel: „Ratte.“","emoji":"🐀","conditions":{"flagsAll":["verraeter"],"flagsNone":["inHaft"]},"weight":1,"cooldown":4,"choices":[{"label":"Neue Reifen kaufen und weiterfahren","outcomes":[{"text":"Du schaust ab jetzt öfter über die Schulter.","effects":{"moneyLocal":-400,"stats":{"happiness":-8}}}]}]},
+  {"id":"krimi_rache","title":"Eine Botschaft","text":"Deine Autoreifen sind zerstochen. Unter dem Scheibenwischer klebt ein Zettel: „Ratte.“","emoji":"🐀","conditions":{"flagsAll":["verraeter"],"flagsNone":["inHaft"],"auto":true},"weight":1,"cooldown":4,"choices":[{"label":"Neue Reifen kaufen und weiterfahren","outcomes":[{"text":"Du schaust ab jetzt öfter über die Schulter.","effects":{"moneyLocal":-400,"stats":{"happiness":-8}}}]}]},
   {
    "id": "org_auftrag",
    "title": "Ein Botengang",

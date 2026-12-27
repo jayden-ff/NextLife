@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { lifeContent as content } from '../../content';
-import { answerBusinessPrompt, answerMarketPrompt, businessPrompt, buyerPrompt, currentBusiness, forcePrompt, foundBusiness, invest, life, marketPrompt, startLife, visibleIndex, WINDOWS } from '..';
+import { answerBusinessPrompt, answerMarketPrompt, businessPrompt, buyerPrompt, currentBusiness, forcePrompt, foundBusiness, invest, life, market, marketPrompt, startLife, visibleIndex, WINDOWS } from '..';
 import type { GameState } from '../../core';
 
 /** Namen der festen Antworten in Fenstern, die sie per data.ids oder data.names benennen. */
@@ -92,5 +92,14 @@ describe('Antwort-Pools für feste Fenster', () => {
       expect(Number.isFinite(r.state.character.money), o.label).toBe(true);
       expect(r.text.includes('ist verkauft'), o.label).toBe(!currentBusiness(r.state));
     });
+  });
+
+  it('Froschmünze und Kaufangebot erzählen beim zweiten Mal etwas anderes', () => {
+    for (const kind of ['hype', 'kaufangebot_haus']) {
+      const first = rich();
+      const again = rich();
+      market(again).promptCounts = { [kind]: 2 };
+      expect(marketPrompt(forcePrompt(again, content, kind))!.title, kind).not.toBe(marketPrompt(forcePrompt(first, content, kind))!.title);
+    }
   });
 });

@@ -6,6 +6,12 @@ Aktionen aus anderen Modulen: `registerInteractions` (`untat.ts`, `nacht.ts`), m
 Nachtleben (`nacht.ts`, `nacht.json`, ab 18): Szene `nacht` einmal im Jahr, intime Aktionen mit Partner, Ex und Bekannten. Wer vergeben ist, riskiert das Flag `affaere`. Flags `wilde_nacht`, `peinlich_tattoo`.
 Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Freunde, Kinder, Hobbys, Rücklagen, Stress, Gesundheit).
 
+## Ehekrise (`ehekrise.ts`, `events-ehe`)
+Der Partner reicht nie ohne Vorwarnung die Scheidung ein. Unter Bindung 35 beginnt `Person.krise` mit drei Stufen (Warnung, Krise, Ultimatum), je Jahr eine Frage `ehe_…` (`weight: 0`). Frühestens ein Jahr nach dem gestellten Ultimatum folgt die Scheidung, wenn die Bindung unter 30 liegt. Ab 45 ist die Krise vorbei, die nächste beginnt frühestens nach drei Jahren (unter 15 sofort). In Haft pausiert alles.
+- Gegenmittel: Antworten, Paartherapie, Aussprache. Hinweis unter „Was ansteht“ und an der Person.
+- Effekt `breakUp`: `true` trennt sofort (nur, wenn die Antwort das klar sagt), `"krise"` für überraschende Ausgänge (Verheiratete rutschen in die Krise, Paare trennen sich), `"fair"` trennt mit halben Kosten.
+- Ohne Trauschein kommt mindestens ein Jahr vor der Trennung eine Warnung (`Person.wackelt`).
+
 ## Schulklasse (`klasse.ts`, `klasse.json`, `events-klasse`, `events-klassevonfrueher`)
 Ab der Einschulung acht feste Mitschüler (zwei je Clique, jeder mit Typ) und Lehrkräfte. Sie liegen in `life.klasse.list`, nicht im Bekanntenkreis; `joinCircle` holt sie bei Freundschaft oder Beziehung nach `people.list`, `Person.schule` bleibt. Der Jahreslauf besetzt Rivale (ab 8) und Schwarm (ab 12), mischt beim Schulwechsel zwei Plätze neu und gibt beim Abschluss jedem einen Beruf (`spaeter`). Schulfreunde aus `yearPeople` und `addPerson` kommen zuerst aus der Klasse.
 - Person im Ereignis: `subject: { klasse: "rivale" | "schwarm" | "lehrer" | "schueler" | "freund" | <typ> }`, auch als Liste. Mit `new` daneben gibt es Ersatz, wenn niemand passt (alte Spielstände).
@@ -64,7 +70,7 @@ Absturz oder Untergang ist selten (`insel_absturz`, `insel_untergang`, zusammen 
 - **Danach:** `heimkehr` rechnet Beziehung, Job, Ruhm und Geld ab, Spätfolgen kommen als `insel_n_…` über Jahre. Bots spielen mit `autoInsel`.
 
 ## Lebensziele (`ziele.ts`)
-Stehen als Code in `GOALS`: Fortschritt und nächster Schritt, höchstens 31 Zeichen.
+Stehen als Code in `GOALS`: Fortschritt und nächster Schritt, höchstens 31 Zeichen. `settleGoals` trägt Erreichtes nach jeder Aktion und im Jahreslauf ein, das Alter ist also das der Tat.
 
 ## Königshaus (`krone.ts`, `krone.json`, `events-krone`)
 Je Land ein erfundenes Reich (`reiche`, Id = Länderkürzel klein, alle sächlich: „das {reich}“). Hinein kommt man durch Geburt (Auswahl beim Start, sonst 1,5 %) oder durch einen Partner mit dem Effekt `krone: { adel: true }`. Zustand `life.krone`, sichtbar im Thema Menschen (`CrownSection`).

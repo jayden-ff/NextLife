@@ -246,17 +246,17 @@
    ]
   },
   {"id":"lotto_jackpot_traum","title":"Jackpot geknackt?","text":"Im Fernsehen läuft die Ziehung. Vier deiner Zahlen sind drin.","emoji":"🎱","conditions":{"minAge":18,"vars":{"spiel":{"min":1}}},"cooldown":5,"choices":[{"label":"Bis zur letzten Kugel zusehen","outcomes":[{"text":"Am Ende sind es vier Richtige: {€50} Gewinn.","effects":{"moneyLocal":50,"stats":{"happiness":2}}}]}]},
-  {"id":"auto_panne","title":"Panne","text":"Dein Auto bleibt auf der Autobahn liegen.","emoji":"🛠️","conditions":{"minAge":18,"flagsAll":["fuehrerschein"]},"weight":0.8,"cooldown":4,"choices":[{"label":"Den Pannendienst rufen","outcomes":[{"chance":2,"text":"Neue Kupplung: {€1400}.","effects":{"moneyLocal":-1400,"stats":{"happiness":-3}}},{"text":"Nur ein Marder hat Kabel angeknabbert.","effects":{"moneyLocal":-180}}]}]},
-  {"id":"blitzer","title":"Geblitzt","text":"Ein Brief vom Ordnungsamt: 23 km/h zu schnell.","emoji":"📸","conditions":{"minAge":18,"flagsAll":["fuehrerschein"]},"cooldown":3,"choices":[{"label":"Bezahlen und ärgern","outcomes":[{"chance":2,"text":"Bußgeld und ein Punkt in Flensburg.","effects":{"moneyLocal":-150,"vars":{"punkte":1}}},{"text":"Diesmal Fahrverbot für einen Monat.","effects":{"moneyLocal":-400,"vars":{"punkte":2},"stats":{"happiness":-3}}}]}]},
+  {"id":"auto_panne","title":"Panne","text":"Dein Auto bleibt auf der Autobahn liegen.","emoji":"🛠️","conditions":{"minAge":18,"flagsAll":["fuehrerschein"],"auto":true},"weight":1.2,"cooldown":4,"choices":[{"label":"Den Pannendienst rufen","outcomes":[{"chance":2,"text":"Neue Kupplung: {€1400}.","effects":{"moneyLocal":-1400,"stats":{"happiness":-3}}},{"text":"Nur ein Marder hat Kabel angeknabbert.","effects":{"moneyLocal":-180}}]}]},
+  {"id":"blitzer","title":"Geblitzt","text":"Ein Brief vom Ordnungsamt: 23 km/h zu schnell.","emoji":"📸","conditions":{"minAge":18,"flagsAll":["fuehrerschein"],"auto":true},"cooldown":3,"choices":[{"label":"Bezahlen und ärgern","outcomes":[{"chance":2,"text":"Bußgeld und ein Punkt in Flensburg.","effects":{"moneyLocal":-150,"vars":{"punkte":1}}},{"text":"Diesmal Fahrverbot für einen Monat.","effects":{"moneyLocal":-400,"vars":{"punkte":2},"stats":{"happiness":-3}}}]}]},
   {"id":"fuehrerschein_weg","title":"Führerschein weg","text":"Zu viele Punkte in Flensburg. Dein Führerschein ist weg.","emoji":"🚫","conditions":{"vars":{"punkte":{"min":8}},"flagsAll":["fuehrerschein"]},"once":true,"choices":[{"label":"Es hinnehmen","outcomes":[{"text":"Ab jetzt fährst du Bus. Und musst zur MPU.","effects":{"clearFlags":["fuehrerschein"],"stats":{"happiness":-8}}}]}]},
   {"id":"erbschaft_tante","title":"Eine entfernte Tante","text":"Eine Tante, die du kaum kanntest, hat dir etwas vererbt.","emoji":"📜","conditions":{"minAge":25},"weight":0.3,"once":true,"choices":[{"label":"Den Karton öffnen","outcomes":[{"chance":3,"text":"Ihr altes Porzellan. Na ja.","effects":{"stats":{"happiness":1}}},{"text":"{€25000} und ein Brief.","effects":{"moneyLocal":25000,"stats":{"happiness":6}}}]}]},
-  {"id":"immobilie_mieter","title":"Mietnomaden","text":"Die Mieter deiner Ferienwohnung zahlen seit Monaten nicht und reagieren nicht.","emoji":"🏚️","conditions":{"minAge":25,"flagsAll":["vermieter"]},"cooldown":8,"choices":[{"label":"Räumungsklage einreichen","outcomes":[{"text":"Räumungsklage, Anwaltskosten, Renovierung.","effects":{"moneyLocal":-9000,"legalCase":"mietschulden","stats":{"happiness":-6}}}]}]},
+  {"id":"immobilie_mieter","title":"Mietnomaden","text":"Die Mieter in deiner Immobilie zahlen seit Monaten nicht und reagieren nicht.","emoji":"🏚️","conditions":{"minAge":25,"flagsAll":["vermieter"],"vermietet":true},"cooldown":8,"choices":[{"label":"Räumungsklage einreichen","outcomes":[{"text":"Räumungsklage, Anwaltskosten, Renovierung.","effects":{"moneyLocal":-9000,"legalCase":"mietschulden","stats":{"happiness":-6}}}]}]},
   {
    "id": "krypto_hype",
    "title": "Alle reden von Krypto",
    "text": "Dein Schwager ist plötzlich Krypto-Millionär. Zumindest erzählt er das.",
    "emoji": "🪙",
-   "conditions": {"minAge":18,"money":{"min":5000}},
+   "conditions": {"minAge":18,"money":{"min":5000},"hasPartner":true},
    "cooldown": 8,
    "choices": [
     {"label":"{€5000} investieren","outcomes":[{"text":"Verdreifacht! Du verkaufst rechtzeitig.","effects":{"moneyLocal":10000,"stats":{"happiness":6}}},{"chance":2,"text":"Die Plattform ist pleite. Alles weg.","effects":{"moneyLocal":-5000,"stats":{"happiness":-6}}}]},
@@ -299,7 +299,8 @@
    "title": "Die Hecke",
    "text": "Der Nachbar beschwert sich, dass deine Hecke 20 Zentimeter zu hoch ist.",
    "emoji": "🌳",
-   "conditions": {"minAge":25},
+   "weight": 1.8,
+   "conditions": {"minAge":25,"wohnt":["haus","miethaus"]},
    "cooldown": 10,
    "choices": [
     {"label":"Schneiden","outcomes":[{"text":"Frieden."}]},

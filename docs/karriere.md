@@ -17,6 +17,9 @@ Was nach der letzten Beförderung kommt: Wer in einem normalen Beruf auf der obe
 
 ## Hobbys (`hobbies.ts`, `hobbies.json`)
 Höchstens drei, Stufen Neuling bis Meister. `perks` (health, grades, dating, renovierung, sprache, politik, kochen), `sector` (Kontakte), `compete` (Wettbewerb ab Fortgeschritten), `income` ab Könner.
+- Wettbewerb ist die Szene `wettbewerb`: eine Frage davor, eine mittendrin. Fragen je Hobbyart über `when.ctx` (`kunst`, `buehne`, `sport`, `kopf`, `alltag`), ohne `when` für alle. Vier Ligen (`LEAGUES`), Sieg = Aufstieg, drei Pleiten = Abstieg. Oben sinkt die Chance mit jedem Titel, Startgeld und Preis gleichen sich etwa aus.
+- `uebungen` (Zeile beim Üben) und `moments` (Zufallsmomente) in `hobbies.json`: Schlüssel ist die Hobby-Id oder die Kategorie.
+- Eigene Ereignisse fürs Malen in `events-hobby`, Bedingung `hobby: "malen"`.
 
 ## Sport (`sport.ts`, `sport.json`)
 Talent wird beim ersten Probetraining gezogen, Profiangebote ab Stärke der Stufe 1. Zustand `life.sport`, Job-Id `profisport`.
