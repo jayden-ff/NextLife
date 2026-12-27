@@ -410,7 +410,7 @@
    "weight": 0,
    "choices": [
     {"label":"„Es sieht aus wie ein Finanzminister.“","outcomes":[{"text":"Die Eltern schauen das Baby an. Dann dich. „… Stimmt.“ Es wird tatsächlich einer.","effects":{"stats":{"happiness":9}}},{"text":"Du hast bis 8:04 Uhr drei Freunde verloren.","effects":{"bondAll":-4,"stats":{"happiness":-4}}}]},
-    {"label":"Bis Mitternacht einschließen","outcomes":[{"text":"Um 23:58 Uhr ruft deine Mutter an und fragt, ob dir ihr Eintopf schmeckt.","effects":{"stats":{"happiness":3}}}]},
+    {"label":"Bis Mitternacht einschließen","conditions":{"hasRole":["mutter"]},"outcomes":[{"text":"Um 23:58 Uhr ruft deine Mutter an und fragt, ob dir ihr Eintopf schmeckt.","effects":{"stats":{"happiness":3}}}]},
     {"label":"Allen sagen, dass du sie liebst","outcomes":[{"text":"Auch dem Paketboten. Er bleibt zum Kaffee.","effects":{"bondAll":7,"vars":{"herz":2},"stats":{"happiness":13}}}]}
    ]
   },

@@ -178,6 +178,8 @@ export interface LifeData {
   completedStages: string[];
   /** Nebenjob neben Schule oder Studium. */
   sideJob?: SideJob | null;
+  /** Alle je angetretenen Nebenjobs (Ids), für die Statistik. Fehlt bei alten Spielständen. */
+  sideJobsHeld?: string[];
   /** Rentenpunkte (ein Punkt = ein Jahr Durchschnittsverdienst). */
   pensionPoints?: number;
   /** Letztes Jahr: Einnahmen und Ausgaben, für die Anzeige. */

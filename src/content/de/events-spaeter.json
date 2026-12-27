@@ -12,7 +12,7 @@
     {"label":"Die Szene heute nachstellen","outcomes":[{"text":"Gleicher Markt, gleicher Boden, gleiche Wut. Elf Leute klatschen, eine Kassiererin gibt dir die Schokolade.","effects":{"stats":{"happiness":9},"vars":{"wild":1},"fame":3}}]},
     {"label":"Den Schokoladenhersteller anschreiben","outcomes":[{"chance":2,"text":"Du bekommst {€1500} und so viel Schokolade, dass der Schrank nicht mehr zugeht.","effects":{"moneyLocal":1500,"stats":{"happiness":5}}},{"text":"Sie schicken dir eine Tafel. Zartbitter.","effects":{"stats":{"happiness":-2}}}]},
     {"label":"Löschen lassen","outcomes":[{"text":"Es verschwindet. Das Standbild mit dem Text „Ich, montags“ bleibt für immer.","effects":{"stats":{"happiness":-3}}}]},
-    {"label":"Behaupten, das seist gar nicht du","outcomes":[{"text":"Deine Mutter kommentiert öffentlich: „Lüg nicht, Schatz.“ 40.000 Likes.","effects":{"stats":{"happiness":-1},"vars":{"fies":1}}}]}
+    {"label":"Behaupten, das seist gar nicht du","conditions":{"hasRole":["mutter"]},"outcomes":[{"text":"Deine Mutter kommentiert öffentlich: „Lüg nicht, Schatz.“ 40.000 Likes.","effects":{"stats":{"happiness":-1},"vars":{"fies":1}}}]}
    ]
   },
   {
@@ -34,7 +34,7 @@
    "id": "spaet_kartoffel",
    "title": "Gerda lebt",
    "emoji": "🥔",
-   "text": "Deine Eltern rufen an. Hinter der Heizung in deinem alten Zimmer wächst eine Pflanze. Es ist Gerda, deine Kartoffel.",
+   "text": "Anruf aus deinem Elternhaus: Hinter der Heizung in deinem alten Zimmer wächst eine Pflanze. Es ist Gerda, deine Kartoffel.",
    "conditions": {"minAge":18,"flagsNone":["inHaft"]},
    "weight": 0,
    "once": true,

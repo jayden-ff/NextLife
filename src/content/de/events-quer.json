@@ -7,7 +7,7 @@
    "emoji": "📦",
    "conditions": {"minAge":20,"taten":{"min":2},"hasPartner":true},
    "choices": [
-    {"label":"Alles erzählen, von Anfang an","outcomes":[{"chance":2,"text":"Es dauert bis halb vier. {name} macht zwischendurch Rührei. „Ab jetzt fragst du mich vorher.“","effects":{"bond":10,"stats":{"happiness":4},"vars":{"herz":1}}},{"text":"{name} hört bis zum Ende zu und zieht dann die Wanderschuhe an. Mit Koffer.","effects":{"breakUp":true,"stats":{"happiness":-10}}}]},
+    {"label":"Alles erzählen, von Anfang an","outcomes":[{"chance":2,"text":"Es dauert bis halb vier. {name} macht zwischendurch Rührei. „Ab jetzt fragst du mich vorher.“","effects":{"bond":10,"stats":{"happiness":4},"vars":{"herz":1}}},{"text":"{name} hört bis zum Ende zu und zieht dann die Wanderschuhe an. Mit Koffer.","effects":{"breakUp": "krise","stats":{"happiness":-10}}}]},
     {"label":"„Das ist für deinen Geburtstag.“","outcomes":[{"chance":2,"text":"Jetzt musst du eine Kreuzfahrt buchen. Sie ist scheußlich und sehr teuer.","effects":{"moneyLocal":-4500,"bond":8,"stats":{"happiness":2}}},{"text":"„Mein Geburtstag war letzte Woche.“ Du hattest ihn vergessen. Das wiegt schwerer als das Geld.","effects":{"bond":-15,"stats":{"happiness":-5}}}]},
     {"conditions":{"wesen":["gerissen","charmant"]},"label":"{name} mit ins Boot holen, mit Gewinnbeteiligung","outcomes":[{"chance":2,"text":"{name} hat nach zwanzig Minuten drei Schwachstellen in deinem Plan gefunden. Und einen Namen für euch beide.","effects":{"bond":14,"stats":{"happiness":8},"underworld":4,"vars":{"wild":1}}},{"text":"{name} will sechzig Prozent. Ihr einigt euch auf sechzig Prozent.","effects":{"bond":6,"stats":{"happiness":2},"underworld":2}}]},
     {"conditions":{"hasJob":true},"label":"Behaupten, das gehöre deinem Chef","outcomes":[{"text":"{name} ruft dort an, um sich zu beschweren. Dein Chef sagt sehr langsam: „Ja. Genau. Meins.“ Montag will er es sehen.","effects":{"jobPerformance":6,"moneyLocal":-3000,"stats":{"happiness":-4}}}]},
@@ -293,7 +293,7 @@
    "emoji": "📝",
    "conditions": {"minAge":22,"job":["schule","nachhilfeschule","fahrschule","musikschule"]},
    "choices": [
-    {"label":"Bei der Note bleiben","outcomes":[{"chance":2,"text":"Lange Stille. Dann öffnet {name} den Kasten. Es ist eine Geige. „Endlich jemand, der ihn ernst nimmt.“","effects":{"stats":{"happiness":9},"jobPerformance":8,"vars":{"herz":1},"setFlags":["gefallen_gut"]}},{"text":"Am nächsten Morgen hat dein Auto keine Reifen mehr. Aber es steht ordentlich auf vier Mathebüchern.","effects":{"stats":{"happiness":-6},"moneyLocal":-900,"jobPerformance":5}}]},
+    {"label":"Bei der Note bleiben","conditions":{"auto":true},"outcomes":[{"chance":2,"text":"Lange Stille. Dann öffnet {name} den Kasten. Es ist eine Geige. „Endlich jemand, der ihn ernst nimmt.“","effects":{"stats":{"happiness":9},"jobPerformance":8,"vars":{"herz":1},"setFlags":["gefallen_gut"]}},{"text":"Am nächsten Morgen hat dein Auto keine Reifen mehr. Aber es steht ordentlich auf vier Mathebüchern.","effects":{"stats":{"happiness":-6},"moneyLocal":-900,"jobPerformance":5}}]},
     {"label":"Kostenlose Nachhilfe anbieten, zweimal die Woche","outcomes":[{"text":"Emil ist gar nicht dumm, er ist nur müde. Er muss nachts Schmiere stehen. Ihr ändert zusammen den Dienstplan.","effects":{"stats":{"happiness":8},"vars":{"herz":2},"underworld":3,"followUp":{"event":"quer_klassenbester","inYears":[8,14]}}}]},
     {
      "label": "Aus der Fünf eine Zwei machen",

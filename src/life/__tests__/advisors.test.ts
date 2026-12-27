@@ -7,6 +7,7 @@ import {
   advisorReport,
   answerMarketPrompt,
   answerScene,
+  autoScene,
   competeHobby,
   competeOption,
   fireAdvisor,
@@ -162,20 +163,36 @@ describe('Hobbys', () => {
     life(s).hobbies![0].skill = 95;
     const opt = competeOption(s, content, 'schach')!;
     expect(opt.eligible).toBe(true);
-    expect(opt.chance).toBeGreaterThan(0.8);
+    expect(opt.chance).toBeGreaterThan(0.7);
     let won = false;
     for (let seed = 1; seed < 10 && !won; seed++) {
       const t = structuredClone(s);
       t.rngState = seed;
-      const r = competeHobby(t, content, 'schach');
+      const r = { state: autoScene(competeHobby(t, content, 'schach').state, content, 'best') };
       if (hasFlag(r.state, 'hobby_sieg')) {
         won = true;
         expect(r.state.character.money).toBeGreaterThan(t.character.money);
+        // Der Sieg führt in eine schwerere Liga mit Startgeld.
+        life(r.state).hobbies![0].competed = false;
+        const up = competeOption(r.state, content, 'schach')!;
+        expect(up.liga).toBe(1);
+        expect(up.fee).toBeGreaterThan(0);
+        expect(up.chance).toBeLessThan(opt.chance);
       }
     }
     expect(won).toBe(true);
     s = competeHobby(s, content, 'schach').state;
     expect(competeOption(s, content, 'schach')!.eligible).toBe(false);
+  });
+
+  it('Titel in Serie werden immer schwerer', () => {
+    const s = startHobby(adult(), content, 'malen').state;
+    const h = life(s).hobbies![0];
+    Object.assign(h, { skill: 100, liga: 3 });
+    const first = competeOption(s, content, 'malen')!.chance;
+    h.titel = 5;
+    expect(first).toBeLessThan(0.4);
+    expect(competeOption(s, content, 'malen')!.chance).toBeLessThan(first / 2);
   });
 
   it('bringen ab Könner Nebeneinkommen, aber nur wenn geübt', () => {

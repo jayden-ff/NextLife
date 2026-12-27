@@ -21,6 +21,7 @@ export * from './insel-heim';
 export * from './ziele';
 export * from './haustiere';
 export * from './familie';
+export * from './ehekrise';
 export * from './klasse';
 export * from './schicksal';
 export * from './kinder';
@@ -95,6 +96,7 @@ export * from './schnapsidee';
 export * from './wege';
 export * from './krone';
 export * from './nachhall';
+export * from './vorgeschichte';
 export * from './duell';
 export * from './duell-taten';
 /* Eigener Staat: Die Ansicht importiert direkt aus staat.ts und staat-aktionen.ts, die Namen dort sind zu allgemein für diese Sammelstelle. */

@@ -163,7 +163,7 @@
    "choices": [
     {"label":"Den Rentenausweis zeigen","outcomes":[{"chance":2,"text":"Er ruft den Chef, der Chef ruft seine Mutter. Sie kennt dich aus der Schule. Du kommst rein.","effects":{"stats":{"happiness":10}}},{"text":"„Den hast du von deinem Opa.“","effects":{"stats":{"happiness":-3}}}]},
     {"label":"Von früher erzählen, bis er aufgibt","outcomes":[{"text":"Nach vierzig Minuten macht er die Tür auf. Nicht für dich, er will weg. Du gehst trotzdem rein.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
-    {"label":"Deine Kinder anrufen, sie sollen dich abholen","outcomes":[{"text":"Deine Familie unterschreibt als erziehungsberechtigt. Ihr lacht bis nach Hause.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
+    {"label":"Deine Kinder anrufen, sie sollen dich abholen","conditions":{"children":{"min":1}},"outcomes":[{"text":"Deine Familie unterschreibt als erziehungsberechtigt. Ihr lacht bis nach Hause.","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
     {"label":"Vor der Tür tanzen","outcomes":[{"text":"Nach einer Stunde ist die Schlange auch am Tanzen. Drinnen ist es leer.","effects":{"stats":{"fitness":6,"happiness":9}}}]},
     {"label":"Weinen, die Hormone sind zurück","outcomes":[{"text":"Der Türsteher gibt dir ein Taschentuch und eine Limo. Du bist verliebt, etwa zwanzig Minuten.","effects":{"stats":{"happiness":3}}}]},
     {"label":"Nach Hause gehen und Türen knallen","outcomes":[{"text":"Du knallst alle Türen, die du abbezahlt hast. Es tut sehr gut.","effects":{"stats":{"happiness":5}}}]},
@@ -535,7 +535,7 @@
   {
    "id": "chaos_pech_detektiv",
    "title": "Der Mann im Gebüsch",
-   "text": "Seit Wochen folgt dir ein Detektiv. Die Versicherung glaubt nicht, dass ein Mensch so viel Pech haben kann. Gerade ist er in deinen Gartenteich gefallen.",
+   "text": "Seit Wochen folgt dir ein Detektiv. Die Versicherung glaubt nicht, dass ein Mensch so viel Pech haben kann. Gerade ist er in den Gartenteich der Nachbarn gefallen.",
    "emoji": "🕵️",
    "conditions": {"minAge":20,"flagsNone":["inHaft"]},
    "weight": 0,

@@ -1,7 +1,7 @@
 import { clampStat, inRange, type ConditionHandlers, type EffectHandlers, type GameState, type Range, type Rng } from '../core';
 import { endJob, jobDef, makeJobOffer, promote } from './career';
 import { sceneEffect } from './scenes';
-import { BACK_BOND, addPerson, breakUp, isLost, joinCircle, living, loseTouch, partnerOf, people, personAge, personById, personDies, type Role } from './people';
+import { BACK_BOND, addPerson, breakUp, isLost, joinCircle, living, loseTouch, partnerOf, people, personAge, personById, personDies, schockKrise, type Role } from './people';
 import type { LifeContent, LifeData } from './types';
 import { log, setFlag } from './util';
 import { world } from './world';
@@ -199,10 +199,11 @@ export function lifeEffectHandlers(content: LifeContent): EffectHandlers {
       const p = subject(s);
       if (p) personDies(s, p, s.character.age, String(v === true ? 'unbekannt' : v));
     },
-    /** Trennung von der beteiligten Person (Partner). */
-    breakUp: (s) => {
+    /** Trennung von der beteiligten Person (Partner). "krise": Verheiratete rutschen nur in die Ehekrise. "fair": halbe Kosten. */
+    breakUp: (s, v) => {
       const p = subject(s) ?? partnerOf(s);
-      if (p && (p.role === 'partner' || p.role === 'ehepartner')) breakUp(s, p, tr`Trennung von ${p.firstName}.`);
+      if (v === 'krise' && p?.role === 'ehepartner' && !p.spieler) return schockKrise(s, p);
+      if (p && (p.role === 'partner' || p.role === 'ehepartner')) breakUp(s, p, tr`Trennung von ${p.firstName}.`, v === 'fair');
     },
     /** Neue Person: { "role": "freund", "origin": "hobby:musik", "ageRange": [-3, 3] } (Alter relativ). */
     addPerson: (s, v, rng) => {

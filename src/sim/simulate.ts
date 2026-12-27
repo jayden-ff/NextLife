@@ -309,7 +309,7 @@ export function playLife(seed: number, catalog: EventCatalog, content: LifeConte
       }
       for (const h of life(s).hobbies ?? []) {
         try_(() => practiceHobby(s, content, h.id).state);
-        if (competeOption(s, content, h.id)?.eligible) try_(() => competeHobby(s, content, h.id).state);
+        if (competeOption(s, content, h.id)?.eligible) try_(() => scene(competeHobby(s, content, h.id).state));
       }
 
       // Berater: Steuerberater ab gutem Einkommen, Finanzberater bei großem Depot, Arzt im Alter (wenn bezahlbar).

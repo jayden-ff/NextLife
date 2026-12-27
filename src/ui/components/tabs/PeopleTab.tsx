@@ -1,7 +1,7 @@
 /* Thema Menschen: Beziehungen, Aktionen mit Personen, Haustiere. */
 import { useState } from 'react';
 import type { Game } from '../../../app/useGame';
-import { BACK_BOND, fateView, adoptionView, startAdoption, kidView, STAT_ICON, adultOk, nightBlocker, nightCost, startNight, startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, currentStage, parentView, yearlyStudyCost, type Person, type Role, formatMoney } from '../../../life';
+import { krisenText, BACK_BOND, fateView, adoptionView, startAdoption, kidView, STAT_ICON, adultOk, nightBlocker, nightCost, startNight, startDate, setWill, willCost, willKids, interact, life, interactionsFor, partnerOf, people, personAge, roleLabel, currentStage, parentView, yearlyStudyCost, type Person, type Role, formatMoney } from '../../../life';
 import { STAT_KEYS } from '../../../core';
 import { tr } from '../../../i18n';
 import { DuellSection } from '../duell/DuellSection';
@@ -154,6 +154,7 @@ function PersonRow({ p, open, onToggle, game }: { p: Person; open: boolean; onTo
           <span className="bond" aria-label={tr`Bindung ${p.bond} von 100`}><span style={{ transform: `scaleX(${p.bond / 100})` }} /></span>
         </span>
       </button>
+      {krisenText(p) && <p className="muted small">{krisenText(p)}</p>}
       {open && kid && pAge >= 1 && (
         <p className="muted small">
           {pAge >= 18 && <span style={{ display: 'block' }}>{kid.traits.map((t) => `${t.emoji} ${t.name}`).join('  ')}</span>}
