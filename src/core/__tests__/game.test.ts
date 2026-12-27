@@ -1,3 +1,4 @@
+import { changeStat } from '../effects';
 import { describe, expect, it } from 'vitest';
 import { createCatalog } from '../events';
 import { MAX_AGE, ageUp, choose, deathChance, newLife, pendingChoices } from '../game';
@@ -113,5 +114,23 @@ describe('deathChance', () => {
   it('steigt mit dem Alter und sinkt mit der Gesundheit', () => {
     expect(deathChance(80, 50)).toBeGreaterThan(deathChance(40, 50));
     expect(deathChance(60, 90)).toBeLessThan(deathChance(60, 20));
+  });
+});
+
+describe('Bremse nahe am Maximum', () => {
+  it('Intelligenz steigt oben langsam, kleine Gewinne sparen sich an, Verluste zählen voll', () => {
+    const s = newLife({ seed: 1 });
+    s.character.stats.smarts = 40;
+    changeStat(s, 'smarts', 5);
+    expect(s.character.stats.smarts).toBe(45);
+    s.character.stats.smarts = 90;
+    changeStat(s, 'smarts', 2);
+    expect(s.character.stats.smarts).toBe(90);
+    changeStat(s, 'smarts', 2);
+    expect(s.character.stats.smarts).toBe(91);
+    changeStat(s, 'smarts', -5);
+    expect(s.character.stats.smarts).toBe(86);
+    for (let i = 0; i < 200; i++) changeStat(s, 'smarts', 2);
+    expect(s.character.stats.smarts).toBe(100);
   });
 });

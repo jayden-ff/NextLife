@@ -145,6 +145,8 @@ export interface GameState {
   eventCounts?: Record<string, number>;
   /** Welche Antworten aus einem Pool schon zu sehen waren, je Pool ein Bitfeld (siehe core/pool.ts). */
   gezeigt?: Record<string, number>;
+  /** Angesparte Bruchteile gebremster Werte (siehe changeStat in core/effects.ts). */
+  statRest?: Partial<Record<StatKey, number>>;
   /** Geplante Folgeereignisse. */
   scheduled?: ScheduledEvent[];
   /** Person des zuletzt gezogenen Ereignisses (für Effekte und Platzhalter). */

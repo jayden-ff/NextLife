@@ -4,7 +4,7 @@
 Jede Person hat Rolle, Alter und Bindung 0 bis 100, die ohne Pflege sinkt. Neue Personen nur über `addPerson` (Vorname passend zum Land, nie doppelt). `Person.estate` ist bekanntes Vermögen für das Erbe, `otherParentId` der andere Elternteil.
 Aktionen aus anderen Modulen: `registerInteractions` (`untat.ts`, `nacht.ts`), mit `dark: true` hinter „Hinterhältig“, `chance` wird angezeigt.
 Nachtleben (`nacht.ts`, `nacht.json`, ab 18): Szene `nacht` einmal im Jahr, intime Aktionen mit Partner, Ex und Bekannten. Wer vergeben ist, riskiert das Flag `affaere`. Flags `wilde_nacht`, `peinlich_tattoo`.
-Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Freunde, Kinder, Hobbys, Rücklagen, Stress, Gesundheit).
+Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Freunde, Kinder, Hobbys, Rücklagen, Stress, Gesundheit). Darunter steigt es jährlich, darüber verblasst es (15 % des Abstands). Gewinne bei Glück und Intelligenz bremst `changeStat` (`core/effects.ts`) ab 60 zunehmend, Verluste zählen voll. Werte der Spielfigur deshalb nur über `addStat` oder Effekte ändern.
 
 ## Ehekrise (`ehekrise.ts`, `events-ehe`)
 Der Partner reicht nie ohne Vorwarnung die Scheidung ein. Unter Bindung 35 beginnt `Person.krise` mit drei Stufen (Warnung, Krise, Ultimatum), je Jahr eine Frage `ehe_…` (`weight: 0`). Frühestens ein Jahr nach dem gestellten Ultimatum folgt die Scheidung, wenn die Bindung unter 30 liegt. Ab 45 ist die Krise vorbei, die nächste beginnt frühestens nach drei Jahren (unter 15 sofort). In Haft pausiert alles.

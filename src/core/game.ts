@@ -1,5 +1,5 @@
 /* Runde des Spielkerns: neues Leben, altern, Entscheidung treffen, Sterblichkeit. */
-import { applyEffects, clampStat, kill } from './effects';
+import { applyEffects, changeStat, clampStat, kill } from './effects';
 import { conditionContext, drawEvent, formatText, isEligible, pickChoices, pickOutcome, type EventCatalog } from './events';
 import { Rng, randomSeed } from './rng';
 import { STAT_KEYS, type Character, type GameEvent, type GameState, type Outcome, type Stats } from './types';
@@ -55,13 +55,14 @@ export function deathChance(age: number, health: number): number {
 }
 
 /** Natürliche Veränderung pro Jahr, bevor Ereignisse greifen. Annahme, bewusst klein gehalten. */
-function naturalDrift(ch: Character, rng: Rng): void {
+function naturalDrift(state: GameState, rng: Rng): void {
+  const ch = state.character;
   const s = ch.stats;
   if (ch.age > 30) s.fitness = clampStat(s.fitness - rng.int(0, 2));
   if (ch.age > 50) s.health = clampStat(s.health - rng.int(0, ch.age > 70 ? 3 : 2));
   if (ch.age > 60) s.looks = clampStat(s.looks - rng.int(0, 2));
-  if (ch.age <= 18) s.smarts = clampStat(s.smarts + rng.int(0, 2));
-  s.happiness = clampStat(s.happiness + rng.int(-2, 2));
+  if (ch.age <= 18) changeStat(state, 'smarts', rng.int(0, 2));
+  changeStat(state, 'happiness', rng.int(-2, 2));
 }
 
 function cloneState(state: GameState): GameState {
@@ -120,7 +121,7 @@ export function ageUp(state: GameState, catalog: EventCatalog): TurnResult {
   const rng = new Rng(next.rngState);
 
   ch.age += 1;
-  naturalDrift(ch, rng);
+  naturalDrift(next, rng);
 
   if (ch.stats.health <= 0) kill(ch, tr`gesundheitliche Gründe`);
   else if (ch.age >= MAX_AGE) kill(ch, tr`Altersschwäche`);
