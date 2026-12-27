@@ -175,6 +175,16 @@ export function runYearHooks(state: GameState, content: LifeContent, rng: Rng, a
   for (const fn of yearHooks) fn(state, content, rng, age);
 }
 
+type CareerStepFn = (state: GameState, content: LifeContent, wie: 'neu' | 'intern', stufe: number) => void;
+const careerStepFns: CareerStepFn[] = [];
+/** Nach einer Einstellung („neu“) oder Beförderung („intern“). stufe: mitgebrachte Stufe über der Karrierespitze (leitung.ts). */
+export function registerCareerStep(fn: CareerStepFn) {
+  careerStepFns.push(fn);
+}
+export function runCareerSteps(state: GameState, content: LifeContent, wie: 'neu' | 'intern', stufe: number) {
+  for (const fn of careerStepFns) fn(state, content, wie, stufe);
+}
+
 type DismissalFn = (state: GameState, job: CurrentJob, age: number) => void;
 const dismissalFns: DismissalFn[] = [];
 /** Unfreiwillige Entlassung (nicht bei Abfindung oder eigener Kündigung). age = Lebensjahr, in dem sie gilt. */
