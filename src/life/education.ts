@@ -1,5 +1,5 @@
 import { book, runStudyAid } from './hooks';
-import { clampStat, Rng, type GameState, type StatKey } from '../core';
+import { changeStat, clampStat, Rng, type GameState, type StatKey } from '../core';
 import {
   WORLD,
   formatLocalMoney,
@@ -72,7 +72,7 @@ function log(state: GameState, text: string, age = state.character.age) {
 }
 
 function addStat(state: GameState, key: StatKey, delta: number) {
-  state.character.stats[key] = clampStat(state.character.stats[key] + delta);
+  changeStat(state, key, delta);
 }
 
 function withRng<T>(state: GameState, fn: (rng: Rng) => T): T {

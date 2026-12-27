@@ -23,6 +23,8 @@ export interface EventCatalog {
   eventFilter?: EventFilter;
   year?: (state: GameState) => number;
   mortality?: (state: GameState, chance: number) => number;
+  /** Genauere Ursache für einen natürlichen oder gesundheitlichen Tod, z. B. aus der Krankenakte. */
+  deathCause?: (state: GameState) => string | undefined;
 }
 
 /** Zusätzlicher Filter für die Zufallsziehung (z. B. in Haft nur Haft-Ereignisse). */
@@ -40,6 +42,8 @@ export interface CatalogOptions {
   year?: (state: GameState) => number;
   /** Verändert die Chance auf einen natürlichen Tod, z. B. durch eine Sonderregel. */
   mortality?: (state: GameState, chance: number) => number;
+  /** Genauere Ursache für einen natürlichen oder gesundheitlichen Tod, z. B. aus der Krankenakte. */
+  deathCause?: (state: GameState) => string | undefined;
 }
 
 /** Prüft die Ereignisdaten und baut einen Katalog. Wirft bei Fehlern mit allen Meldungen auf einmal. */
@@ -63,6 +67,7 @@ export function createCatalog(data: unknown, options: CatalogOptions = {}): Even
     eventFilter: options.eventFilter,
     year: options.year,
     mortality: options.mortality,
+    deathCause: options.deathCause,
   };
 }
 

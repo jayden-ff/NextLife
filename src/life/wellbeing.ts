@@ -15,7 +15,7 @@ import { tr } from '../i18n';
  * Warum: Ohne diesen Ausgleich summierten sich kleine Abzüge (Einsamkeit, Jobstress, Krankheiten, Todesfälle)
  * über Jahrzehnte, und viele Leben endeten ab 60 bei Glück 0 bis 10, selbst mit viel Vermögen.
  * Jetzt zieht die Grundzufriedenheit ein tiefes Glück jedes Jahr ein Stück nach oben (35 % des Abstands, höchstens +8).
- * Was darüber liegt, bleibt: Aktivitäten, Hobbys und schöne Ereignisse können Glück weiter heben.
+ * Was darüber liegt, verblasst jedes Jahr ein wenig (Gewöhnung). Aktivitäten, Hobbys und schöne Ereignisse heben es wieder.
  *
  * happinessFactors() liefert die Gründe als Liste, damit die Anzeige erklären kann, wie man gegensteuert.
  */
@@ -34,6 +34,9 @@ export const BASE_CONTENTMENT = 45;
 /** Anteil des Abstands zur Grundzufriedenheit, der jedes Jahr aufgeholt wird. */
 export const CONTENTMENT_PULL = 0.35;
 export const CONTENTMENT_MAX_STEP = 8;
+/** Anteil des Überschusses, der jedes Jahr verblasst. Kinder sind von sich aus zufriedener. */
+export const HAPPINESS_FADE = 0.15;
+const CHILD_CONTENTMENT = 70;
 
 function hobbyList(state: GameState): Hobby[] {
   return (state.extra.life as { hobbies?: Hobby[] } | undefined)?.hobbies ?? [];
@@ -90,10 +93,15 @@ export function contentment(state: GameState, content?: LifeContent): number {
 
 /** Im Jahreslauf: tiefes Glück ein Stück Richtung Grundzufriedenheit ziehen. */
 export function yearWellbeing(state: GameState, content: LifeContent, age: number) {
-  if (age < 14 || !state.character.alive) return;
-  const target = contentment(state, content);
+  if (!state.character.alive) return;
+  const target = age < 14 ? CHILD_CONTENTMENT : contentment(state, content);
   const h = state.character.stats.happiness;
-  if (h >= target) return;
+  if (h >= target) {
+    const fade = Math.round((h - target) * HAPPINESS_FADE);
+    if (fade > 0) addStat(state, 'happiness', -fade);
+    return;
+  }
+  if (age < 14) return;
   const step = Math.min(CONTENTMENT_MAX_STEP, Math.round((target - h) * CONTENTMENT_PULL));
   if (step > 0) addStat(state, 'happiness', step);
 }
