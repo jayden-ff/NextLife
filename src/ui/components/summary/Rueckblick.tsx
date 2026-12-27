@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import type { GameState } from '../../../core';
 import { allEvents } from '../../../content';
-import { chaosRule, chaosStatus, eulogy, lifeChapters, speakerLabel, statSeries, summarizeLife, turningPoints, type Chapter, type LifeContent, type Moment } from '../../../life';
+import { chaosRule, chaosStatus, eulogy, krankenbilanz, lifeChapters, speakerLabel, statSeries, summarizeLife, turningPoints, type Chapter, type LifeContent, type Moment } from '../../../life';
 import { lifeWood } from '../../../meta';
 import { tr } from '../../../i18n';
 import { useT } from '../../../i18n/useT';
@@ -19,6 +19,7 @@ const RARE = new Map((allEvents as { id: string; weight?: number; once?: boolean
 export function Rueckblick({ state, content }: { state: GameState; content: LifeContent }) {
   const t = useT();
   const s = summarizeLife(state);
+  const health = krankenbilanz(state, content);
   const wood = useMemo(() => lifeWood(state, content), [state, content]);
   const speech = useMemo(() => eulogy(state, content), [state, content]);
   const chapters = useMemo(() => lifeChapters(state, PHASES.map((p) => p.from), (id) => RARE.get(id) ?? 0), [state]);
@@ -51,6 +52,9 @@ export function Rueckblick({ state, content }: { state: GameState; content: Life
       <h3 className="summary-subtitle">{tr`Eckdaten`}</h3>
       <dl className="summary-grid">
         <dt>{t('label.causeOfDeath')}</dt><dd>{s.causeOfDeath}</dd>
+        {health.ueberstanden.length > 0 && <><dt>{tr`Überstanden`}</dt><dd>{health.ueberstanden.map((x) => x.n > 1 ? `${x.def.name} (${x.n}×)` : x.def.name).join(', ')}</dd></>}
+        {health.chronisch.length > 0 && <><dt>{tr`Chronisch krank`}</dt><dd>{health.chronisch.map((x) => x.def.name).join(', ')}</dd></>}
+        {health.offen.length > 0 && <><dt>{tr`Zuletzt krank`}</dt><dd>{health.offen.map((x) => x.def.name).join(', ')}</dd></>}
         <dt>{tr`Geboren in`}</dt><dd>{getCity(world(state).birthCityId).name}</dd>
         <dt>{tr`Zuletzt in`}</dt><dd>{getCity(world(state).cityId).name}</dd>
         <dt>{t('label.education')}</dt><dd>{best ? qualificationName(best.def.id, best.record.countryId) : t('education.none')}</dd>

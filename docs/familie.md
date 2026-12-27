@@ -6,6 +6,11 @@ Aktionen aus anderen Modulen: `registerInteractions` (`untat.ts`, `nacht.ts`), m
 Nachtleben (`nacht.ts`, `nacht.json`, ab 18): Szene `nacht` einmal im Jahr, intime Aktionen mit Partner, Ex und Bekannten. Wer vergeben ist, riskiert das Flag `affaere`. Flags `wilde_nacht`, `peinlich_tattoo`.
 Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Freunde, Kinder, Hobbys, Rücklagen, Stress, Gesundheit). Darunter steigt es jährlich, darüber verblasst es (15 % des Abstands). Gewinne bei Glück und Intelligenz bremst `changeStat` (`core/effects.ts`) ab 60 zunehmend, Verluste zählen voll. Werte der Spielfigur deshalb nur über `addStat` oder Effekte ändern.
 
+## Krankheiten (`health.ts`, `diseases.json`)
+- **Verlauf:** Akutes (`duration`) ist nach einem Jahr überstanden oder hinterlässt eine Folge (`folge`, z. B. nach Schlaganfall, Reha halbiert die Chance). Heilbares kann jedes Jahr in Behandlung heilen und wird nach vier Jahren chronisch. `manage` ist immer chronisch, manches klingt ab (`abklingen`). Unbehandelt vergeht nur, was `selbst` hat.
+- **Folgen:** Chronisches meldet sich mit Schüben (`schub`): Gesundheit, Glück und Leistung im Job sinken, behandelt seltener. Behandelte Vorerkrankungen erhöhen Risiken nur halb so stark. `rueckfall` erhöht das Risiko nach überstandener Krankheit.
+- **Krankenakte** (`life.krankenakte`): jede Diagnose mit Anfang und Ende. Daraus kommen die Bilanz am Lebensende (`krankenbilanz`) und die Todesursache (`deathCause`: `tod`, bei mehreren gewinnt `todRang`). Neue Krankheiten, an denen man sterben kann, brauchen beide Felder.
+
 ## Ehekrise (`ehekrise.ts`, `events-ehe`)
 Der Partner reicht nie ohne Vorwarnung die Scheidung ein. Unter Bindung 35 beginnt `Person.krise` mit drei Stufen (Warnung, Krise, Ultimatum), je Jahr eine Frage `ehe_…` (`weight: 0`). Frühestens ein Jahr nach dem gestellten Ultimatum folgt die Scheidung, wenn die Bindung unter 30 liegt. Ab 45 ist die Krise vorbei, die nächste beginnt frühestens nach drei Jahren (unter 15 sofort). In Haft pausiert alles.
 - Gegenmittel: Antworten, Paartherapie, Aussprache. Hinweis unter „Was ansteht“ und an der Person.
