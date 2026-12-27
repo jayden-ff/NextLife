@@ -11,6 +11,12 @@ Glück pendelt sich auf eine Grundzufriedenheit ein (`wellbeing.ts`: Partner, Fr
 - **Folgen:** Chronisches meldet sich mit Schüben (`schub`): Gesundheit, Glück und Leistung im Job sinken, behandelt seltener. Behandelte Vorerkrankungen erhöhen Risiken nur halb so stark. `rueckfall` erhöht das Risiko nach überstandener Krankheit.
 - **Krankenakte** (`life.krankenakte`): jede Diagnose mit Anfang und Ende. Daraus kommen die Bilanz am Lebensende (`krankenbilanz`) und die Todesursache (`deathCause`: `tod`, bei mehreren gewinnt `todRang`). Neue Krankheiten, an denen man sterben kann, brauchen beide Felder.
 
+## Ehekrise (`ehekrise.ts`, `events-ehe`)
+Der Partner reicht nie ohne Vorwarnung die Scheidung ein. Unter Bindung 35 beginnt `Person.krise` mit drei Stufen (Warnung, Krise, Ultimatum), je Jahr eine Frage `ehe_…` (`weight: 0`). Frühestens ein Jahr nach dem gestellten Ultimatum folgt die Scheidung, wenn die Bindung unter 30 liegt. Ab 45 ist die Krise vorbei, die nächste beginnt frühestens nach drei Jahren (unter 15 sofort). In Haft pausiert alles.
+- Gegenmittel: Antworten, Paartherapie, Aussprache. Hinweis unter „Was ansteht“ und an der Person.
+- Effekt `breakUp`: `true` trennt sofort (nur, wenn die Antwort das klar sagt), `"krise"` für überraschende Ausgänge (Verheiratete rutschen in die Krise, Paare trennen sich), `"fair"` trennt mit halben Kosten.
+- Ohne Trauschein kommt mindestens ein Jahr vor der Trennung eine Warnung (`Person.wackelt`).
+
 ## Schulklasse (`klasse.ts`, `klasse.json`, `events-klasse`, `events-klassevonfrueher`)
 Ab der Einschulung acht feste Mitschüler (zwei je Clique, jeder mit Typ) und Lehrkräfte. Sie liegen in `life.klasse.list`, nicht im Bekanntenkreis; `joinCircle` holt sie bei Freundschaft oder Beziehung nach `people.list`, `Person.schule` bleibt. Der Jahreslauf besetzt Rivale (ab 8) und Schwarm (ab 12), mischt beim Schulwechsel zwei Plätze neu und gibt beim Abschluss jedem einen Beruf (`spaeter`). Schulfreunde aus `yearPeople` und `addPerson` kommen zuerst aus der Klasse.
 - Person im Ereignis: `subject: { klasse: "rivale" | "schwarm" | "lehrer" | "schueler" | "freund" | <typ> }`, auch als Liste. Mit `new` daneben gibt es Ersatz, wenn niemand passt (alte Spielstände).
