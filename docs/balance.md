@@ -9,6 +9,7 @@
 - Stand 2026-12-23, `./bl sim aktiv 300` vor und nach den Antwort-Pools: 27 % und 27 % Millionäre, Median 349.000 und 319.000 €, Lebensdauer beide Male 77. Die Pools verschieben die Balance nicht. Neue Antworten bringen im Mittel weniger Geld als die ursprünglichen (rund 300 statt 550 € je Ereignis mit Geld), so soll es bleiben.
 - Stand 2026-12-24: Lebensstil von 0,82 auf 0,84, weil 26 % der Leben Millionär wurden. Mit 320 aktiven Leben danach 20 % Millionäre, Median 271.000 €, Lebensdauer 78, im Minus 6 %. Leitplanken spielen jetzt 160 statt 80 Leben, damit sie nicht mehr vom Zufall rot werden.
 - Stand 2026-12-24, nach Schönheits-OPs, Querereignissen und Wiedersehen: Lebensstil von 0,84 auf 0,85, weil die Leitplanke bei 160 Leben 29 % Millionäre zeigte. Mit 640 aktiven Leben (Seeds ab 5000 und ab 9000) waren es 24 %, Median rund 260.000 €, danach 22 % und 215.000 €. Zwei Blöcke zu 320 Leben lagen dabei bis zu 5 Punkte auseinander: kleine Änderungen nur mit mehreren Seed-Blöcken beurteilen.
+- Stand 2026-12-27, Notgroschen, Sparplan nach den Kosten, Ausgaben mit 10 bis 17 (320 aktive Leben, vorher und nachher): Konto mit 18 im Median 19.200 und 7.500 €, Jahre im Minus je Leben 1,4 und 0,7, Vermögen beim Tod 236.000 und 230.000 €, Millionäre 20 und 19 %.
 - Kriminell um 225.000 €, Korruption lohnt im Mittel nicht. Vollzeit-Creator: 35 % erreichen 1 Mio. Follower, 2 % werden Superstar. Sport-Bot: 52 % Profi, 14 % erste Liga.
 
 ## Stellschrauben

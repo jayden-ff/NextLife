@@ -1,7 +1,7 @@
 /* Jahresbilanz mit Einnahmen und Ausgaben je Zeile und Wahl des Lebensstils. Neue Kostenarten in lineInfo eintragen. */
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Game } from '../../app/useGame';
-import { formatMoney, life, lifestyleOf, lifestylePreview, setLifestyle, INFO_LINES, type LifestyleId } from '../../life';
+import { formatMoney, life, lifestyleOf, lifestylePreview, setLifestyle, setTeenSaver, yearForecast, INFO_LINES, type LifestyleId } from '../../life';
 import { tr } from '../../i18n';
 
 type Group = 'in' | 'abzug' | 'aus' | 'umbuchung';
@@ -44,6 +44,7 @@ export function lineInfo(key: string): { emoji: string; label: string; group: Gr
     wohnen: ['🏠', tr`Wohnen (Miete, Nebenkosten, Eigentum)`, 'aus'],
     alltag: ['🛒', tr`Alltag (Essen, Kleidung, Handy, Fahrkarten)`, 'aus'],
     lebensstil: ['🎉', tr`Lebensstil (Ausgehen, Reisen, Shopping)`, 'aus'],
+    jugend: ['📱', tr`Handy, Ausgehen, Kleidung (eigenes Geld)`, 'aus'],
     auto: ['🚗', tr`Auto (Versicherung, Sprit, Wartung)`, 'aus'],
     autokredit: ['🚗', tr`Autokredit`, 'aus'],
     leasing: ['🚗', tr`Leasingrate`, 'aus'],
@@ -122,6 +123,7 @@ export function FinanceCard({ game }: { game: Game }) {
   const outTotal = outs.reduce((s, e) => s + Math.max(0, e.value), 0);
   const inTotal = net + otherIn.reduce((s, e) => s + e.value, 0);
   const change = ly?.change ?? 0;
+  const left = change - transfers.reduce((s, e) => s + e.value, 0);
   const saved = lines.mieteGespart ?? 0;
   const adult = state.character.age >= 18;
 
@@ -182,23 +184,65 @@ export function FinanceCard({ game }: { game: Game }) {
               {transfers.map((e) => `${e.emoji} ${e.label} ${e.value > 0 ? '+' : '−'}${fmt(Math.abs(e.value))}`).join(' · ')}
             </p>
           )}
-          {(lines.sparplan ?? 0) < 0 && (
-            <div className="row small"><span>{tr`🔁 Gespart im Depot (Sparplan)`}</span><strong className="up">+{fmt(-(lines.sparplan ?? 0))}{per}</strong></div>
+          {transfers.length > 0 && (
+            <div className="row small"><span>{tr`Übrig nach allen Ausgaben`}</span><strong className={left >= 0 ? 'up' : 'down'}>{left >= 0 ? '+' : '−'}{fmt(Math.abs(left))}{per}</strong></div>
           )}
           <div className={`ledger-total ${change >= 0 ? 'up' : 'down'}`}>
             <span>{change >= 0 ? tr`💰 Aufs Konto` : tr`🔻 Vom Konto`}</span>
             <strong>{change >= 0 ? '+' : '−'}{fmt(Math.abs(change))}{per}</strong>
           </div>
-          {gross > 0 && (
+          {adult && gross > 0 && (
             <p className="muted small">
-              {tr`So kommt es zustande: Von ${fmt(gross)} brutto bleiben nach Steuern und Sozialabgaben ${fmt(net)}. Davon gehen der Grundbedarf am Wohnort und je nach Lebensstil ein Großteil des Rests für Alltag, Wohnen und Freizeit drauf. Sparsamer leben oder ein Sparplan lassen mehr übrig.`}
+              {tr`Von ${fmt(gross)} brutto bleiben dir ${fmt(net)} netto. Wohnen und Alltag kosten ${fmt(-(lines.wohnen ?? 0) - (lines.alltag ?? 0))}, dein Lebensstil ${fmt(-(lines.lebensstil ?? 0))}. Er wächst mit dem Gehalt: Wer mehr verdient, lebt teurer. Unten kannst du das ändern.`}
             </p>
           )}
           {state.character.money < 0 && <p className="small down">{tr`⚠️ Dein Konto ist im Minus. Schulden kosten 9 % Zinsen im Jahr. Anlagen werden zum Jahreswechsel automatisch verkauft, falls vorhanden.`}</p>}
         </>
       )}
+      {adult && ly?.lines && state.character.alive && <Forecast game={game} />}
       {adult && <LifestylePicker game={game} />}
+      {!adult && state.character.age >= 10 && <TeenPicker game={game} />}
     </section>
+  );
+}
+
+/** Ausblick: Was nächstes Jahr nach Kosten und Sparplan übrig bleibt, mit Warnung, bevor es eng wird. */
+function Forecast({ game }: { game: Game }) {
+  const { state } = game;
+  const f = useMemo(() => yearForecast(state), [state]);
+  const rate = life(state).market?.plan?.amount ?? 0;
+  const money = (v: number) => formatMoney(Math.round(v), state);
+  return (
+    <div className="lifestyle">
+      <h4 className="ledger-title">{tr`Ausblick aufs nächste Jahr`}</h4>
+      <div className="row small"><span>{tr`Netto aus Arbeit und Rente`}</span><strong>{money(f.net)}</strong></div>
+      <div className="row small"><span>{f.costs >= 0 ? tr`Kosten und Lebensstil` : tr`Weitere Einnahmen`}</span><strong>{f.costs >= 0 ? '−' : '+'}{money(Math.abs(f.costs))}</strong></div>
+      {f.plan > 0 && <div className="row small"><span>{tr`Sparplan (ins Depot)`}</span><strong>−{money(f.plan)}</strong></div>}
+      <div className="row"><span>{tr`Konto danach`}</span><strong className={f.end >= 0 ? '' : 'down'}>{money(f.end)}</strong></div>
+      {f.end < 0 && <p className="small down">{tr`⚠️ So rutscht dein Konto ins Minus. Ein günstigerer Lebensstil hilft sofort.`}</p>}
+      {f.end >= 0 && f.tight && <p className="small down">{tr`⚠️ Es wird knapp: Kosten und Lebensstil brauchen dein ganzes Netto auf. Dein Lebensstil wird gekürzt, damit das Konto nicht ins Minus rutscht.`}</p>}
+      {rate > 0 && f.plan === 0 && <p className="small down">{tr`🔁 Für den Sparplan (${money(rate)}) reicht es dann nicht. Er setzt aus, statt dein Konto zu überziehen.`}</p>}
+      {f.plan > 0 && f.change < 0 && f.end >= 0 && <p className="muted small">{tr`Dein Sparplan ist größer als dein Überschuss. Er zehrt am Konto.`}</p>}
+      <p className="muted small">{tr`Ohne Ereignisse, Nebeneinkommen und Gehaltserhöhung.`}</p>
+    </div>
+  );
+}
+
+/** Bis 17: das eigene Geld ausgeben oder sparen. */
+function TeenPicker({ game }: { game: Game }) {
+  const saver = !!life(game.state).teenSaver;
+  return (
+    <div className="lifestyle">
+      <h4 className="ledger-title">{tr`Dein eigenes Geld`}</h4>
+      <div className="segmented" role="tablist">
+        <button type="button" className={!saver ? 'is-active' : ''} onClick={() => game.apply((s) => setTeenSaver(s, false))}><span className="lifestyle-emoji" aria-hidden="true">📱</span>{tr`Ausgeben`}</button>
+        <button type="button" className={saver ? 'is-active' : ''} onClick={() => game.apply((s) => setTeenSaver(s, true))}><span className="lifestyle-emoji" aria-hidden="true">🪙</span>{tr`Sparen`}</button>
+      </div>
+      <p className="muted small">
+        {saver ? tr`Du verzichtest auf vieles, was die anderen haben. Es bleibt mehr übrig, macht aber weniger Spaß (−2 Glück im Jahr).`
+          : tr`Handy, Kino, Klamotten: Ein guter Teil von Taschengeld und Nebenjob geht jedes Jahr weg.`}
+      </p>
+    </div>
   );
 }
 

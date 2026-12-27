@@ -158,7 +158,7 @@ export function InvestTab({ game }: { game: Game }) {
             );
           })}
         </List>
-        {m?.plan && <p className="muted small">{tr`🔁 Dein Sparplan legt jedes Jahr`} {fmt(m.plan.amount)} in {def(m.plan.id)?.name} {tr`an, wenn genug auf dem Konto ist.`}</p>}
+        {m?.plan && <p className="muted small">{tr`🔁 Dein Sparplan legt jedes Jahr`} {fmt(m.plan.amount)} in {def(m.plan.id)?.name} {tr`an, wenn genug auf dem Konto ist.`}{m.plan.paused ? <span className="down"> {tr`🔁 Letztes Jahr hat er ausgesetzt, weil das Geld nicht reichte.`}</span> : null}</p>}
       </section>
 
       <p className="muted small activity-section">{tr`🏢 Deine eigene Firma findest du im Reiter Firma.`}</p>

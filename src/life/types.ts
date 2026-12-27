@@ -203,6 +203,8 @@ export interface LifeData {
   ledgerStart?: number;
   /** Gewählter Lebensstil (finance.ts LIFESTYLES), Standard normal. */
   lifestyle?: import('./finance').LifestyleId;
+  /** Als Jugendliche/r gespart statt ausgegeben (finance.ts teenSpending). */
+  teenSaver?: boolean;
   /** Gesamtverdienst über das Leben (brutto). */
   lifetimeEarnings?: number;
   /** Beziehungen (src/life/people.ts). */

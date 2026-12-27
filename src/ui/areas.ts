@@ -21,7 +21,7 @@ export const AREAS: readonly Area[] = [
   },
   {
     id: 'geld', label: tr`Geld`, shape: 'coins', topics: [
-      { id: 'besitz', label: tr`Konto`, minAge: 16 },
+      { id: 'besitz', label: tr`Konto`, minAge: 10 },
       { id: 'anlegen', label: tr`Anlegen`, minAge: 18 },
       { id: 'berater', label: tr`Berater`, minAge: 16 },
     ],

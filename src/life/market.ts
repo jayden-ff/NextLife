@@ -83,7 +83,7 @@ export interface MarketData {
   lastMarket: number;
   headline?: string;
   /** Sparplan: fließt jedes Jahr automatisch in eine Anlage. */
-  plan?: { id: string; amount: number } | null;
+  plan?: { id: string; amount: number; /** Setzt aus, weil das Konto die Rate nicht hergibt. */ paused?: boolean; /** Alter der letzten Meldung dazu, damit sie nicht ständig kommt. */ toldAt?: number } | null;
   /** Steuerfreibetrag, der dieses Jahr schon genutzt ist. */
   allowanceUsed: number;
   /** Offene Entscheidung (siehe prompts.ts). */

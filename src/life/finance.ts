@@ -16,7 +16,7 @@ import { tr } from '../i18n';
  * - Wer mehr verdient, gibt anteilig mehr aus: bis zu 90 % des Überschusses bei sehr hohen Einkommen.
  * - Im Ruhestand werden 90 % der Rente über dem Grundbedarf ausgegeben, dazu bis 25 % des Grundbedarfs aus dem Ersparten.
  *   Ab 78 mit schlechter Gesundheit kommt Pflege dazu (CARE_COST). So schmilzt Erspartes im Alter wie im echten Leben.
- * - Bis 18 zahlen die Eltern. In Schule, Ausbildung, Studium oder Freiwilligenjahr bucht das Bildungsmodul
+ * - Bis 18 zahlen die Eltern den Alltag. Ab 10 gibt man eigenes Geld für Handy, Ausgehen und Kleidung aus (teenSpending). In Schule, Ausbildung, Studium oder Freiwilligenjahr bucht das Bildungsmodul
  *   die Lebenshaltung (Vergütung, Gebühren); hier wird dann nichts zusätzlich abgezogen.
  * - Ohne Einkommen gibt es Grundsicherung in Höhe des Grundbedarfs, solange weniger als 15.000 € auf dem Konto sind.
  * - Guthaben bringt 1,5 % Zinsen (real). Schulden kosten 9 %, aber nicht, solange man von Grundsicherung lebt
@@ -99,6 +99,23 @@ export function closeLedger(state: GameState) {
   l.lastYear.change = state.character.money - l.ledgerStart;
 }
 
+/** Die drei größten Ausgaben des letzten Jahres als kurzer Text, z. B. "Lebensstil 12.000 €, Steuern 9.000 €". */
+export function biggestCosts(state: GameState): string {
+  const names: Record<string, string> = {
+    steuer: tr`Steuern`, sozial: tr`Sozialabgaben`, wohnen: tr`Wohnen`, alltag: tr`Alltag`, lebensstil: tr`Lebensstil`,
+    jugend: tr`Handy und Ausgehen`, kredit: tr`Immobilienkredit`, autokredit: tr`Autokredit`, leasing: tr`Leasingrate`, auto: tr`Auto und Sprit`,
+    kinder: tr`Kinder`, hobbys: tr`Hobbys`, bildung: tr`Ausbildung und Studium`, pflege: tr`Pflege`, reparaturen: tr`Reparaturen und Schäden`,
+    rechtsstreit: tr`Rechtsstreit`, umzug: tr`Umzug`, reisen: tr`Reisen`, sparplan: tr`Sparplan`, schuldzinsen: tr`Schuldzinsen`,
+    firmaNachschuss: tr`Geld für deine Firma`, haustier: tr`Haustiere`, berater: tr`Berater und Anwälte`, sucht: tr`Spielsucht`, sonstiges: tr`Ereignisse und Sonstiges`,
+  };
+  return Object.entries(life(state).lastYear?.lines ?? {})
+    .filter(([k, v]) => v < 0 && names[k])
+    .sort((a, b) => a[1] - b[1])
+    .slice(0, 3)
+    .map(([k, v]) => `${names[k]} ${formatMoney(-v, state)}`)
+    .join(', ');
+}
+
 export const SAVINGS_INTEREST = 0.015;
 export const DEBT_INTEREST = 0.09;
 export const WELFARE_LIMIT = 15_000;
@@ -113,6 +130,31 @@ const EDUCATION_FLAGS = ['inSchool', 'inAusbildung', 'inStudium', 'inGapYear'];
 
 export function inEducation(state: GameState): boolean {
   return !!life(state).stage || EDUCATION_FLAGS.some((f) => state.character.flags.includes(f));
+}
+
+/** Übliche Ausgaben im Jahr mit 10, 11 … 17 (deutsche Euro). */
+const TEEN_WISHES = [60, 90, 150, 300, 500, 750, 1000, 1300];
+/** So viel bleibt unangetastet, vom Rest geht jedes Jahr ein Teil weg, höchstens TEEN_MAX. Ein Erbe bleibt damit erhalten. */
+const TEEN_KEEP = 1000;
+const TEEN_SHARE = 0.6;
+const TEEN_MAX = 4000;
+
+/** Was Jugendliche vom eigenen Geld ausgeben. cash: Konto plus Einnahmen des Jahres. */
+export function teenSpending(state: GameState, age: number, cash: number): number {
+  if (age < 10 || age > 17 || cash <= 0 || hasFlag(state, 'inHaft')) return 0;
+  const wishes = world.localPrice(state, TEEN_WISHES[age - 10]);
+  const extra = Math.min(world.localPrice(state, TEEN_MAX), TEEN_SHARE * Math.max(0, cash - wishes - world.localPrice(state, TEEN_KEEP)));
+  return Math.round(Math.min(cash * 0.9, wishes + extra) * (life(state).teenSaver ? 0.4 : 1));
+}
+export function setTeenSaver(state: GameState, on: boolean): GameState {
+  const next = clone(state);
+  life(next).teenSaver = on;
+  return next;
+}
+
+/** Notgroschen: drei Monate Grundbedarf. Darunter schrumpft der Lebensstil und der Sparplan setzt aus. */
+export function cashReserve(state: GameState): number {
+  return Math.round(world.livingCost(state) / 4);
 }
 
 /** businessGross: Gewinn der eigenen Firma (positiv), wird mit dem Lohn zusammen versteuert. */
@@ -187,6 +229,12 @@ export function yearFinance(state: GameState, age: number, workGross: number, bu
       if (style.bond) for (const p of l.people?.list ?? []) if (p.alive && (p.role === 'partner' || p.role === 'ehepartner')) p.bond = Math.max(0, Math.min(100, p.bond + style.bond));
     }
   }
+  const teen = teenSpending(state, age, ch.money + income);
+  if (teen > 0) {
+    expenses += teen;
+    add('jugend', -teen);
+    if (l.teenSaver) addStat(state, 'happiness', -2);
+  }
   for (const [k, v] of Object.entries(hh)) {
     expenses += v;
     add(k, -v);
@@ -195,8 +243,10 @@ export function yearFinance(state: GameState, age: number, workGross: number, bu
   // bevor er das Konto ins Minus zieht. Feste Kosten (Wohnen, Kinder, Kredite) bleiben.
   const spentOnStyle = -(lines.lebensstil ?? 0);
   const projected = ch.money + income - expenses + relief;
-  if (projected < 0 && spentOnStyle > 0) {
-    const cut = Math.min(spentOnStyle, -projected);
+  // Schon vorher tritt man kürzer (höchstens um die Hälfte), damit ein kleines Polster für Überraschungen bleibt.
+  const reserve = baseApplied ? cashReserve(state) : 0;
+  if (projected < reserve && spentOnStyle > 0) {
+    const cut = Math.min(spentOnStyle, Math.max(-projected, Math.min(spentOnStyle / 2, reserve - projected)));
     expenses -= cut;
     add('lebensstil', cut);
   }
@@ -226,6 +276,38 @@ export function yearFinance(state: GameState, age: number, workGross: number, bu
 
   l.lastYear = { income: Math.round(income), expenses: Math.round(expenses), gross: Math.round(gross + pensionGross), net: Math.round(net + pensionNet) };
   l.lifetimeEarnings = (l.lifetimeEarnings ?? 0) + workGross;
+}
+
+export interface YearForecast {
+  /** Netto aus Arbeit, Firma und Rente. */
+  net: number;
+  costs: number;
+  /** Sparrate, falls das Konto sie hergibt. */
+  plan: number;
+  /** Veränderung des Kontos. */
+  change: number;
+  /** Kontostand am Ende. */
+  end: number;
+  /** Das Geld reicht nicht für den gewählten Lebensstil, er wird gekürzt. */
+  tight: boolean;
+}
+
+/**
+ * Ausblick aufs nächste Jahr mit denselben Regeln wie yearFinance, aber ohne Ereignisse, Nebeneinkommen und Gehaltserhöhung.
+ * Rechnet auf einer Kopie.
+ */
+export function yearForecast(state: GameState): YearForecast {
+  const s = clone(state);
+  const l = life(s);
+  const start = s.character.money;
+  l.ledger = {};
+  yearFinance(s, s.character.age + 1, (l.job?.salary ?? 0) + (l.sideJob?.salary ?? 0), Math.max(0, l.lastYear?.lines?.firma ?? 0));
+  const m = (l as { market?: { plan?: { amount: number } | null } }).market;
+  const rate = m?.plan?.amount ?? 0;
+  const end = s.character.money;
+  const plan = rate > 0 && end >= rate + cashReserve(s) ? rate : 0;
+  const net = l.lastYear?.net ?? 0;
+  return { net, costs: net - (end - start), plan, change: end - start - plan, end: end - plan, tight: end <= cashReserve(s) };
 }
 
 /**
