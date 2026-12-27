@@ -54,6 +54,8 @@ export interface WeltlageDef {
   ab?: number;
   /** Jahrhundertereignis: höchstens einmal, auch über Generationen. */
   einmal?: boolean;
+  /** Normale Lage, die sich nicht wiederholt (KI-Umbruch), auch nicht für Kinder in derselben Zeit. */
+  nieWieder?: boolean;
 }
 
 /** Liegt in life.weltlage. Reines JSON. */
@@ -104,6 +106,13 @@ export function startWeltlage(state: GameState, rng: Rng, id: string, age: numbe
   log(state, tr`${def.emoji} ${def.title}: ${def.hint}`, age);
 }
 
+/** Was als Nächstes kommen darf: Erlebtes erst wieder, wenn keine normale Lage mehr neu ist. */
+export function moeglicheLagen(country: string, year: number, seen: readonly string[]): WeltlageDef[] {
+  const all = WELTLAGEN.filter((w) => w.id !== seen.at(-1) && !w.notIn?.includes(country) && (w.ab ?? 0) <= year && !((w.einmal || w.nieWieder) && seen.includes(w.id)));
+  const fresh = all.filter((w) => !seen.includes(w.id));
+  return fresh.some((w) => !w.einmal) ? fresh : all;
+}
+
 registerYearHook((state, content, rng, age) => {
   const d = data(state);
   const year = jahr(state, age);
@@ -121,9 +130,8 @@ registerYearHook((state, content, rng, age) => {
     return affect(state, content, rng, age, weltlage(state)!);
   }
   if (age < FIRST_AGE || (d && age - d.until <= QUIET_YEARS) || !rng.chance(START_CHANCE)) return;
-  const options = WELTLAGEN.filter((w) => w.id !== d?.seen.at(-1) && !w.notIn?.includes(country) && (w.ab ?? 0) <= year && !(w.einmal && d?.seen.includes(w.id)));
+  const options = moeglicheLagen(country, year, d?.seen ?? []);
   if (!options.length) return;
-  // Schon Erlebtes kommt seltener noch einmal.
   const idx = rng.weightedIndex(options.map((w) => w.weight * Math.pow(0.3, d?.seen.filter((x) => x === w.id).length ?? 0)));
   if (idx < 0) return;
   startWeltlage(state, rng, options[idx].id, age);
@@ -181,7 +189,10 @@ registerHeirHook((old, next) => {
   const d = data(old);
   if (!d) return;
   const delta = old.character.age - next.character.age;
-  life(next).weltlage = { id: d.id, since: d.since - delta, until: d.until - delta, seen: d.seen.filter((id) => id === d.id || WELTLAGEN.find((w) => w.id === id)?.einmal) };
+  life(next).weltlage = { id: d.id, since: d.since - delta, until: d.until - delta, seen: d.seen.filter((id) => {
+    const w = WELTLAGEN.find((x) => x.id === id);
+    return id === d.id || w?.einmal || w?.nieWieder;
+  }) };
 });
 
 /** Dieses Ereignis hat die Figur selbst erlebt (Id). */

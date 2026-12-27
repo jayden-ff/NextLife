@@ -424,7 +424,11 @@ export function weitergeben(state: GameState, content: LifeContent): GameState {
   const next = migrateState(JSON.parse(d.andere) as GameState);
   // Trennung durch ein Ereignis oder von Hand: im anderen Leben nachholen.
   const p = mitspieler(s);
-  if (p?.role === 'ex' && d.band !== 'ex') d.band = 'ex';
+  if (p?.role === 'ex') {
+    d.band = 'ex';
+    // Ein Ja aus demselben Zug gilt dann nicht mehr, sonst wäre nur eine Seite wieder zusammen.
+    d.post = d.post.filter((x) => !x.band);
+  }
 
   delete s.extra.duell;
   next.extra.duell = d;

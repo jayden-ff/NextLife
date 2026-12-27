@@ -103,6 +103,8 @@ const local = (state: GameState, eur: number) => world.localPrice(state, eur);
 
 /** Bei jedem Mal ein anderer Einstieg, ohne den Zufall zu verschieben (alte Seeds bleiben gleich). */
 const anders = (s: GameState, kind: string, texte: readonly string[]) => texte[(Math.abs(Math.trunc(s.seed)) + (market(s).promptCounts?.[kind] ?? 0)) % texte.length];
+/** Kommt diese Entscheidung nicht zum ersten Mal? Gezählt wird schon vor make, deshalb ab 2. */
+const wieder = (s: GameState, kind: string) => (market(s).promptCounts?.[kind] ?? 0) >= 2;
 const roundNice = (v: number) => {
   if (v <= 0) return 0;
   const mag = Math.pow(10, Math.max(1, Math.floor(Math.log10(v)) - 1));
@@ -168,7 +170,9 @@ const PROMPTS: PromptDef[] = [
   },
   {
     kind: 'hype',
-    cooldown: 10,
+    // Höchstens zweimal: Beim zweiten Mal ist der Frosch zurück und erinnert sich, ob man damals gekauft hat.
+    cooldown: 20,
+    maxTimes: 2,
     weight: (s) => (market(s).phase === 'boom' && s.character.money > local(s, 2000) ? 3 : s.character.money > local(s, 2000) ? 0.4 : 0),
     make: (s, c, rng) => {
       const small = roundNice(s.character.money * 0.05);
@@ -177,8 +181,11 @@ const PROMPTS: PromptDef[] = [
       return {
         kind: 'hype',
         emoji: '🐸',
-        title: tr`Krypto-Hype`,
-        text: rng.pick([
+        title: wieder(s, 'hype') ? tr`Der Frosch ist zurück` : tr`Krypto-Hype`,
+        text: wieder(s, 'hype') ? (hasFlag(s, 'froschKauf')
+          ? tr`Jahrelang war es still um die Froschmünze. Jetzt trägt sie einen Anzug, nennt sich „Frosch 2.0“ und schreibt dir persönlich: „Du warst damals dabei. Quak.“`
+          : tr`Die Froschmünze galt längst als Geschichte. Jetzt läuft eine Doku über ihre ersten Käufer, und seit gestern Abend wollen alle wieder eine. Auch dein Zahnarzt, mitten in der Behandlung.`)
+        : rng.pick([
           tr`Alle reden von der Froschmünze. Sie hat sich diesen Monat verzehnfacht, und in deinem Gruppenchat posten alle Raketen-Emojis.`,
           tr`Dein Nachbar fährt plötzlich einen Sportwagen. Sein Geheimnis: die Froschmünze. Jetzt willst du auch?`,
           tr`Im Fernsehen erklärt ein Teenager mit Sonnenbrille, warum die Froschmünze „das neue Gold“ ist. Der Kurs steht auf Rekord.`,
@@ -195,9 +202,10 @@ const PROMPTS: PromptDef[] = [
       };
     },
     resolve: (s, c, _rng, p, i) => {
-      if (i === 2) return tr`🙅 Du lässt die Froschmünze links liegen.`;
+      if (i === 2) return wieder(s, 'hype') ? tr`🙅 Auch das Comeback der Froschmünze findet ohne dich statt.` : tr`🙅 Du lässt die Froschmünze links liegen.`;
       const amount = Math.min(Number(i === 0 ? p.data.big : p.data.small), Math.max(0, s.character.money));
       buyInto(s, investmentDef(c, 'memecoin')!, amount);
+      setFlag(s, 'froschKauf', true);
       addStat(s, 'happiness', 2);
       return tr`🐸 Du kaufst Froschmünzen für ${formatMoney(amount, s)}. To the moon?`;
     },
@@ -341,7 +349,9 @@ const PROMPTS: PromptDef[] = [
   },
   {
     kind: 'kaufangebot_haus',
-    cooldown: 6,
+    // Höchstens zweimal, beim zweiten Mal mit einem anderen Anlass.
+    cooldown: 15,
+    maxTimes: 2,
     weight: (s) => (assets(s).homes.length > 0 && s.character.age >= 25 ? 0.8 : 0),
     make: (s, _c, rng) => {
       const home = rng.pick(assets(s).homes);
@@ -350,8 +360,12 @@ const PROMPTS: PromptDef[] = [
       return {
         kind: 'kaufangebot_haus',
         emoji: '🏷️',
-        title: tr`Kaufangebot`,
-        text: anders(s, 'kaufangebot_haus', [
+        title: wieder(s, 'kaufangebot_haus') ? tr`Die ganze Straße wird gekauft` : tr`Kaufangebot`,
+        text: wieder(s, 'kaufangebot_haus') ? anders(s, 'kaufangebot_haus', [
+          tr`Eine Firma will hier ein Hotel mit Dachpool bauen und kauft alles auf. Nur du fehlst noch. Für „${home.name}“ liegen ${formatMoney(price, s)} auf dem Tisch, ${pct} % über dem Schätzwert.`,
+          tr`Ein Filmteam braucht genau diese Adresse für eine Serie mit neun Staffeln. Mieten ist ihnen zu umständlich. Für „${home.name}“ bieten sie ${formatMoney(price, s)}, ${pct} % über dem Schätzwert.`,
+          tr`Die Stadt plant eine neue Bahnlinie, und dein Grundstück liegt auf Gleis 2. Für „${home.name}“ bietet sie ${formatMoney(price, s)}, ${pct} % über dem Schätzwert. Lehnst du ab, fährt die Bahn eben eine Kurve.`,
+        ]) : anders(s, 'kaufangebot_haus', [
           tr`Jemand will unbedingt dein ${home.name} kaufen und bietet ${formatMoney(price, s)}. Das sind ${pct} % über dem Schätzwert, ohne Makler.`,
           tr`Vor der Tür steht ein Paar mit leuchtenden Augen. Für dein ${home.name} bietet es ${formatMoney(price, s)}, das sind ${pct} % über dem Schätzwert.`,
           tr`In deinem Briefkasten liegt ein handgeschriebener Brief: ${formatMoney(price, s)} für dein ${home.name}. Das sind ${pct} % mehr, als es geschätzt wird. Unten ist ein kleines Haus gemalt.`,

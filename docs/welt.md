@@ -20,6 +20,7 @@ Etwa alle zehn Jahre verändert ein großes Ereignis für ein bis drei Jahre das
 - Felder: `hint`, `end` (Lebenslauf), `short` (Hinweis, höchstens 30 Zeichen), `topic`, `years`, `weight`, `living` (Mehrkosten als Anteil), `cost` (fest, Euro), `jobs` (Faktor je Sektor, `*` für übrige), `salary`, `layoff`, `illness`, `noTravel`, `notIn`.
 - Ereignisse in `events-weltlage` (`lage_*`): je Lage und Land genau ein Startereignis (Gewicht 5000) und mindestens zwei weitere (Gewicht 45).
 - `ab`: zufällig erst ab diesem Kalenderjahr. `einmal`: Jahrhundertereignis (13 Stück, von Kernfusion bis zur Welt ohne Kaffee), Gewicht 0,013. Zusammen erlebt etwa jedes fünfte Leben eines, in einer Familie kommt jedes nur einmal vor. **Kommt ein neues dazu, alle Gewichte senken**, damit die Summe bei etwa 0,17 bleibt.
+- Wiederholungen (`moeglicheLagen`): Eine normale Lage kommt erst wieder, wenn keine andere mehr neu ist. `nieWieder` (KI-Umbruch): höchstens einmal, auch für Kinder in derselben Zeit.
 - `FEST` und `GASTGEBER` in `weltlage.ts`: Lagen, die es wirklich gab (Ölkrise 1973, Pandemie 2020, KI 2023, Weltturniere im Gastgeberland).
 
 ## Kalender und echte Geschehnisse (`zeit.ts`, `events-zeit`, `events-promi`)
