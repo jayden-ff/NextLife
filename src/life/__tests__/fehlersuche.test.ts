@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { oneDot, tr } from '../../i18n';
 import { lifeContent } from '../../content';
 import { Rng, type GameState } from '../../core';
-import { addPerson, businessOffers, businessTypes, datingAges, genderTitle, hasFlag, jahre, life, monate, newBusiness, people, personDies, startLife, survivalChance } from '..';
+import { addPerson, businessOffers, businessTypes, datingAges, genderTitle, hasFlag, jahre, life, monate, naturalCause, newBusiness, people, personDies, startLife, survivalChance } from '..';
 import { yearBusiness } from '../business-year';
 import { setFlag } from '../util';
 
@@ -24,6 +24,14 @@ describe('Menschen', () => {
     setFlag(s, 'inBeziehung', true);
     personDies(s, p, 30, 'Test');
     expect(['verwitwet', 'verheiratet', 'inBeziehung'].map((f) => hasFlag(s, f))).toEqual([true, false, false]);
+  });
+
+  it('Todesursachen passen zum Alter: niemand stirbt jung an Altersgründen', () => {
+    const s = adult(25);
+    const causes = (age: number) => Array.from({ length: 60 }, () => naturalCause(s, addPerson(s, lifeContent, new Rng(1), { role: 'freund', age }), 25));
+    for (const age of [5, 25, 50, 79]) expect(causes(age)).not.toContain('Altersgründe');
+    expect(causes(25)).not.toContain('Herzschwäche');
+    expect(causes(85)).toContain('Altersgründe');
   });
 
   it('Erwachsene treffen nur Erwachsene, Jugendliche nur Jugendliche', () => {
