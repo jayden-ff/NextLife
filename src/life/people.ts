@@ -629,6 +629,8 @@ export interface Interaction {
   cost?: number;
   /** Fiese Aktion: steht in der Ansicht hinter dem Knopf „Hinterhältig“. */
   dark?: boolean;
+  /** Gerade dringend: steht ganz vorne. */
+  first?: boolean;
   /** Erziehen oder Einmischen: steht hinter einem eigenen Knopf (kinder.ts). */
   raise?: boolean;
   /** Erfolgschance 0 bis 1, falls sie angezeigt werden soll. */
@@ -676,7 +678,7 @@ export function interactionsFor(state: GameState, p: Person): Interaction[] {
   if (p.role === 'partner' && age >= 18) list.push({ id: 'antrag', label: tr`Heiratsantrag`, emoji: '💍', cost: world.localPrice(state, 1500) });
   if ((p.role === 'partner' || p.role === 'ehepartner') && age >= 18 && age <= 55 && childChance(state, p) > 0) list.push({ id: 'kind', label: tr`Kinderwunsch`, emoji: '👶' });
   if (p.role === 'partner' || p.role === 'ehepartner') list.push({ id: 'trennen', label: p.role === 'ehepartner' ? tr`Scheidung` : tr`Trennen`, emoji: '💔' });
-  for (const src of interactionSources) list.push(...src.options(state, p));
+  for (const src of interactionSources) for (const a of src.options(state, p)) a.first ? list.unshift(a) : list.push(a);
   if (age >= 6) list.push({ id: 'streit', label: tr`Streit anfangen`, emoji: '😤' });
   if (!FAMILY.includes(p.role) && p.role !== 'ehepartner') list.push({ id: 'abbrechen', label: tr`Kontakt abbrechen`, emoji: '🚫' });
   return list;

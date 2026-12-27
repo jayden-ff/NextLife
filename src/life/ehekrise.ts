@@ -92,8 +92,8 @@ registerYearHook((state, _content, _rng, age) => {
 registerInteractions({
   options: (state, p) => p.role === 'ehepartner' && p.krise && !p.spieler && !hasFlag(state, 'inHaft')
     ? [
-        { id: 'paartherapie', label: tr`Paartherapie`, emoji: '🛋️', cost: world.localPrice(state, 900), chance: 0.85 },
-        { id: 'aussprache', label: tr`Aussprache`, emoji: '🫖', chance: 0.65 },
+        { id: 'paartherapie', label: tr`Paartherapie`, emoji: '🛋️', cost: world.localPrice(state, 900), chance: 0.85, first: true },
+        { id: 'aussprache', label: tr`Aussprache`, emoji: '🫖', chance: 0.65, first: true },
       ]
     : [],
   run: (_state, _content, p, action, rng) => {
