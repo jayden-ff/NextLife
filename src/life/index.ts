@@ -91,6 +91,7 @@ export * from './vermieter';
 export * from './beteiligungen';
 export * from './luxus';
 export * from './own-job';
+export * from './leitung';
 export * from './wesen';
 export * from './schnapsidee';
 export * from './wege';

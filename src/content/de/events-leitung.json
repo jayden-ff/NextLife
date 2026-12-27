@@ -1,0 +1,314 @@
+{
+ "events": [
+  {
+   "id": "leit_projekt_a",
+   "title": "Leere Tafel",
+   "text": "Du stehst vor einer leeren Tafel, hinter dir dein Team. „Und jetzt?“, fragt {talent}. Was packst du als Nächstes an?",
+   "emoji": "🗺️",
+   "conditions": {"leitung":{"projekt":false}},
+   "weight": 0,
+   "choices": [
+    {"label":"Die Vier-Tage-Woche testen","outcomes":[{"text":"Der Jubel ist bis in die Tiefgarage zu hören. Ein Jahr Probezeit beginnt.","effects":{"leitung":{"projekt":"vier_tage"},"stats":{"happiness":3}}}]},
+    {"label":"Einen neuen Standort eröffnen","outcomes":[{"text":"Du kaufst dir Gummistiefel. Drei Jahre Baustelle liegen vor dir.","effects":{"leitung":{"projekt":"neubau"}}}]},
+    {"label":"Alle unsinnigen Regeln streichen","outcomes":[{"text":"Du bittest um Vorschläge. Bis zum Mittag sind es 200.","effects":{"leitung":{"projekt":"aufraeumen"}}}]},
+    {"label":"Im Keller heimlich etwas bauen","outcomes":[{"text":"{talent} besorgt den Schlüssel. Offiziell lagert ihr dort Kopierpapier.","effects":{"leitung":{"projekt":"geheim"},"vars":{"wild":1}}}]},
+    {"label":"Zwei Abteilungen zusammenlegen","outcomes":[{"text":"Der erste Streit dreht sich um die Kaffeemaschine. Ab jetzt habt ihr zwei Jahre.","effects":{"leitung":{"projekt":"fusion"}}}]},
+    {"label":"Eine eigene Nachwuchsschule aufbauen","outcomes":[{"text":"Du schreibst den ersten Lehrplan selbst. Er enthält eine Stunde Mittagsschlaf.","effects":{"leitung":{"projekt":"ausbildung"},"vars":{"herz":1}}}]},
+    {"label":"Dieses Jahr einfach gut führen","outcomes":[{"text":"Kein Projekt, keine Folien. {talent} fragt dreimal, ob du krank bist.","effects":{"leitung":{"laune":8},"stats":{"happiness":3}}}]},
+    {"label":"Einen Würfel entscheiden lassen","outcomes":[{"text":"Der Würfel sagt: Kunden. Das Team findet das besorgniserregend sachlich.","effects":{"leitung":{"projekt":"kunden"},"vars":{"wild":1}}},{"text":"Der Würfel rollt unter den Schrank. Beim Suchen findet ihr Akten von 1998. Das wird das Projekt.","effects":{"leitung":{"projekt":"papierlos"},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "leit_projekt_b",
+   "title": "Budget übrig",
+   "text": "{firma} hat Geld für genau ein großes Vorhaben. Bis Freitag musst du sagen, wofür.",
+   "emoji": "📌",
+   "conditions": {"leitung":{"projekt":false}},
+   "weight": 0,
+   "choices": [
+    {"label":"Damit ins Ausland gehen","outcomes":[{"text":"Du lernst „Guten Tag“ in drei Sprachen und „Rechnung“ in einer.","effects":{"leitung":{"projekt":"ausland"}}}]},
+    {"label":"Den Laden klimaneutral machen","outcomes":[{"text":"Als Erstes verschwindet der Heizpilz der Raucherecke. Es gibt Tränen.","effects":{"leitung":{"projekt":"klima"}}}]},
+    {"label":"Einen KI-Kollegen einstellen","outcomes":[{"text":"Er stellt sich allen vor. Gleichzeitig. In 40 Mails.","effects":{"leitung":{"projekt":"ki_helfer"}}}]},
+    {"label":"Den größten Auftrag der Region jagen","outcomes":[{"text":"{talent} hängt ein Foto des Kunden an die Wand. Das ist etwas viel.","effects":{"leitung":{"projekt":"kunden"}}}]},
+    {"label":"Das Papier abschaffen","outcomes":[{"text":"Der Antrag dafür umfasst 60 Seiten. Ausgedruckt.","effects":{"leitung":{"projekt":"papierlos"}}}]},
+    {"conditions":{"sector":["it","medien","industrie","handel","finanzen"]},"label":"Das große neue Produkt entwickeln","outcomes":[{"text":"Es gibt noch keinen Namen, aber schon Streit um das Logo.","effects":{"leitung":{"projekt":"produkt_neu"}}}]},
+    {"conditions":{"sector":["gesundheit"]},"label":"Die Wartezeiten halbieren","outcomes":[{"text":"Du setzt dich selbst ins Wartezimmer. Nach vier Stunden hast du einen Plan.","effects":{"leitung":{"projekt":"medizin_neu"}}}]},
+    {"label":"Das Budget ehrlich zurückgeben","outcomes":[{"text":"In der Buchhaltung muss sich jemand setzen. So etwas gab es noch nie.","effects":{"leitung":{"ruf":4},"stats":{"happiness":2},"jobPerformance":3}}]},
+    {"label":"Das Team abstimmen lassen","outcomes":[{"text":"Es gewinnt der gute Ruf. Knapp vor einer Rutsche.","effects":{"leitung":{"projekt":"ruf_retten","laune":5}}}]}
+   ]
+  },
+  {
+   "id": "leit_projekt_c",
+   "title": "Neujahrsklausur",
+   "text": "Zwei Tage Tagungshotel, ein Flipchart, weiche Kekse. Am Ende soll dein Vorhaben feststehen.",
+   "emoji": "🧭",
+   "conditions": {"leitung":{"projekt":false}},
+   "weight": 0,
+   "choices": [
+    {"label":"Den ramponierten Ruf retten","outcomes":[{"text":"Du liest alle Bewertungen laut vor. Danach ist Pause. Eine lange.","effects":{"leitung":{"projekt":"ruf_retten"}}}]},
+    {"conditions":{"sector":["bildung","sozial","staat","forschung"]},"label":"Alles anders machen als bisher","outcomes":[{"text":"Der erste Antrag wird abgelehnt, weil es dafür noch kein Formular gibt.","effects":{"leitung":{"projekt":"modellschule"}}}]},
+    {"conditions":{"sector":["gastro","dienstleistung","unterhaltung","kultur","natur"]},"label":"Den Kritikerpreis holen","outcomes":[{"text":"Ab jetzt wird jeder Gast behandelt, als hätte er einen Notizblock.","effects":{"leitung":{"projekt":"speisekarte"}}}]},
+    {"conditions":{"sector":["bau","handwerk","logistik","immobilien","luftfahrt","recht","beratung","sport"]},"label":"Zwei Monate früher fertig werden als versprochen","outcomes":[{"text":"{sorge} lacht. Du nicht. {sorge} hört auf zu lachen.","effects":{"leitung":{"projekt":"rekordbau"}}}]},
+    {"label":"Einen zweiten Standort planen","outcomes":[{"text":"Auf dem Flipchart steht ein Haus mit Schornstein. Das ist der Bauplan.","effects":{"leitung":{"projekt":"neubau"}}}]},
+    {"label":"Einer KI die lästige Arbeit geben","outcomes":[{"text":"{talent} bringt ihr das Fluchen ab. Es dauert den ganzen Januar.","effects":{"leitung":{"projekt":"ki_helfer"}}}]},
+    {"label":"Die Klausur schwänzen und mit allen baden gehen","outcomes":[{"text":"Kein Projekt, aber zum ersten Mal kennt ihr eure Lachen.","effects":{"leitung":{"laune":14},"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Den Praktikanten entscheiden lassen","outcomes":[{"text":"„Weniger Regeln“, sagt der Praktikant. Zwei Direktoren schreiben mit.","effects":{"leitung":{"projekt":"aufraeumen","ruf":2}}}]}
+   ]
+  },
+  {
+   "id": "leit_start",
+   "title": "Die ersten hundert Tage",
+   "text": "Neuer Schlüssel, neue Leute bei {firma}. {lagetext} Womit fängst du an?",
+   "emoji": "🚪",
+   "conditions": {"leitung":true},
+   "weight": 0,
+   "choices": [
+    {"label":"Mit jedem einzeln Kaffee trinken","outcomes":[{"text":"Nach elf Tassen kennst du alle Geheimnisse und zitterst leicht.","effects":{"leitung":{"laune":12},"stats":{"happiness":2}}}]},
+    {"label":"Sofort alles umbauen","outcomes":[{"chance":2,"text":"Drei Wochen Geschrei, dann läuft es besser als je zuvor.","effects":{"leitung":{"koennen":8,"laune":-5},"jobPerformance":8}},{"text":"Du hast versehentlich das einzige abgeschafft, was funktionierte.","effects":{"leitung":{"laune":-12},"jobPerformance":-6}}]},
+    {"label":"{sorge} am ersten Tag vor die Tür setzen","outcomes":[{"text":"Alle grüßen dich jetzt. Sehr laut. Schon von Weitem.","effects":{"leitung":{"geht":"sorge","laune":-8},"jobPerformance":4,"vars":{"fies":1}}}]},
+    {"label":"Nichts tun und hundert Tage zuschauen","outcomes":[{"text":"Am Tag 101 sagst du drei Sätze. Alle drei stimmen.","effects":{"leitung":{"ruf":4,"koennen":4},"jobPerformance":2}}]},
+    {"conditions":{"leitung":{"lage":"legende"}},"label":"Das Ölbild des Vorgängers umdrehen","outcomes":[{"text":"Auf der Rückseite steht: „Gut gemacht. Ich hätte dasselbe getan.“","effects":{"leitung":{"laune":10,"ruf":5},"stats":{"happiness":6}}}]},
+    {"conditions":{"leitung":{"lage":"sanierung"}},"label":"Den roten Zahlen einen Namen geben und sie jagen","outcomes":[{"text":"Das Minus heißt jetzt Horst. Im Dezember verabschiedet ihr Horst mit Sekt.","effects":{"leitung":{"laune":10,"koennen":5},"stats":{"happiness":4},"jobPerformance":6}}]},
+    {"conditions":{"leitung":{"lage":"zerstritten"}},"label":"Eine der zwei Kaffeemaschinen verschwinden lassen","outcomes":[{"text":"Beide Lager müssen jetzt anstehen. Nebeneinander. Es entstehen Gespräche.","effects":{"leitung":{"laune":20},"jobPerformance":3}}]},
+    {"conditions":{"leitung":{"lage":"chaos"}},"label":"Als Erste die Rutsche nehmen","outcomes":[{"text":"Du bleibst auf halber Strecke stecken. Ab da vertrauen sie dir.","effects":{"leitung":{"laune":12},"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"conditions":{"leitung":{"lage":"familie"}},"label":"Der Seniorchefin einen Kuchen backen","outcomes":[{"text":"Sie isst schweigend, nickt und gibt dir einen Schlüssel, von dem niemand wusste.","effects":{"leitung":{"laune":6,"ruf":6},"jobPerformance":5}}]},
+    {"label":"Eine Rede halten, die mit „Freunde“ beginnt","outcomes":[{"text":"{talent} weint ein bisschen. {sorge} schaut auf die Uhr.","effects":{"leitung":{"laune":6,"talent":8,"sorge":-4}}},{"text":"Nach „Freunde“ fällt dir nichts mehr ein. Du setzt dich wieder. Es gilt als mutig.","effects":{"leitung":{"laune":3},"stats":{"happiness":-2}}}]},
+    {"label":"Dich als neuer Praktikant ausgeben","outcomes":[{"text":"Zwei Tage hält es. Du weißt jetzt, wer gut erklärt und wer dich Kisten schleppen lässt.","effects":{"leitung":{"koennen":6,"ruf":3},"stats":{"happiness":4},"vars":{"wild":1}}}]}
+   ]
+  },
+  {
+   "id": "leit_aufstieg",
+   "title": "Eine Etage höher",
+   "text": "Deine Projekte haben sich herumgesprochen. {firma} bietet dir die nächste Stufe an: mehr Geld, mehr Leute, mehr Aufzug.",
+   "emoji": "🪜",
+   "conditions": {"leitung":true},
+   "weight": 0,
+   "choices": [
+    {"label":"Zusagen","outcomes":[{"text":"Dein neues Büro hat zwei Türen. Du benutzt beide.","effects":{"leitung":{"aufstieg":true}}}]},
+    {"label":"Zusagen, aber nur mit deinem ganzen Team","outcomes":[{"text":"Sie ziehen alle mit um, samt Zimmerpalme und offenen Rechnungen.","effects":{"leitung":{"aufstieg":true,"laune":12},"vars":{"herz":1}}}]},
+    {"label":"Ablehnen: Du magst deine Arbeit","outcomes":[{"text":"Der Vorstand fragt zweimal nach, ob das ein Trick ist. Du gehst um fünf nach Hause.","effects":{"leitung":{"laune":8},"stats":{"happiness":8,"health":2}}}]},
+    {"label":"Erst mal eine Nacht im neuen Büro schlafen","outcomes":[{"text":"Die Reinigungskraft findet dich um sechs. Ihr einigt euch darauf, dass es gut zu dir passt.","effects":{"leitung":{"aufstieg":true},"stats":{"happiness":3},"vars":{"wild":1}}}]},
+    {"label":"{talent} für den Posten vorschlagen","outcomes":[{"text":"{talent} geht eine Etage höher und schickt dir von dort Kuchen. Dein Name fällt oft.","effects":{"leitung":{"geht":"talent","ruf":12,"laune":6},"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Nur annehmen, wenn der Titel länger wird","outcomes":[{"text":"Er passt nicht mehr auf die Visitenkarte. Du bekommst eine zum Aufklappen.","effects":{"leitung":{"aufstieg":true},"stats":{"happiness":3}}}]},
+    {"label":"Absagen und dafür den Freitag freihaben","outcomes":[{"text":"Sie rechnen nach und stimmen zu. Der Freitag gehört jetzt dir und einem Kanu.","effects":{"leitung":{"laune":3},"stats":{"happiness":9,"health":3}}}]},
+    {"label":"Per Handschlag im Aufzug zusagen","outcomes":[{"text":"Zwischen dem dritten und vierten Stock bist du befördert. Leider bleibt der Aufzug stecken.","effects":{"leitung":{"aufstieg":true},"stats":{"happiness":1}}}]}
+   ]
+  },
+  {
+   "id": "leit_budget",
+   "title": "Halbes Budget",
+   "text": "Mitten im Projekt „{vorhaben}“ streicht {firma} dir die Hälfte des Geldes.",
+   "emoji": "✂️",
+   "conditions": {"leitung":{"projekt":true}},
+   "weight": 0,
+   "choices": [
+    {"label":"Mit Zahlen beim Vorstand kämpfen","outcomes":[{"chance":2,"text":"Folie 14 überzeugt sie. Auf Folie 14 steht nur „Bitte“.","effects":{"leitung":{"stand":8},"jobPerformance":3}},{"text":"Sie danken dir für die Zahlen und streichen noch etwas mehr.","effects":{"leitung":{"stand":-10,"laune":-5}}}]},
+    {"label":"Kleiner planen","outcomes":[{"text":"Es wird halb so groß und doppelt so ordentlich.","effects":{"leitung":{"stand":2,"laune":3}}}]},
+    {"label":"Aus eigener Tasche zuschießen","outcomes":[{"text":"Du nennst es Investition. Deine Bank nennt es anders.","effects":{"leitung":{"stand":10,"ruf":2},"moneyLocal":-3000}}]},
+    {"label":"Flohmarkt mit alten Büromöbeln veranstalten","outcomes":[{"text":"Der Drehstuhl des Finanzchefs bringt am meisten. Er sucht ihn noch.","effects":{"leitung":{"stand":7,"laune":6},"vars":{"wild":1}}}]},
+    {"label":"Den Rotstift nehmen und beim Vorstandsessen ansetzen","outcomes":[{"text":"Es gibt jetzt belegte Brote. Das Geld reicht. Die Freundschaft nicht.","effects":{"leitung":{"stand":9,"ruf":-3},"jobPerformance":-3,"vars":{"fies":1}}}]},
+    {"label":"Das Projekt abbrechen","outcomes":[{"text":"Ihr beerdigt es im Hof, mit Rede. Danach schlafen alle besser.","effects":{"leitung":{"abbruch":true,"laune":4,"ruf":-3},"stats":{"happiness":2}}}]},
+    {"label":"{talent} einfach machen lassen","outcomes":[{"text":"{talent} findet einen Sponsor. Alles trägt jetzt das Logo einer Senfmarke.","effects":{"leitung":{"stand":9,"talent":8}}}]},
+    {"label":"Nachts weiterarbeiten statt neue Leute einzustellen","outcomes":[{"text":"Es klappt. Du erkennst inzwischen jeden Vogel an seinem ersten Ton.","effects":{"leitung":{"stand":8,"laune":-8},"stats":{"happiness":-3,"health":-3}}}]}
+   ]
+  },
+  {
+   "id": "leit_panne",
+   "title": "Alles auf Anfang?",
+   "text": "{sorge} hat bei „{vorhaben}“ einen Fehler gemacht. Einen großen. Es wissen bisher nur du und der Hausmeister.",
+   "emoji": "💥",
+   "conditions": {"leitung":{"projekt":true}},
+   "weight": 0,
+   "choices": [
+    {"label":"Die Schuld auf dich nehmen","outcomes":[{"text":"{sorge} arbeitet seitdem wie ausgewechselt. Oben notiert man deinen Namen, mit Bleistift.","effects":{"leitung":{"sorge":22,"laune":8},"jobPerformance":-4,"vars":{"herz":1}}}]},
+    {"label":"Gemeinsam bis Mitternacht reparieren","outcomes":[{"text":"Um 23:58 läuft es. {sorge} umarmt den Verteilerkasten.","effects":{"leitung":{"stand":6,"sorge":14},"stats":{"happiness":2}}}]},
+    {"label":"Den Fehler zum Konzept erklären","outcomes":[{"chance":2,"text":"Der Kunde ist begeistert. Er will drei davon.","effects":{"leitung":{"stand":10,"ruf":3},"vars":{"wild":1}}},{"text":"Der Kunde fragt, ob das ein Witz ist. Du lachst zu spät.","effects":{"leitung":{"stand":-10,"ruf":-3}}}]},
+    {"label":"{sorge} entlassen","outcomes":[{"text":"Der Platz ist noch am selben Tag leer. Der Fehler bleibt.","effects":{"leitung":{"geht":"sorge","laune":-9,"stand":-3},"vars":{"fies":1}}}]},
+    {"label":"Den Hausmeister bestechen","outcomes":[{"text":"Er will kein Geld. Er will auf die Weihnachtsfeier. Er war nie eingeladen.","effects":{"leitung":{"laune":5,"stand":-2},"stats":{"happiness":3}}}]},
+    {"label":"Von vorn anfangen, diesmal richtig","outcomes":[{"text":"Beim zweiten Mal kennt ihr alle Abkürzungen. Und alle Löcher.","effects":{"leitung":{"stand":4,"koennen":5,"laune":-5}}}]},
+    {"label":"Eine Fehler-Party mit Torte geben","outcomes":[{"text":"Auf der Torte steht „Hoppla“. Danach gestehen vier weitere Leute vier weitere Fehler.","effects":{"leitung":{"laune":14,"koennen":4},"vars":{"wild":1}}}]},
+    {"label":"Es melden und die Wahrheit sagen","outcomes":[{"text":"Man schweigt lange. Dann sagt jemand: „Danke.“ Es klingt ungeübt.","effects":{"leitung":{"ruf":6,"stand":-4},"jobPerformance":2}}]}
+   ]
+  },
+  {
+   "id": "leit_termin",
+   "title": "Schon nächsten Monat",
+   "text": "Der Vorstand hat „{vorhaben}“ öffentlich angekündigt. Für nächsten Monat. Du hattest an nächstes Jahr gedacht.",
+   "emoji": "⏰",
+   "conditions": {"leitung":{"projekt":true}},
+   "weight": 0,
+   "choices": [
+    {"label":"Eine Attrappe vorführen","outcomes":[{"chance":2,"text":"Sie besteht aus Pappe und Selbstvertrauen. Alle klatschen.","effects":{"leitung":{"stand":6,"ruf":4},"stats":{"happiness":3},"vars":{"wild":1}}},{"text":"Ein Kind im Publikum drückt den Knopf. Er ist aufgemalt.","effects":{"leitung":{"stand":-6,"ruf":-6},"stats":{"happiness":-3}}}]},
+    {"label":"Öffentlich widersprechen","outcomes":[{"text":"Die Presse druckt dein Foto. Der Vorstand druckt deine Personalakte.","effects":{"leitung":{"ruf":8,"laune":8},"jobPerformance":-10}}]},
+    {"label":"Urlaubssperre verhängen","outcomes":[{"text":"Ihr werdet fertig. Auf dem Gruppenfoto lächelt nur die Pflanze.","effects":{"leitung":{"stand":12,"laune":-18}}}]},
+    {"label":"Verhandeln: ein Drittel jetzt, der Rest später","outcomes":[{"text":"Das erste Drittel ist wirklich schön. Man fragt kaum nach den anderen beiden.","effects":{"leitung":{"stand":4,"ruf":2},"jobPerformance":2}}]},
+    {"label":"Pensionierte Kollegen zurückholen","outcomes":[{"text":"Vier Leute mit 160 Jahren Erfahrung und eigenen Stullen. Sie sind in zwei Wochen durch.","effects":{"leitung":{"stand":10,"koennen":4},"moneyLocal":-800}}]},
+    {"label":"Dich krankmelden","outcomes":[{"text":"{talent} übernimmt und macht es besser als du. Das ist schön. Und schlimm.","effects":{"leitung":{"stand":3,"talent":10,"ruf":-3},"stats":{"happiness":1},"jobPerformance":-6}}]},
+    {"label":"Den Termin mit „nächster Monat nach dem Mondkalender“ erklären","outcomes":[{"text":"Es entsteht eine Arbeitsgruppe zum Mondkalender. Sie tagt bis Herbst. Du hast Zeit.","effects":{"leitung":{"stand":7},"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"label":"Dem Team die Wahrheit sagen und abstimmen","outcomes":[{"text":"Sie stimmen für Weitermachen, mit Pizza und ohne Jens aus dem Marketing.","effects":{"leitung":{"stand":6,"laune":7},"moneyLocal":-150}}]}
+   ]
+  },
+  {
+   "id": "leit_abwerbung",
+   "title": "Fremde Angel",
+   "text": "Die Konkurrenz will {talent}. Das Angebot ist gut, und {talent} fragt dich ganz offen, was du davon hältst.",
+   "emoji": "🎣",
+   "conditions": {"leitung":true},
+   "weight": 0,
+   "choices": [
+    {"label":"Mehr Verantwortung anbieten","outcomes":[{"chance":2,"text":"{talent} bleibt und zieht an den Tisch mit Fenster.","effects":{"leitung":{"talent":20},"jobPerformance":2}},{"text":"{talent} wollte keine Verantwortung. {talent} wollte einen Parkplatz.","effects":{"leitung":{"geht":"talent","laune":-5},"stats":{"happiness":-3}}}]},
+    {"label":"Zum Gehen raten, weil es die Chance des Lebens ist","outcomes":[{"text":"{talent} geht und erzählt überall, wie man bei dir behandelt wird. Die Bewerbungen stapeln sich.","effects":{"leitung":{"geht":"talent","ruf":12,"laune":6},"stats":{"happiness":3},"vars":{"herz":1}}}]},
+    {"label":"Auf eigene Kosten einen Bonus zahlen","outcomes":[{"text":"{talent} bleibt. {sorge} fragt auffällig beiläufig, wie man eigentlich abgeworben wird.","effects":{"leitung":{"talent":18,"sorge":-4},"moneyLocal":-2500}}]},
+    {"label":"Zurückschlagen und deren beste Kraft abwerben","outcomes":[{"text":"Ihr tauscht am Ende einfach. Beide Seiten halten sich für den Sieger.","effects":{"leitung":{"geht":"talent","koennen":6,"ruf":3},"vars":{"fies":1}}},{"text":"Du bekommst sie. {talent} bleibt auch. Die Konkurrenz schickt einen Trauerkranz.","effects":{"leitung":{"koennen":9,"ruf":5},"stats":{"happiness":5},"vars":{"fies":1}}}]},
+    {"label":"Weinen","outcomes":[{"text":"{talent} reicht dir ein Taschentuch und sagt ab. Ihr sprecht nie wieder darüber.","effects":{"leitung":{"talent":12},"stats":{"happiness":1}}}]},
+    {"label":"Mit der Kündigungsfrist drohen","outcomes":[{"text":"{talent} bleibt genau bis zum letzten Tag der Frist. Und keine Minute länger.","effects":{"leitung":{"geht":"talent","laune":-10,"ruf":-4},"vars":{"fies":1}}}]},
+    {"conditions":{"performance":{"min":60}},"label":"Mitgehen, wenn sie dich auch wollen","outcomes":[{"text":"Sie wollen. Ihr fangt am selben Montag an, wieder mit dir als Leitung.","effects":{"wechsel":8}},{"text":"„Eigentlich nur {talent}“, sagt die Stimme am Telefon. Ihr lacht beide. Du etwas kürzer.","effects":{"leitung":{"talent":6},"stats":{"happiness":-4}}}]},
+    {"label":"Eine Liste mit zehn Gründen zum Bleiben schreiben","outcomes":[{"text":"Grund sieben ist „Wer füttert sonst den Kopierer?“. {talent} bleibt wegen Grund sieben.","effects":{"leitung":{"talent":14,"laune":3},"stats":{"happiness":3}}}]}
+   ]
+  },
+  {
+   "id": "leit_streit",
+   "title": "Zwei Türen, ein Knall",
+   "text": "{talent} und {sorge} reden seit drei Wochen nur noch über Notizzettel miteinander. Heute wurde einer mit Rotstift korrigiert.",
+   "emoji": "🥊",
+   "conditions": {"leitung":true},
+   "weight": 0,
+   "choices": [
+    {"label":"Beide an einen Tisch setzen","outcomes":[{"chance":2,"text":"Nach zwei Stunden stellt sich heraus: Es ging um einen Becher.","effects":{"leitung":{"laune":11}}},{"text":"Nach zwei Stunden streiten sie sich zu dritt. Der Dritte bist du.","effects":{"leitung":{"laune":-7},"stats":{"happiness":-2}}}]},
+    {"label":"Zu {talent} halten","outcomes":[{"text":"{talent} strahlt. {sorge} beginnt eine Mappe über dich.","effects":{"leitung":{"talent":10,"sorge":-15}}}]},
+    {"label":"Zu {sorge} halten","outcomes":[{"text":"Damit hat niemand gerechnet, am wenigsten {sorge}. Es wirkt Wunder.","effects":{"leitung":{"talent":-10,"sorge":20}}}]},
+    {"label":"Beide mit einem Tandem zum Kunden schicken","outcomes":[{"text":"Sie kommen verschwitzt, zerstritten und als Team zurück. In dieser Reihenfolge.","effects":{"leitung":{"laune":14},"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"label":"Den Streit einfach verbieten","outcomes":[{"text":"Es ist jetzt still. Zu still. Die Notizzettel haben Unterschriftenlisten.","effects":{"leitung":{"laune":-8},"jobPerformance":1}}]},
+    {"label":"Eine Mediatorin bezahlen","outcomes":[{"text":"Sie arbeitet mit Handpuppen. Es ist demütigend und funktioniert.","effects":{"leitung":{"laune":13},"moneyLocal":-600}}]},
+    {"label":"Die Notizzettel sammeln und als Buch binden","outcomes":[{"text":"Band eins wird auf der Feier vorgelesen. Selbst die beiden lachen.","effects":{"leitung":{"laune":10,"ruf":2},"stats":{"happiness":4},"vars":{"wild":1}}}]},
+    {"label":"Die Schreibtische auseinanderrücken und weiterarbeiten","outcomes":[{"text":"40 Meter Abstand, ein Stockwerk dazwischen. Die Zettel kommen jetzt per Hauspost.","effects":{"leitung":{"laune":2},"jobPerformance":3}}]}
+   ]
+  },
+  {
+   "id": "leit_sorge",
+   "title": "Leerer Blick",
+   "text": "{sorge} liefert seit Monaten kaum noch etwas ab. Die anderen fangen es auf und fangen an zu murren.",
+   "emoji": "🌧️",
+   "conditions": {"leitung":true},
+   "weight": 0,
+   "choices": [
+    {"label":"Unter vier Augen fragen, was los ist","outcomes":[{"text":"Zu Hause ist es gerade schwer. Ihr findet eine Lösung, die in keinem Handbuch steht.","effects":{"leitung":{"sorge":24,"laune":4},"stats":{"happiness":3},"vars":{"herz":1}}}]},
+    {"label":"Eine Abmahnung schreiben","outcomes":[{"text":"Sie wird unterschrieben, abgeheftet und nie wieder erwähnt. Es wird etwas besser.","effects":{"leitung":{"sorge":-6,"laune":-3},"jobPerformance":3}}]},
+    {"label":"Trennen, fair und mit Zeugnis","outcomes":[{"text":"Zum Abschied gibt es Kuchen. {sorge} wirkt erleichtert. Du auch.","effects":{"leitung":{"geht":"sorge","laune":2}}}]},
+    {"label":"Eine ganz andere Aufgabe geben","outcomes":[{"chance":2,"text":"{sorge} blüht auf. Die Ablage hat jetzt ein Farbsystem und Besucher.","effects":{"leitung":{"sorge":26,"koennen":3}}},{"text":"Die neue Aufgabe wird genauso wenig erledigt, nur an einem schöneren Platz.","effects":{"leitung":{"sorge":3,"laune":-4}}}]},
+    {"label":"Heimlich selbst alles miterledigen","outcomes":[{"text":"Niemand merkt etwas. Auch nicht, dass du seit Mai keine Mittagspause hattest.","effects":{"leitung":{"laune":5},"stats":{"happiness":-3,"health":-3},"jobPerformance":2}}]},
+    {"label":"Mit {sorge} den Platz tauschen, einen Tag lang","outcomes":[{"text":"{sorge} führt fünf Gespräche, die du seit einem Jahr aufschiebst.","effects":{"leitung":{"sorge":20,"laune":7},"stats":{"happiness":2},"vars":{"wild":1}}}]},
+    {"label":"Eine Leistungstafel im Flur aufhängen","outcomes":[{"text":"Am nächsten Morgen führt der Kaffeeautomat. Danach verschwindet die Tafel.","effects":{"leitung":{"laune":-9},"stats":{"happiness":-1},"vars":{"fies":1}}}]},
+    {"label":"Vier Wochen bezahlt freigeben","outcomes":[{"text":"{sorge} kommt braun gebrannt und mit drei guten Ideen zurück. Eine ist legal.","effects":{"leitung":{"sorge":22,"koennen":2},"jobPerformance":-2}}]}
+   ]
+  },
+  {
+   "id": "leit_idee",
+   "title": "Eine Idee um 17:55 Uhr",
+   "text": "{talent} steht in der Tür und hat eine Idee. Sie beginnt mit „Hör erst mal zu, bevor du Nein sagst“ und enthält das Wort „Alpaka“.",
+   "emoji": "💡",
+   "conditions": {"leitung":true},
+   "weight": 0,
+   "choices": [
+    {"label":"Sofort umsetzen","outcomes":[{"chance":2,"text":"Das Alpaka heißt Quartal. Kunden kommen jetzt zweimal.","effects":{"leitung":{"ruf":8,"talent":12},"stats":{"happiness":6},"vars":{"wild":1}}},{"text":"Das Alpaka frisst einen Vertrag. Einen unterschriebenen.","effects":{"leitung":{"ruf":-4,"talent":3},"stats":{"happiness":2},"moneyLocal":-900}}]},
+    {"label":"Einen Probetag erlauben","outcomes":[{"text":"Der Probetag läuft gut. Ihr behaltet die Idee und gebt das Tier zurück.","effects":{"leitung":{"talent":9,"ruf":3},"stats":{"happiness":3}}}]},
+    {"label":"Nein sagen","outcomes":[{"text":"{talent} nickt. Drei Monate später macht es die Konkurrenz. Mit zwei Alpakas.","effects":{"leitung":{"talent":-10},"stats":{"happiness":-2}}}]},
+    {"label":"Einen Businessplan verlangen","outcomes":[{"text":"Am Montag liegen 30 Seiten auf deinem Tisch. Seite 12 rührt dich.","effects":{"leitung":{"talent":5,"koennen":4},"jobPerformance":2}}]},
+    {"label":"Die Idee als deine eigene verkaufen","outcomes":[{"text":"Oben lieben sie dich. Unten wird es sehr leise, wenn du den Raum betrittst.","effects":{"leitung":{"talent":-22,"ruf":6},"jobPerformance":7,"vars":{"fies":1}}}]},
+    {"label":"{talent} den Vorstand überzeugen lassen","outcomes":[{"text":"Es gibt stehenden Applaus und ein kleines Budget für Heu.","effects":{"leitung":{"talent":18,"ruf":5},"stats":{"happiness":3},"vars":{"herz":1}}}]},
+    {"label":"Eine noch verrücktere Idee dagegenhalten","outcomes":[{"text":"Um 21 Uhr habt ihr eine Zirkusnummer, einen Businessplan und Hunger.","effects":{"leitung":{"laune":10,"koennen":3},"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Erst den Betriebsrat fragen","outcomes":[{"text":"Der Betriebsrat hat 14 Fragen. Elf betreffen das Wohl des Alpakas.","effects":{"leitung":{"laune":4},"jobPerformance":1}}]}
+   ]
+  },
+  {
+   "id": "leit_sparen",
+   "title": "Eine Stelle zu viel",
+   "text": "{firma} muss sparen. Du sollst bis Monatsende eine Person aus deinem Team streichen.",
+   "emoji": "🪓",
+   "conditions": {"leitung":true},
+   "weight": 0,
+   "choices": [
+    {"label":"{sorge} gehen lassen","outcomes":[{"text":"Du sagst es selbst, ohne Personalabteilung. {sorge} gibt dir die Hand.","effects":{"leitung":{"geht":"sorge","laune":-8},"stats":{"happiness":-4},"jobPerformance":3}}]},
+    {"label":"Auf einen Teil deines Gehalts verzichten","outcomes":[{"text":"Alle bleiben. Jemand hat an deine Bürotür ein Herz geklebt. Schief.","effects":{"leitung":{"laune":22,"ruf":6},"stats":{"happiness":5},"vars":{"herz":1},"salaryPercent":-5}}]},
+    {"label":"Dich weigern","outcomes":[{"chance":2,"text":"Der Vorstand zögert, rechnet neu und streicht einen Golfplatz.","effects":{"leitung":{"laune":14,"ruf":7},"stats":{"happiness":4},"jobPerformance":-3}},{"text":"Der Vorstand entscheidet ohne dich. Und schlechter.","effects":{"leitung":{"geht":"talent","laune":-10},"stats":{"happiness":-4},"jobPerformance":-8}}]},
+    {"label":"Auf einen erfundenen Mitarbeiter zeigen","outcomes":[{"text":"Herr Blumentopf wird eingespart. Seine Abschiedskarte unterschreiben 30 Leute.","effects":{"leitung":{"laune":12},"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Alle arbeiten etwas weniger, dafür bleiben alle","outcomes":[{"text":"Das Modell heißt jetzt offiziell nach dir. Du bekommst nichts dafür.","effects":{"leitung":{"laune":12,"ruf":4},"stats":{"happiness":2}}}]},
+    {"label":"Freiwillige suchen, mit guter Abfindung","outcomes":[{"text":"{talent} hebt als Erstes die Hand. So war das nicht gedacht.","effects":{"leitung":{"geht":"talent","laune":3},"jobPerformance":2}},{"text":"{sorge} wollte schon immer eine Imkerei. Jetzt gibt es eine.","effects":{"leitung":{"geht":"sorge","laune":5},"stats":{"happiness":2},"jobPerformance":2}}]},
+    {"label":"Lose ziehen lassen","outcomes":[{"text":"Der Betriebsrat stürmt den Raum, bevor der Hut herumgeht. Die Sparrunde wird vertagt.","effects":{"leitung":{"laune":-6,"ruf":-3},"jobPerformance":-4,"vars":{"wild":1}}}]},
+    {"label":"Mit Einsparungen beim Papier, Strom und Obstkorb zaubern","outcomes":[{"text":"Es reicht auf den Cent. Um den Obstkorb wird bis heute getrauert.","effects":{"leitung":{"laune":-2,"ruf":3},"jobPerformance":5}}]}
+   ]
+  },
+  {
+   "id": "leit_rivale",
+   "title": "Der Nachbar mit dem Lächeln",
+   "text": "Die Leitung der Nachbarabteilung will deine Abteilung schlucken. Es gibt schon ein neues Organigramm. Dein Name fehlt.",
+   "emoji": "🦊",
+   "conditions": {"leitung":true},
+   "weight": 0,
+   "choices": [
+    {"label":"Mit besseren Zahlen kontern","outcomes":[{"chance":2,"text":"Deine Kurve zeigt nach oben. Die andere zeigt auf dich.","effects":{"leitung":{"ruf":7},"jobPerformance":7}},{"text":"Deine Kurve ist gut, aber falsch herum gedruckt.","effects":{"leitung":{"ruf":-3},"jobPerformance":-4}}]},
+    {"label":"Einen Kaffee trinken und den Frieden aushandeln","outcomes":[{"text":"Ihr teilt euch die Aufgaben und den Hass auf den Finanzchef.","effects":{"leitung":{"laune":5,"ruf":3},"stats":{"happiness":3}}}]},
+    {"label":"Das Organigramm nachts neu zeichnen","outcomes":[{"text":"Am Morgen berichtet die Nachbarabteilung an den Hausmeister. Es dauert zwei Wochen, bis es auffällt.","effects":{"leitung":{"laune":10,"ruf":2},"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Alten Tratsch streuen","outcomes":[{"text":"Das Lächeln verschwindet, samt Besitzer, in eine andere Stadt.","effects":{"leitung":{"ruf":2},"jobPerformance":4,"vars":{"fies":1}}},{"text":"Der Tratsch war über dich. Du hattest es vergessen.","effects":{"leitung":{"ruf":-8},"stats":{"happiness":-3},"jobPerformance":-5}}]},
+    {"label":"Das Team vor dem Vorstand sprechen lassen","outcomes":[{"text":"{talent} sagt fünf Sätze, {sorge} einen. Es ist der bessere.","effects":{"leitung":{"laune":13,"ruf":5},"stats":{"happiness":3}}}]},
+    {"label":"Den Spieß umdrehen und deren Abteilung übernehmen","outcomes":[{"text":"Du hast jetzt doppelt so viele Leute und dreimal so viele Geburtstage im Kalender.","effects":{"leitung":{"ruf":9,"laune":-6},"stats":{"happiness":2},"jobPerformance":4,"vars":{"fies":1}}},{"text":"Der Vorstand findet euch beide anstrengend. Alles bleibt, wie es war.","effects":{"jobPerformance":-3}}]},
+    {"label":"Zu einem anderen Arbeitgeber gehen","outcomes":[{"text":"Du packst den Kaktus ein. Woanders wartet ein neues Team auf dich.","effects":{"wechsel":4}}]},
+    {"label":"Zum Armdrücken herausfordern","outcomes":[{"text":"Der Vorstand schaut zu. Du gewinnst. Es steht so im Protokoll.","effects":{"leitung":{"ruf":6,"laune":8},"stats":{"happiness":5},"vars":{"wild":1}}},{"text":"Du verlierst, aber mit Haltung und einer Bandage.","effects":{"leitung":{"laune":4,"ruf":-1},"stats":{"health":-2}}}]}
+   ]
+  },
+  {
+   "id": "leit_rede",
+   "title": "Zehn Minuten Bühne",
+   "text": "Eine Branchentagung lädt dich ein. 800 Leute wollen hören, wie du es gemacht hast. Du weißt es selbst nicht genau.",
+   "emoji": "🎤",
+   "conditions": {"leitung":true},
+   "weight": 0,
+   "choices": [
+    {"label":"Vom größten Fehler erzählen","outcomes":[{"text":"Es wird sehr still, dann sehr laut. Drei Leute kündigen noch im Saal, glücklich.","effects":{"leitung":{"ruf":13},"stats":{"happiness":6}}}]},
+    {"label":"Das Team mit auf die Bühne holen","outcomes":[{"text":"{sorge} winkt so lange, bis das Licht ausgeht.","effects":{"leitung":{"ruf":7,"laune":14},"stats":{"happiness":4},"vars":{"herz":1}}}]},
+    {"label":"Kluge Wörter aneinanderreihen","outcomes":[{"text":"Niemand versteht etwas. Man lädt dich sofort wieder ein.","effects":{"leitung":{"ruf":6},"stats":{"happiness":1}}}]},
+    {"label":"Absagen und {talent} schicken","outcomes":[{"text":"{talent} bekommt vier Jobangebote und lehnt alle ab. Eins davon laut.","effects":{"leitung":{"talent":16,"ruf":4,"koennen":2}}}]},
+    {"label":"Ohne Folien und ohne Schuhe auftreten","outcomes":[{"chance":2,"text":"Im nächsten Jahr tragen alle Redner Socken.","effects":{"leitung":{"ruf":12},"stats":{"happiness":5},"vars":{"wild":1}}},{"text":"Der Boden ist frisch gewachst. Man erinnert sich an dich.","effects":{"leitung":{"ruf":3},"stats":{"happiness":-1,"health":-3}}}]},
+    {"label":"Das Honorar spenden","outcomes":[{"text":"Ein Tierheim benennt einen Dackel nach dir. Er hört nicht.","effects":{"leitung":{"ruf":7},"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"Mit der Konkurrenz abrechnen, namentlich","outcomes":[{"text":"Der Saal johlt. Deine Rechtsabteilung schreibt mit.","effects":{"leitung":{"ruf":5,"laune":5},"jobPerformance":-6,"vars":{"fies":1}}}]},
+    {"label":"Zehn Minuten schweigen","outcomes":[{"text":"Nach sieben Minuten weint der Moderator. Man nennt es das beste Format des Jahres.","effects":{"leitung":{"ruf":10},"stats":{"happiness":3},"vars":{"wild":1}}},{"text":"Nach zwei Minuten kommt jemand mit einem Defibrillator.","effects":{"leitung":{"ruf":-3},"stats":{"happiness":2}}}]}
+   ]
+  },
+  {
+   "id": "leit_nachfolge",
+   "title": "Wer kommt nach dir?",
+   "text": "Das graue Haar ist da, die Frage auch: Wer führt den Laden, wenn du gehst?",
+   "emoji": "🗝️",
+   "conditions": {"leitung":true,"minAge":56},
+   "weight": 0,
+   "choices": [
+    {"label":"{talent} in Ruhe aufbauen","outcomes":[{"text":"Ihr trefft euch jeden Mittwoch. Nach einem Jahr stellt {talent} die besseren Fragen.","effects":{"leitung":{"talent":18,"koennen":6,"ruf":6},"stats":{"happiness":5},"vars":{"herz":1}}}]},
+    {"label":"{sorge} eine Chance geben","outcomes":[{"text":"Alle halten es für einen Scherz. {sorge} nicht. Es wird sehr gut.","effects":{"leitung":{"sorge":35},"stats":{"happiness":4},"vars":{"herz":1}}}]},
+    {"label":"„Niemand. Ich bleibe.“","outcomes":[{"text":"Man lässt vorsichtshalber eine Rampe an dein Büro bauen.","effects":{"leitung":{"laune":-5},"stats":{"happiness":3},"jobPerformance":3}}]},
+    {"label":"Einen Wettbewerb mit drei Prüfungen ausrufen","outcomes":[{"text":"Die dritte Prüfung ist ein Labyrinth aus Aktenschränken. {talent} gewinnt, {sorge} ist noch drin.","effects":{"leitung":{"laune":8,"koennen":5},"stats":{"happiness":6},"vars":{"wild":1}}}]},
+    {"label":"Alles aufschreiben, was du weißt","outcomes":[{"text":"Es werden 40 Seiten. 30 davon handeln vom Umgang mit dem Drucker.","effects":{"leitung":{"koennen":10},"stats":{"happiness":2},"jobPerformance":3}}]},
+    {"label":"Jemanden von außen suchen","outcomes":[{"text":"Die Bewerberin fragt als Erstes nach deinem Stuhl. Du magst sie nicht. Sie ist perfekt.","effects":{"leitung":{"laune":-7,"koennen":5},"jobPerformance":4}}]},
+    {"label":"Das Team soll sich künftig selbst führen","outcomes":[{"chance":2,"text":"Nach drei Monaten merkst du, dass es das schon lange tut.","effects":{"leitung":{"laune":14,"ruf":6},"stats":{"happiness":5}}},{"text":"Nach drei Monaten gibt es fünf Chefs und einen Putsch.","effects":{"leitung":{"laune":-9},"stats":{"happiness":-1}}}]},
+    {"label":"Einen Umschlag mit dem Namen in den Tresor legen","outcomes":[{"text":"Alle sind seitdem außergewöhnlich nett. Der Umschlag ist leer.","effects":{"leitung":{"laune":6,"koennen":3},"stats":{"happiness":5},"vars":{"fies":1}}}]}
+   ]
+  },
+  {
+   "id": "leit_kuerzer",
+   "title": "Muss das noch sein?",
+   "text": "Um 6:40 Uhr klingelt der Wecker. Du liegst da und rechnest aus, wie oft er noch klingeln wird.",
+   "emoji": "🌤️",
+   "conditions": {"leitung":true,"minAge":56},
+   "weight": 0,
+   "choices": [
+    {"label":"Auf vier Tage gehen, für weniger Geld","outcomes":[{"text":"Der Mittwoch gehört jetzt dir. Du verbringst den ersten damit, ihn anzuschauen.","effects":{"leitung":{"talent":6},"stats":{"happiness":10,"health":5},"salaryPercent":-15}}]},
+    {"label":"Noch einmal richtig Gas geben","outcomes":[{"text":"Mit 30 warst du schneller. Dafür triffst du jetzt.","effects":{"leitung":{"ruf":6,"koennen":3},"jobPerformance":8,"stats":{"health":-3}}}]},
+    {"label":"Als Mentor durch alle Abteilungen ziehen","outcomes":[{"text":"Du hörst zu, nickst und stellst eine Frage. Danach kündigen zwei und acht blühen auf.","effects":{"leitung":{"ruf":10,"laune":6},"stats":{"happiness":6},"vars":{"herz":1}}}]},
+    {"label":"Den Wecker aus dem Fenster werfen","outcomes":[{"text":"Er landet im Teich und klingelt dort weiter. Die Enten stehen jetzt früher auf.","effects":{"stats":{"happiness":6},"jobPerformance":-3,"vars":{"wild":1}}}]},
+    {"label":"Zu einem kleineren Laden wechseln, der dich braucht","outcomes":[{"text":"Neues Team, neue Probleme, eigener Schlüssel. Du pfeifst auf dem Weg zur Arbeit.","effects":{"stats":{"happiness":5},"wechsel":2}}]},
+    {"label":"Ein halbes Jahr Auszeit nehmen","outcomes":[{"text":"Du lernst Brot backen und vergisst dein Passwort. Beides fühlt sich richtig an.","effects":{"leitung":{"talent":8,"laune":3},"stats":{"happiness":12,"health":5},"jobPerformance":-8,"moneyLocal":-6000}}]},
+    {"label":"Weitermachen, aber nur noch mit Hausschuhen","outcomes":[{"text":"Bis Dezember tragen alle welche. Die Unfallkasse bittet um ein Gespräch.","effects":{"leitung":{"laune":9},"stats":{"happiness":5},"vars":{"wild":1}}}]},
+    {"label":"Umdrehen und weiterschlafen","outcomes":[{"text":"Du kommst um elf. Niemand sagt etwas. Um halb zwölf sagt jemand: „Endlich.“","effects":{"leitung":{"laune":4},"stats":{"happiness":5,"health":1},"jobPerformance":-2}}]}
+   ]
+  }
+ ]
+}

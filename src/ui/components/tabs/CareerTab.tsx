@@ -20,6 +20,8 @@ import { useT } from '../../../i18n/useT';
 import { tr } from '../../../i18n';
 import { List } from '../List';
 import { IchAls } from '../../panorama/Bildchen';
+import { LeitungSection } from './LeitungSection';
+import { angebotsLage } from '../../../life';
 
 /** Job, Aufstieg, Nebenjob und Bewerbungen. */
 export function CareerTab({ game }: { game: Game }) {
@@ -90,12 +92,15 @@ export function CareerTab({ game }: { game: Game }) {
         </section>
       )}
 
+      <LeitungSection game={game} />
+
       {pending.length > 0 && (
         <section className="activity-section">
           <h3 className="section-title">{tr`📬 Jobangebote`}</h3>
           <List className="job-list">
             {pending.map((o) => {
               const jd = jobDef(content, o.jobId);
+              const lage = angebotsLage(state, content, o);
               return (
                 <li key={o.id} className="person">
                   <div className="person-head">
@@ -104,6 +109,7 @@ export function CareerTab({ game }: { game: Game }) {
                       <span className="job-title">{o.title}</span>
                       <span className="muted small">{o.employer ?? jd?.title} · {formatMoney(o.salary, state)} {tr`brutto`}</span>
                       <span className="muted small">{o.from ? tr`Über ${o.from}` : tr`Angebot`} {tr`· gilt bis`} {o.untilAge} {tr`· ohne Bewerbungsgespräch`}</span>
+                      {lage && <span className="muted small">{lage.emoji} <strong>{lage.name}</strong>: {lage.text}</span>}
                     </span>
                   </div>
                   <div className="chip-row">
