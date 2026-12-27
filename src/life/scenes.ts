@@ -50,6 +50,10 @@ export interface SceneWhen {
   adult?: boolean;
   /** Mindestens einer dieser Wesenszüge (wesen.ts). */
   wesen?: string | string[];
+  /** Hatte nie ein Tier dieser Art, hat eine Lücke im Lebenslauf, hatte schon eine Beziehung (vorgeschichte.ts). */
+  nieTier?: string;
+  jobluecke?: boolean;
+  hatEx?: boolean;
 }
 
 export interface SceneChoiceDef {
@@ -165,7 +169,7 @@ function meets(state: GameState, content: LifeContent, sc: { ctx: Record<string,
     if (r.max !== undefined && v > r.max) return false;
   }
   const personId = typeof sc.ctx.personId === 'string' ? sc.ctx.personId : undefined;
-  return (['adult', 'wesen'] as const).every((k) => w[k] === undefined || !!whenChecks[k]?.(state, w[k], personId));
+  return (['adult', 'wesen', 'nieTier', 'jobluecke', 'hatEx'] as const).every((k) => w[k] === undefined || !!whenChecks[k]?.(state, w[k], personId));
 }
 
 /** Erfolgschance einer Antwort mit Wertprobe oder Glück, sonst null. */

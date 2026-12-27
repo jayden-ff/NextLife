@@ -48,7 +48,7 @@
    "once": true,
    "choices": [
     {"label":"Mit einer Decke aufs Feld fahren","outcomes":[{"chance":2,"text":"Ein heller Fleck mit einem Schweif. Neben dir flüstert jemand: „Bis zum nächsten Mal.“","effects":{"stats":{"happiness":11,"smarts":1}}},{"text":"Wolken. Ihr esst die Brote und tut so, als wäre es romantisch.","effects":{"stats":{"happiness":4}}}]},
-    {"label":"Ausrechnen, wie alt du beim nächsten Mal bist","outcomes":[{"text":"Du rechnest zweimal nach. Dann rufst du deine Eltern an, einfach so.","effects":{"stats":{"happiness":3,"smarts":2},"bondAll":3}}]},
+    {"label":"Ausrechnen, wie alt du beim nächsten Mal bist","conditions":{"eltern":1},"outcomes":[{"text":"Du rechnest zweimal nach. Dann rufst du deine Eltern an, einfach so.","effects":{"stats":{"happiness":3,"smarts":2},"bondAll":3}}]},
     {"label":"Dem Kometen einen Brief schreiben","outcomes":[{"text":"„Bitte beim nächsten Mal öffnen.“ Du vergräbst ihn im Garten und merkst dir die Stelle.","effects":{"stats":{"happiness":8},"vars":{"herz":1}}}]},
     {"label":"Ein Fernrohr leihen","outcomes":[{"chance":2,"text":"Durch die Linse sieht er aus wie Watte mit Lampe. Du kannst nicht aufhören zu schauen.","effects":{"stats":{"happiness":8,"smarts":3}}},{"text":"Du beobachtest eine Stunde lang eine Straßenlaterne. Sehr ruhiges Exemplar.","effects":{"stats":{"happiness":4}}}]},
     {"label":"Kometen-Limonade verkaufen","outcomes":[{"text":"Mit Schweif aus Zitronenschale. Die Leute zahlen jeden Preis, wenn man „alle 76 Jahre“ dazusagt.","effects":{"moneyLocal":90,"stats":{"happiness":6}}}]},
@@ -258,7 +258,7 @@
     {"label":"Selbst einen Redestil mit Pausen einführen","outcomes":[{"chance":2,"text":"„Ich möchte … die Butter.“ Alle am Tisch sind ergriffen.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}},{"text":"„Ich möchte …“ Jemand gibt dir das Salz.","effects":{"stats":{"happiness":4}}}]},
     {"label":"Mit Oma darüber reden, was früher undenkbar war","outcomes":[{"text":"Sie zählt an den Fingern ab. Sie braucht beide Hände und deine.","effects":{"stats":{"happiness":6,"smarts":2},"bondAll":2}}]},
     {"conditions":{"minAge":12},"label":"Dich irgendwo ehrenamtlich melden","outcomes":[{"text":"Es ist nur die Hausaufgabenhilfe im Stadtteil. Es ist ein Anfang.","effects":{"stats":{"happiness":7},"vars":{"herz":2}}}]},
-    {"label":"Das Plakat in vier Farben nachmalen, mit deinem Kater","outcomes":[{"text":"„HOFFNUNG“ steht unter Kater Bruno. Drei Freunde wollen auch eins.","effects":{"moneyLocal":60,"stats":{"happiness":9}}}]},
+    {"label":"Das Plakat in vier Farben nachmalen, mit deinem Kater","conditions":{"pet":"katze"},"outcomes":[{"text":"„HOFFNUNG“ steht unter Kater Bruno. Drei Freunde wollen auch eins.","effects":{"moneyLocal":60,"stats":{"happiness":9}}}]},
     {"label":"Skeptisch bleiben","outcomes":[{"text":"„Abwarten“, sagst du. Du klingst wie dein Vater. Das trifft dich härter als alles andere.","effects":{"stats":{"smarts":2}}}]},
     {"label":"Ihm eine Postkarte ins Weiße Haus schicken","outcomes":[{"chance":2,"text":"Vier Monate später kommt eine Karte mit gedruckter Unterschrift. Du rahmst sie trotzdem.","effects":{"stats":{"happiness":8}}},{"text":"Nichts kommt. Er hat vermutlich viel zu tun.","effects":{"stats":{"happiness":2}}}]}
    ]
@@ -419,7 +419,7 @@
     {"label":"Mit dem Bagger mitfiebern","outcomes":[{"text":"Nach sechs Tagen ist das Schiff frei. Du springst vom Sofa. Du warst nie für jemanden so stolz.","effects":{"stats":{"happiness":11},"vars":{"herz":1}}}]},
     {"label":"Es als Ausrede für alles benutzen","outcomes":[{"text":"„Kann nicht, Schiff im Kanal.“ Es funktioniert elf Mal.","effects":{"stats":{"happiness":9},"vars":{"wild":1}}}]},
     {"label":"Dein Paket verfolgen","outcomes":[{"text":"Status: „Meer.“ Seit März: „Meer.“ Es sind Salzstreuer.","effects":{"stats":{"happiness":4}}}]},
-    {"conditions":{"minAge":18},"label":"Dein Auto genauso einparken","outcomes":[{"text":"Vierzehn Autos hupen. Einer steigt aus, sieht es, lacht und fotografiert.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
+    {"conditions":{"minAge":18,"auto":true},"label":"Dein Auto genauso einparken","outcomes":[{"text":"Vierzehn Autos hupen. Einer steigt aus, sieht es, lacht und fotografiert.","effects":{"stats":{"happiness":8},"vars":{"wild":1}}}]},
     {"label":"Dir merken: Es geht immer jemandem schlimmer","outcomes":[{"text":"Wenn du einen Fehler machst, denkst du an den Kapitän. Das hilft bis heute.","effects":{"stats":{"happiness":9,"smarts":1}}}]},
     {"label":"Lernen, wie Welthandel funktioniert","outcomes":[{"text":"Dein Toaster war in mehr Ländern als du.","effects":{"stats":{"smarts":4,"happiness":2}}}]},
     {"label":"Dich mit einem Spaten bewerben","outcomes":[{"chance":2,"text":"„Danke, wir haben schon einen Bagger.“ Du hängst die Absage auf.","effects":{"stats":{"happiness":9}}},{"text":"Keine Antwort. Der Spaten steht bereit.","effects":{"stats":{"happiness":5}}}]}
@@ -980,7 +980,7 @@
     {"conditions":{"minAge":21},"label":"Den Bagger vom Hof leihen und losfahren","outcomes":[{"text":"Du bleibst drei Wochen. Man kennt dich dort jetzt nur unter „Bagger“.","effects":{"stats":{"happiness":9},"moneyLocal":-400,"vars":{"herz":3,"karma":1}}}]},
     {"label":"Eine Waschmaschine verschenken","outcomes":[{"text":"Sie steht erst in einem Zelt, dann in einem neuen Haus.","effects":{"moneyLocal":-300,"stats":{"happiness":8},"vars":{"herz":2}}}]},
     {"label":"Schlammige Weinflaschen kaufen","outcomes":[{"text":"Ungewaschen, mit Erde am Etikett. Jede hilft einem Winzer. Du öffnest nie eine.","effects":{"moneyLocal":-90,"stats":{"happiness":6},"vars":{"herz":1}}}]},
-    {"label":"Die Warnapp einrichten, auch bei deinen Eltern","outcomes":[{"text":"Beim nächsten Probealarm fällt deinem Vater das Ei aus der Hand. Gut so.","effects":{"stats":{"smarts":2},"bondAll":2}}]},
+    {"label":"Die Warnapp einrichten, auch bei deinen Eltern","conditions":{"eltern":1},"outcomes":[{"text":"Beim nächsten Probealarm fällt deinem Vater das Ei aus der Hand. Gut so.","effects":{"stats":{"smarts":2},"bondAll":2}}]},
     {"label":"Jemandem zuhören, der dort gewohnt hat","outcomes":[{"text":"Du sagst fast nichts. Er sagt danach: „Danke, dass du nichts gesagt hast.“","effects":{"stats":{"happiness":3},"vars":{"herz":3}}}]}
    ]
   },

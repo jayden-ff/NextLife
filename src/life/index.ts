@@ -96,6 +96,7 @@ export * from './schnapsidee';
 export * from './wege';
 export * from './krone';
 export * from './nachhall';
+export * from './vorgeschichte';
 export * from './duell';
 export * from './duell-taten';
 /* Eigener Staat: Die Ansicht importiert direkt aus staat.ts und staat-aktionen.ts, die Namen dort sind zu allgemein für diese Sammelstelle. */

@@ -132,8 +132,8 @@
    "title": "Post von der HOA",
    "emoji": "🏡",
    "text": "Die Eigentümervereinigung schreibt: Dein Rasen ist einen halben Zoll zu hoch und dein Briefkasten „nicht im Sinne der Gemeinschaft“.",
-   "conditions": {"minAge":25,"maxAge":80,"country":["US"]},
-   "weight": 4,
+   "conditions": {"minAge":25,"maxAge":80,"country":["US"],"wohnt":["haus"]},
+   "weight": 8,
    "cooldown": 10,
    "choices": [
     {"label":"Mähen und neu streichen","outcomes":[{"text":"Genehmigtes Beige Nr. 4. Du spürst, wie etwas in dir stirbt.","effects":{"moneyLocal":-80,"stats":{"happiness":-1}}}]},
@@ -583,7 +583,7 @@
    "title": "Elch auf dem Highway",
    "emoji": "🫎",
    "text": "Ein Elch steht mitten auf der Straße. Er hat keine Eile. Hinter dir stauen sich zwanzig Autos.",
-   "conditions": {"minAge":18,"maxAge":75,"country":["CA"]},
+   "conditions": {"minAge":18,"maxAge":75,"country":["CA"],"flagsAll":["fuehrerschein"]},
    "weight": 4,
    "cooldown": 12,
    "choices": [
@@ -1023,7 +1023,7 @@
    "title": "Sandsturm",
    "emoji": "🌪️",
    "text": "Der Himmel ist orange. Du hast das Auto heute Morgen gewaschen und das Schlafzimmerfenster offen gelassen.",
-   "conditions": {"minAge":18,"maxAge":70,"country":["AE"]},
+   "conditions": {"minAge":18,"maxAge":70,"country":["AE"],"auto":true},
    "weight": 4,
    "cooldown": 7,
    "choices": [
@@ -1065,7 +1065,7 @@
    "title": "Strom weg",
    "emoji": "🕯️",
    "text": "Videogespräch mit einem wichtigen Kunden. In drei Minuten ist laut Plan in deinem Viertel Stromabschaltung.",
-   "conditions": {"minAge":20,"maxAge":65,"country":["ZA"]},
+   "conditions": {"minAge":20,"maxAge":65,"country":["ZA"],"hasJob":true},
    "weight": 4,
    "cooldown": 6,
    "choices": [
@@ -1092,12 +1092,12 @@
    "id": "za_pavian",
    "title": "Der Pavian",
    "emoji": "🐒",
-   "text": "Ausflug an die Küste. Du drehst dich eine Sekunde um, und ein Pavian sitzt auf dem Fahrersitz deines Autos. Er hat dein Sandwich.",
+   "text": "Ausflug an die Küste. Du drehst dich eine Sekunde um, und ein Pavian sitzt auf dem Fahrersitz eures Mietwagens. Er hat dein Sandwich.",
    "conditions": {"minAge":16,"maxAge":75,"country":["ZA"]},
    "weight": 4,
    "cooldown": 10,
    "choices": [
-    {"label":"Das Sandwich aufgeben","outcomes":[{"chance":2,"text":"Er isst, prüft den Spiegel und steigt aus. Er lässt sogar die Rinde da.","effects":{"stats":{"happiness":4}}},{"chance":1,"text":"Er nimmt auch deine Sonnenbrille. Sie steht ihm.","effects":{"moneyLocal":-60,"stats":{"happiness":2}}}]},
+    {"label":"Das Sandwich aufgeben","outcomes":[{"chance":2,"text":"Er isst, prüft den Spiegel und steigt aus. Er lässt sogar die Rinde da.","effects":{"stats":{"happiness":4}}},{"text":"Er nimmt auch deine Sonnenbrille. Sie steht ihm.","effects":{"moneyLocal":-60,"stats":{"happiness":2}}}]},
     {"label":"Die Ranger rufen","outcomes":[{"text":"„Ach, das ist Kevin.“ Sie haben eine Akte über ihn.","effects":{"stats":{"happiness":4,"smarts":1}}}]},
     {"label":"Hupen","outcomes":[{"text":"Er erschrickt kurz. Dann hupt er zurück, 20 Minuten lang.","effects":{"moneyLocal":-90,"stats":{"happiness":1}}}]}
    ]
@@ -1205,7 +1205,7 @@
    "title": "Die Mitbewohnerin",
    "emoji": "🕷️",
    "text": "Hinter der Sonnenblende im Auto sitzt eine Riesenkrabbenspinne, so groß wie deine Hand. Du fährst gerade.",
-   "conditions": {"minAge":16,"maxAge":80,"country":["AU"]},
+   "conditions": {"minAge":16,"maxAge":80,"country":["AU"],"flagsAll":["fuehrerschein"]},
    "weight": 4,
    "cooldown": 9,
    "choices": [
