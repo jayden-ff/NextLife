@@ -17,6 +17,8 @@ import {
   saleQuote,
   setSavingsPlan,
   startLife,
+  teenSpending,
+  yearForecast,
   withdraw,
   lifeAgeUp,
   historyOf,
@@ -57,6 +59,38 @@ describe('Anlegen', () => {
       life(s).market!.prompt = null;
     }
     expect(assets(s).investments.find((h) => h.id === 'etf')?.invested).toBe(9_000);
+  });
+
+  it('Sparplan setzt aus, statt das Konto zu überziehen, und läuft danach weiter', () => {
+    let s = setSavingsPlan(adult(3_000), content, 'etf', 20_000).state;
+    const step = (g: GameState) => {
+      const n = lifeAgeUp(g, catalog, content).state;
+      n.pendingEvent = null;
+      life(n).market!.prompt = null;
+      return n;
+    };
+    s = step(s);
+    expect(assets(s).investments).toHaveLength(0);
+    expect(life(s).market!.plan!.paused).toBe(true);
+    s.character.money = 200_000;
+    s = step(s);
+    expect(life(s).market!.plan!.paused).toBe(false);
+    expect(assets(s).investments[0].invested).toBe(20_000);
+  });
+
+  it('Jugendliche geben eigenes Geld aus, ein Erbe bleibt weitgehend erhalten', () => {
+    const s = startLife(content, { seed: 11 });
+    expect(teenSpending(s, 9, 1_000)).toBe(0);
+    expect(teenSpending(s, 17, 25_000)).toBeGreaterThan(3_000);
+    expect(teenSpending(s, 12, 100_000)).toBeLessThan(5_000);
+    expect(teenSpending(s, 13, 50)).toBeLessThanOrEqual(50);
+  });
+
+  it('Ausblick verändert den Spielstand nicht', () => {
+    const s = adult();
+    const before = JSON.stringify(s);
+    expect(Number.isFinite(yearForecast(s).end)).toBe(true);
+    expect(JSON.stringify(s)).toBe(before);
   });
 
   it('jede Geld-Entscheidung lässt sich mit jeder Antwort auflösen', () => {

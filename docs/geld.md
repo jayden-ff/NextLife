@@ -5,6 +5,9 @@
 - **Jeder Geldfluss gehört in die Jahresbilanz:** laufende Kosten mit `registerHouseholdCost(fn, key)`, direkte Kontobuchungen mit `book(state, key, betrag)`. Zeile dazu in `FinanceCard.tsx` (`lineInfo`), sonst landet sie unter „sonstiges“.
 - Raten und Unterhalt zusätzlich mit `registerCommitment`, sonst zahlt niemand Kredite ab. Werte, die zum Vermögen zählen: `registerWealth`.
 - Steuervorteile gehen mit `registerTaxRelief` direkt aufs Konto, nicht in den Lebensstil.
+- **Sparplan** (`yearSavingsPlan`) läuft nach `yearFinance` und setzt mit Meldung aus, wenn danach weniger als der Notgroschen bliebe (`cashReserve`, drei Monate Grundbedarf). Unter dem Notgroschen schrumpft auch der Lebensstil, höchstens um die Hälfte. Nie davor einbauen, sonst zahlt die Figur ihn mit Schulden.
+- Jugendliche (10 bis 17) geben eigenes Geld aus: `teenSpending`, Zeile `jugend`, Wahl Ausgeben oder Sparen (`teenSaver`).
+- `yearForecast` zeigt den Ausblick in der Jahresbilanz, indem es `yearFinance` auf einer Kopie rechnet. Neue Kosten über `registerHouseholdCost` erscheinen dort von selbst.
 - Nebeneinkommen als Brutto in `life.ts` einrechnen, nie direkt aufs Konto, sonst explodiert das Vermögen.
 
 ## Module

@@ -5,6 +5,7 @@ import { market, peekMarket } from './market';
 import { book, extraWealth } from './hooks';
 import type { LifeContent } from './types';
 import { clone, formatMoney, hasFlag, life, log } from './util';
+import { cashReserve } from './finance';
 import { world } from './world';
 
 export const CAPITAL_TAX = 0.25;
@@ -239,12 +240,25 @@ export function yearAssets(state: GameState, content: LifeContent, rng: Rng) {
 
 }
 
-/** Sparplan: nach der Wertentwicklung einzahlen, wenn genug Geld da ist. */
+/**
+ * Sparplan: nach allen Einnahmen und Kosten des Jahres einzahlen, wenn das Konto es hergibt. Sonst setzt er aus,
+ * statt das Konto ins Minus zu ziehen, und läuft von selbst weiter, sobald wieder Geld da ist.
+ */
 export function yearSavingsPlan(state: GameState, content: LifeContent) {
   const plan = peekMarket(state)?.plan;
   const def = plan && content.assets.investments.find((i) => i.id === plan.id);
-  if (plan && def && state.character.age >= 18 && state.character.money >= plan.amount && !hasFlag(state, 'inHaft')) {
-    buyInto(state, def, plan.amount);
-    book(state, 'sparplan', -plan.amount);
+  if (!plan || !def || state.character.age < 18 || hasFlag(state, 'inHaft')) return;
+  const age = state.character.age + 1;
+  if (state.character.money < plan.amount + cashReserve(state)) {
+    if (!plan.paused && age - (plan.toldAt ?? -99) >= 8) {
+      plan.toldAt = age;
+      log(state, tr`🔁 Sparplan pausiert: Die ${formatMoney(plan.amount, state)} für ${def.name} würden dein Konto leer räumen. Er läuft weiter, sobald wieder genug da ist.`, age);
+    }
+    plan.paused = true;
+    return;
   }
+  if (plan.paused && plan.toldAt === age - 1) log(state, tr`🔁 Dein Sparplan läuft wieder.`, age);
+  plan.paused = false;
+  buyInto(state, def, plan.amount);
+  book(state, 'sparplan', -plan.amount);
 }

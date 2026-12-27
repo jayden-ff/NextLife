@@ -9,7 +9,7 @@ import { yearGambling } from './casino';
 import { yearJustice } from './justice';
 import { recordHistory } from './history';
 import { yearInvesting } from './investing';
-import { closeLedger, openLedger } from './finance';
+import { biggestCosts, closeLedger, openLedger } from './finance';
 import { yearHeadhunter } from './branch';
 import { deathCause, yearHealth } from './health';
 import { hobbyIncome, yearHobbies } from './hobbies';
@@ -309,6 +309,8 @@ function warnDebt(state: GameState) {
   if (ch.money < 0 && !flagged) {
     ch.flags.push('kontoMinus');
     log(state, tr`⚠️ Dein Konto ist im Minus (${formatLocalMoney(state, ch.money)}). Schulden kosten 9 % Zinsen. Tipp: Lebensstil senken, Anlagen verkaufen oder mehr verdienen.`);
+    const top = biggestCosts(state);
+    if (top) log(state, tr`🧾 Daran lag es vor allem: ${top}.`);
   } else if (ch.money >= 0 && flagged) {
     ch.flags = ch.flags.filter((f) => f !== 'kontoMinus');
   }

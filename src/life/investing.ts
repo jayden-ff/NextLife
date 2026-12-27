@@ -12,16 +12,17 @@ import { tr } from '../i18n';
 
 /**
  * Geld im Jahreslauf, in dieser Reihenfolge: Börse bewegt sich, Firma macht Gewinn oder Verlust,
- * Besitz und Depot entwickeln sich, Einkommen und Lebenshaltung, zum Schluss eine mögliche Geld-Entscheidung.
+ * Besitz und Depot entwickeln sich, Einkommen und Lebenshaltung, dann der Sparplan, zum Schluss eine mögliche Geld-Entscheidung.
  */
 export function yearInvesting(state: GameState, content: LifeContent, rng: Rng, age: number, workGross: number) {
   yearMarket(state, content.assets.investments, rng, age);
   const businessGross = yearBusiness(state, content, rng, age);
   yearCars(state, rng);
   yearAssets(state, content, rng);
-  yearSavingsPlan(state, content);
   yearFinance(state, age, workGross, businessGross);
   coverShortfall(state, content, age);
+  // Erst wenn alles bezahlt ist: Der Sparplan darf das Konto nicht ins Minus ziehen.
+  yearSavingsPlan(state, content);
   yearPrompts(state, content, rng, age);
 }
 
