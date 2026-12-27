@@ -159,7 +159,7 @@
      "id": "m_luecke",
      "group": "motivation",
      "text": "„Hier ist eine Lücke im Lebenslauf. Was war da los?“",
-     "when": {"minAge":22},
+     "when": {"minAge":22,"jobluecke":true},
      "choices": [
       {"label":"„Weltreise. Ich habe viel über mich gelernt.“","check":{"stat":"happiness","min":45},"pass":2,"fail":-1,"reply":"„Spannend! Wo waren Sie?“ Ihr plaudert über Thailand.","replyFail":"„Aha. Und davor? Und danach?“"},
       {"label":"„Ich habe mich um meine Familie gekümmert.“","score":2,"reply":"„Das verdient Respekt.“"},
@@ -567,7 +567,7 @@
      "id": "f_ex",
      "group": "funny",
      "text": "Im Auswahlteam sitzt ausgerechnet deine erste große Liebe aus der Schulzeit.",
-     "when": {"minAge":22},
+     "when": {"minAge":22,"flags":["hatte_erste_liebe"]},
      "choices": [
       {"label":"Professionell bleiben, als wäre nichts","check":{"stat":"happiness","min":45},"pass":2,"fail":0,"reply":"Souverän. Niemand merkt etwas.","replyFail":"Du stotterst bei deinem eigenen Namen."},
       {"label":"„Na, lange nicht gesehen!“","chance":0.5,"pass":3,"fail":-2,"reply":"Ihr lacht beide. Das Eis ist gebrochen.","replyFail":"Die Erinnerungen sind wohl nicht so schön wie deine."},
@@ -1551,6 +1551,7 @@
      "id": "d_katze",
      "group": "gespraech",
      "text": "{name} zeigt dir begeistert Fotos {s:ihrer|seiner} drei Katzen. Du bist allergisch.",
+     "when": {"nieTier":"katze"},
      "choices": [
       {"label":"Ehrlich sein","score":1,"reply":"„Schade! Aber gut zu wissen.“"},
       {"label":"„Ich liebe Katzen!“","chance":0.5,"pass":2,"fail":-2,"reply":"Fürs Erste klappt es.","replyFail":"Du niest schon beim Foto. Aufgeflogen."},
@@ -2043,7 +2044,7 @@
      "id": "d_ex2",
      "group": "moment",
      "text": "{name} fragt ganz direkt: „Warum ist deine letzte Beziehung zerbrochen?“",
-     "when": {"minAge":20},
+     "when": {"minAge":20,"hatEx":true},
      "choices": [
       {"label":"Ehrlich und fair antworten","score":3,"reply":"{name} schätzt die Reife."},
       {"label":"Über den/die Ex lästern","score":-3,"reply":"Rote Flagge. {name} notiert innerlich."},
@@ -4455,6 +4456,207 @@
       {"label":"Den wichtigsten Satz sagen und dann den Mund halten","check":{"stat":"smarts","min":45},"pass":4,"fail":0,"reply":"Neun Wörter. {sprecher} schreibt sie ab.","replyFail":"Du sagst den Satz. Und dann noch vierzig andere."},
       {"label":"„Ich hätte lieber nie hier gesessen.“","score":3,"reply":"Das glaubt dir jeder im Saal."},
       {"label":"Fragen, wo man hier gut essen kann","chance":0.35,"pass":2,"fail":-2,"reply":"{sprecher} nennt dir drei Adressen. Es ist die freundlichste Minute des Tages.","replyFail":"„Das ist nicht Gegenstand des Verfahrens.“"}
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "wettbewerb",
+   "title": "Wettbewerb",
+   "emoji": "🏆",
+   "moods": ["😴","😒","😐","🙂","🤩"],
+   "flow": [["vorher"],["dabei"]],
+   "steps": [
+    {
+     "id": "w_bild",
+     "group": "vorher",
+     "text": "Ein einziges Werk darfst du einreichen. Welches?",
+     "when": {"ctx":{"kunst":{"min":1}}},
+     "choices": [
+      {"label":"Das technisch sauberste","score":1,"reply":"Niemand findet einen Fehler. Es sucht auch niemand lange."},
+      {"label":"Das persönlichste, das du sonst keinem zeigst","chance":0.6,"pass":3,"fail":-1,"reply":"{sprecher} bleibt davor stehen und sagt erst mal nichts.","replyFail":"{sprecher} fragt, ob es dir gut geht."},
+      {"label":"Etwas völlig Neues, das gestern erst fertig wurde","chance":0.5,"pass":3,"fail":-2,"reply":"Es riecht noch nach Arbeit. Und nach Mut.","replyFail":"Man sieht ihm den gestrigen Tag an. Vor allem den Abend."},
+      {"label":"Dasselbe Motiv wie immer, das läuft doch","score":-2,"reply":"„Ach. Das kennen wir.“ {sprecher} blättert weiter."},
+      {"label":"Das Thema der Ausschreibung wirklich lesen und danach wählen","check":{"stat":"smarts","min":45},"pass":3,"fail":0,"reply":"Du bist damit eine von drei Personen.","replyFail":"Das Thema lautet „Zwischenraum“. Du reichst einen Zaun ein."},
+      {"label":"Ein leeres Blatt mit dem Titel „Später“","chance":0.4,"pass":3,"fail":-3,"reply":"{sprecher} lacht laut und erklärt es zwanzig Leuten.","replyFail":"Es wird für Notizen benutzt."},
+      {"label":"Dreißig Leute im Bus abstimmen lassen","score":1,"reply":"Der Bus hat Geschmack. Der Fahrer auch."},
+      {"label":"Das, das Mama am schönsten findet","score":-1,"reply":"Es ist hübsch. Hübsch ist hier ein Schimpfwort."}
+     ]
+    },
+    {
+     "id": "w_kritik",
+     "group": "dabei",
+     "text": "{sprecher} von der Jury steht vor deinem Werk und legt den Kopf schief. „Was will es uns sagen?“",
+     "when": {"ctx":{"kunst":{"min":1}}},
+     "choices": [
+      {"label":"Ehrlich erzählen, wie es entstanden ist","score":2,"reply":"Keine großen Worte. Genau deshalb hören alle zu."},
+      {"label":"„Was sagt es Ihnen denn?“","chance":0.55,"pass":3,"fail":-1,"reply":"{sprecher} redet elf Minuten und ist von dir begeistert.","replyFail":"„Dass Sie die Frage nicht beantworten können.“"},
+      {"label":"Die Bildsprache mit drei Vorbildern begründen","check":{"stat":"smarts","min":60},"pass":3,"fail":-1,"reply":"{sprecher} schreibt sich einen Namen davon auf.","replyFail":"Einer der drei ist ein Möbelhaus."},
+      {"label":"„Nichts. Es ist blau.“","chance":0.45,"pass":3,"fail":-2,"reply":"„Endlich!“, ruft {sprecher}.","replyFail":"Es ist grün."},
+      {"label":"Vom Preis anfangen","score":-3,"reply":"{sprecher} macht sich eine Notiz. Es ist keine gute."},
+      {"label":"Bemerken, dass es verkehrt herum hängt, und schweigen","chance":0.5,"pass":2,"fail":-2,"reply":"So herum ist es offenbar ein Meisterwerk.","replyFail":"{sprecher} merkt es auch."},
+      {"label":"Weinen, ein bisschen","chance":0.5,"pass":2,"fail":-1,"reply":"{sprecher} weint mit. Die Aufsicht bringt Taschentücher.","replyFail":"Man hält dich für einen Teil der Installation."},
+      {"label":"Zugeben, dass dir eine Ecke misslungen ist","score":2,"reply":"„Gerade die Ecke!“ {sprecher} mag Leute, die hinsehen."}
+     ]
+    },
+    {
+     "id": "w_kurator",
+     "group": "vorher",
+     "text": "Eine Woche vorher ruft {sprecher} an: „Großartig. Könnte es nur etwas größer sein? Und fröhlicher?“",
+     "when": {"ctx":{"kunst":{"min":1}}},
+     "choices": [
+      {"label":"Freundlich ablehnen: Es bleibt, wie es ist","score":2,"reply":"„Haltung!“, sagt {sprecher} und klingt fast stolz."},
+      {"label":"Alles ändern","score":-2,"reply":"Es ist jetzt groß, fröhlich und nicht mehr von dir."},
+      {"label":"Einen größeren, fröhlicheren Rahmen nehmen","chance":0.65,"pass":3,"fail":0,"reply":"Problem gelöst. {sprecher} spricht vom Dialog der Formate.","replyFail":"Der Rahmen gewinnt fast. Du nicht."},
+      {"label":"Drei Nächte durcharbeiten und eine zweite Fassung machen","check":{"stat":"fitness","min":50},"pass":3,"fail":-1,"reply":"Die zweite ist wirklich besser. Ärgerlich.","replyFail":"Du schläfst auf der zweiten Fassung ein. Man sieht es."},
+      {"label":"Einen winzigen lachenden Vogel in die Ecke setzen","score":3,"reply":"Alle suchen den Vogel. Alle bleiben stehen."},
+      {"label":"„Kleiner und trauriger ginge auch.“","chance":0.55,"pass":2,"fail":-1,"reply":"{sprecher} lacht und lässt dich in Ruhe.","replyFail":"{sprecher} nimmt das Angebot an."},
+      {"label":"Nicht mehr ans Telefon gehen","score":-2,"reply":"Das Werk hängt jetzt neben der Garderobe."},
+      {"label":"Fragen, was dahintersteckt","score":2,"reply":"Der Raum ist dunkel, mehr nicht. Ihr findet eine Lampe."}
+     ]
+    },
+    {
+     "id": "w_vernissage",
+     "group": "dabei",
+     "text": "Der Raum ist voll, aber vor deinem Werk steht niemand. Nebenan drängen sie sich um einen angemalten Toaster.",
+     "when": {"ctx":{"kunst":{"min":1}}},
+     "choices": [
+      {"label":"Dich selbst davorstellen und fasziniert schauen","chance":0.6,"pass":3,"fail":-1,"reply":"Nach zwei Minuten stehen zwölf Leute hinter dir.","replyFail":"Jemand hält dich für die Aufsicht und fragt nach dem Klo."},
+      {"label":"Mit einzelnen Gästen ins Gespräch kommen","check":{"stat":"happiness","min":45},"pass":3,"fail":0,"reply":"Fünf gute Gespräche. Eins davon mit {sprecher}.","replyFail":"Du redest eine halbe Stunde mit einem Kleiderständer im Mantel."},
+      {"label":"Neidisch den Toaster anstarren","score":-1,"reply":"Er toastet sogar."},
+      {"label":"Dem Toaster gratulieren","score":2,"reply":"Ihr versteht euch. Danach schickt sie alle zu dir rüber."},
+      {"label":"Das Licht umstellen","chance":0.5,"pass":3,"fail":-2,"reply":"Plötzlich leuchtet dein Werk. Der Toaster steht im Dunkeln.","replyFail":"Sicherung. Alles steht im Dunkeln."},
+      {"label":"Ein Schild „Bitte nicht zu lange ansehen“ aufhängen","score":3,"reply":"Es bildet sich eine Schlange."},
+      {"label":"Nach Hause gehen","score":-3,"reply":"Um zehn fragt {sprecher} nach dir. Du bist nicht da."},
+      {"label":"Schnittchen genau vor dein Werk stellen","score":1,"reply":"Alle stehen davor. Ein paar schauen sogar hoch."}
+     ]
+    },
+    {
+     "id": "w_panne",
+     "group": "dabei",
+     "text": "Mitten in deinem Auftritt fällt der Ton aus. Dreihundert Leute, Stille.",
+     "when": {"ctx":{"buehne":{"min":1}}},
+     "choices": [
+      {"label":"Einfach ohne Ton weitermachen","score":2,"reply":"Die Stille wird zum besten Teil des Abends."},
+      {"label":"Das Publikum mitklatschen lassen","chance":0.6,"pass":3,"fail":-1,"reply":"Dreihundert Leute halten den Takt. Fast.","replyFail":"Es klatscht einer. Er sucht eine Mücke."},
+      {"label":"Einen Witz erzählen","check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"reply":"Der Saal liegt am Boden.","replyFail":"Er dauert länger als die Panne."},
+      {"label":"Den Ton selbst machen","chance":0.45,"pass":3,"fail":-2,"reply":"Du kannst Trompete mit dem Mund. Wer hätte das gewusst.","replyFail":"Es klingt nach Kühlschrank."},
+      {"label":"Von der Bühne gehen","score":-3,"reply":"Als der Ton zurückkommt, ist die Bühne leer."},
+      {"label":"Dich tief verbeugen, als gehöre das so","score":2,"reply":"{sprecher} notiert: „Mut zur Lücke“."},
+      {"label":"Der Technik die Schuld geben","score":-2,"reply":"Die Technik hört dich. Die Technik hat auch das Licht."},
+      {"label":"Jemanden aus der ersten Reihe hochholen","chance":0.5,"pass":3,"fail":-1,"reply":"Es ist zufällig {sprecher} aus der Jury und hat den besten Abend seit Jahren.","replyFail":"Die Person wollte nur ihre Jacke holen."}
+     ]
+    },
+    {
+     "id": "w_programm",
+     "group": "vorher",
+     "text": "Noch eine Stunde. Du hast ein sicheres Programm und eins, das dir selbst Angst macht.",
+     "when": {"ctx":{"buehne":{"min":1}}},
+     "choices": [
+      {"label":"Das sichere","score":1,"reply":"Sauber bis zum letzten Moment."},
+      {"label":"Das, das dir Angst macht","chance":0.5,"pass":4,"fail":-2,"reply":"Es klappt. Zum ersten Mal überhaupt.","replyFail":"Die Angst hatte Gründe."},
+      {"label":"Das sichere mit einem wilden Schluss","score":3,"reply":"Zum Schluss stehen alle."},
+      {"label":"Eine Münze werfen","score":0,"reply":"Sie rollt unter die Bühne. Du nimmst das als Antwort."},
+      {"label":"Die Stunde lang nur atmen","score":2,"reply":"Du gehst so ruhig raus, dass man nach deinem Puls fragt."},
+      {"label":"Heimlich die Konkurrenz belauschen","check":{"stat":"smarts","min":50},"pass":2,"fail":-1,"reply":"Alle spielen es sicher. Gut zu wissen.","replyFail":"Sie sind sehr gut. Das wolltest du nicht wissen."},
+      {"label":"Ein drittes Programm erfinden","chance":0.35,"pass":4,"fail":-3,"reply":"Niemand weiß, was das war. Alle wollen es noch mal.","replyFail":"Niemand weiß, was das war."},
+      {"label":"Ein Stofftier als Glücksbringer mitnehmen","score":1,"reply":"Es sitzt in der ersten Reihe und klatscht nicht. Trotzdem gut."}
+     ]
+    },
+    {
+     "id": "w_abend",
+     "group": "vorher",
+     "text": "Der Abend vor dem Wettkampf. Du liegst um neun im Bett und bist hellwach.",
+     "when": {"ctx":{"sport":{"min":1}}},
+     "choices": [
+      {"label":"Den Ablauf im Kopf durchgehen","score":2,"reply":"Beim dritten Mal gewinnst du. Beim vierten schläfst du."},
+      {"label":"Noch eine Einheit trainieren","check":{"stat":"fitness","min":65},"pass":2,"fail":-2,"reply":"Kurz, locker, genau richtig.","replyFail":"Deine Beine sind morgen noch böse auf dich."},
+      {"label":"Eine Riesenportion Nudeln","score":1,"reply":"Kohlenhydrate sind Vertrauen in Tellerform."},
+      {"label":"Videos der Konkurrenz anschauen","check":{"stat":"smarts","min":55},"pass":3,"fail":-2,"reply":"Dir fällt auf: Alle schwächeln am Ende.","replyFail":"Um halb drei bist du bei Videos über Otter."},
+      {"label":"Schäfchen zählen und sie gegeneinander antreten lassen","score":2,"reply":"Schaf vier gewinnt. Du schläfst wie ein Stein."},
+      {"label":"Aufstehen und die Schuhe putzen","score":-1,"reply":"Sie glänzen. Du nicht."},
+      {"label":"Alle anrufen, die mal an dir gezweifelt haben","chance":0.5,"pass":3,"fail":-2,"reply":"Der Sportlehrer geht ran. Er kommt morgen gucken.","replyFail":"Es werden sehr viele Anrufe."},
+      {"label":"Einfach wach bleiben, wird schon","score":-2,"reply":"Es wird nicht."}
+     ]
+    },
+    {
+     "id": "w_endspurt",
+     "group": "dabei",
+     "text": "Kurz vor Schluss liegst du knapp hinten. Alles brennt.",
+     "when": {"ctx":{"sport":{"min":1}}},
+     "choices": [
+      {"label":"Alles auf eine Karte","check":{"stat":"fitness","min":65},"pass":4,"fail":-2,"reply":"Du findest einen Gang, den es gar nicht gibt.","replyFail":"Den Gang gab es wirklich nicht."},
+      {"label":"Dein Tempo halten","score":2,"reply":"Die anderen brechen ein, du nicht."},
+      {"label":"Laut singen","chance":0.5,"pass":3,"fail":-2,"reply":"Die Konkurrenz verliert vor Lachen den Rhythmus.","replyFail":"Dir fehlt jetzt die Luft."},
+      {"label":"An alle denken, die zugucken","score":2,"reply":"Dein Name wird gerufen. Einmal sogar richtig."},
+      {"label":"Eine Schwäche ausnutzen, die dir vorhin auffiel","check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"reply":"Genau da, genau jetzt.","replyFail":"Es war gar keine Schwäche. Es war eine Falle."},
+      {"label":"Eine Verletzung vorspielen","score":-3,"reply":"{sprecher} hat das heute schon dreimal gesehen."},
+      {"label":"Der Konkurrenz fair aufhelfen","score":2,"reply":"Ihr macht weiter, und plötzlich ist die ganze Halle für dich."},
+      {"label":"Aufs Mitleid des Körpers verzichten und lächeln","score":1,"reply":"Das Lächeln verunsichert alle. Auch dich."}
+     ]
+    },
+    {
+     "id": "w_taktik",
+     "group": "vorher",
+     "text": "Die Teilnehmerliste hängt aus. Ganz oben steht jemand, der noch nie verloren hat.",
+     "when": {"ctx":{"kopf":{"min":1}}},
+     "choices": [
+      {"label":"Alles über diese Person herausfinden","check":{"stat":"smarts","min":60},"pass":3,"fail":0,"reply":"Eine Schwäche hat jeder. Diese heißt Zeitdruck.","replyFail":"Du weißt jetzt alles. Auch die Schuhgröße. Nur nichts Nützliches."},
+      {"label":"Dich um deine eigene Leistung kümmern","score":2,"reply":"Du bist so gut vorbereitet wie nie."},
+      {"label":"Freundlich Hallo sagen","score":2,"reply":"Ihr redet über Suppe. Deine Angst ist weg."},
+      {"label":"Behaupten, du hättest auch noch nie verloren","chance":0.5,"pass":3,"fail":-2,"reply":"Man wechselt nervös den Platz.","replyFail":"{sprecher} kennt deine Ergebnisse."},
+      {"label":"Heimlich hoffen, dass es am selben Tag regnet","score":-1,"reply":"Es regnet. Ihr seid drinnen."},
+      {"label":"Einen verrückten Weg vorbereiten, den keiner erwartet","chance":0.45,"pass":4,"fail":-2,"reply":"Selbst du bist überrascht.","replyFail":"Keiner hat ihn erwartet. Aus gutem Grund."},
+      {"label":"Die ganze Nacht durchlernen","score":-2,"reply":"Du siehst jetzt zwei Teilnehmerlisten."},
+      {"label":"Mit jemandem üben, der besser ist als du","score":3,"reply":"Du verlierst zehnmal und lernst elf Dinge."}
+     ]
+    },
+    {
+     "id": "w_blackout",
+     "group": "dabei",
+     "text": "Die Uhr läuft. Dein Kopf ist plötzlich leer. Nur ein Werbelied ist noch da.",
+     "when": {"ctx":{"kopf":{"min":1}}},
+     "choices": [
+      {"label":"Eine Minute lang gar nichts tun","score":2,"reply":"Eine teure Minute. Und jede Sekunde wert."},
+      {"label":"Das Werbelied leise mitsummen","chance":0.55,"pass":3,"fail":-1,"reply":"Beim Refrain fällt dir alles wieder ein.","replyFail":"Jetzt hat der ganze Raum es im Kopf. Du auch."},
+      {"label":"Mit dem einfachsten Teil anfangen","score":2,"reply":"Schritt für Schritt kommt der Rest zurück."},
+      {"label":"Aus dem Bauch heraus alles riskieren","chance":0.45,"pass":4,"fail":-2,"reply":"Dein Bauch ist ein Genie.","replyFail":"Dein Bauch hatte nur Hunger."},
+      {"label":"Beim Nachbarn abgucken","score":-3,"reply":"{sprecher} räuspert sich direkt hinter dir."},
+      {"label":"Das Problem von hinten aufrollen","check":{"stat":"smarts","min":65},"pass":3,"fail":-1,"reply":"Von hinten ist es fast leicht.","replyFail":"Von hinten ist es auch leer."},
+      {"label":"Um ein Glas Wasser bitten","score":1,"reply":"Aufstehen, trinken, atmen. Es geht wieder."},
+      {"label":"Auf ein Wunder warten","score":-2,"reply":"Es hat gerade Mittagspause."}
+     ]
+    },
+    {
+     "id": "w_rivalin",
+     "group": "vorher",
+     "text": "Am Eingang mustert dich eine Konkurrentin: „Ach, du trittst auch an? Wie mutig.“",
+     "weight": 0.7,
+     "choices": [
+      {"label":"„Danke, du auch.“","score":2,"reply":"Sie überlegt noch immer, wie das gemeint war."},
+      {"label":"Nur lächeln und weitergehen","score":1,"reply":"Nichts ist unheimlicher."},
+      {"label":"Ihr dein halbes Brötchen anbieten","score":2,"reply":"Sie nimmt es. Man kann niemanden hassen, dessen Käse man isst."},
+      {"label":"Dich provozieren lassen","score":-2,"reply":"Du denkst den ganzen Tag an bessere Antworten."},
+      {"label":"Eine Wette vorschlagen: Wer verliert, trägt den Hut","chance":0.5,"pass":3,"fail":-1,"reply":"Welchen Hut? Genau. Sie ist aus dem Konzept.","replyFail":"Sie hat den Hut dabei."},
+      {"label":"Nach ihren besten Tipps fragen","check":{"stat":"looks","min":50},"pass":3,"fail":0,"reply":"Sie gibt tatsächlich welche. Gute.","replyFail":"„Zu Hause bleiben.“"},
+      {"label":"Dich als Jury ausgeben","chance":0.4,"pass":4,"fail":-3,"reply":"Sie erklärt dir ihre ganze Strategie.","replyFail":"{sprecher}, wirklich in der Jury, steht daneben."},
+      {"label":"Zugeben, dass du nervös bist","score":2,"reply":"„Ich auch“, sagt sie nach einer Pause. Es hilft euch beiden."}
+     ]
+    },
+    {
+     "id": "w_jury",
+     "group": "dabei",
+     "text": "{sprecher} von der Jury sieht müde aus. Du bist Nummer 47 von 60.",
+     "weight": 0.7,
+     "choices": [
+      {"label":"Dich kurz fassen und auf den Punkt kommen","score":2,"reply":"{sprecher} ist dir spürbar dankbar."},
+      {"label":"Mit einem Knall anfangen","chance":0.55,"pass":3,"fail":-2,"reply":"Jetzt sind alle wach. Auch Nummer 48.","replyFail":"{sprecher} verschüttet den Kaffee."},
+      {"label":"Einen Kaffee mitbringen","score":1,"reply":"Ist das Bestechung? Es ist vor allem heiß."},
+      {"label":"Alles besonders ausführlich erklären","score":-2,"reply":"Nummer 48 bis 60 fallen heute aus."},
+      {"label":"Die Müdigkeit ansprechen: „Langer Tag, was?“","check":{"stat":"happiness","min":50},"pass":3,"fail":-1,"reply":"Ein echtes Lächeln, das erste heute.","replyFail":"„Ihretwegen wird er nicht kürzer.“"},
+      {"label":"Etwas zeigen, was die 46 davor nicht hatten","check":{"stat":"smarts","min":55},"pass":3,"fail":-1,"reply":"{sprecher} legt den Stift weg und schaut richtig hin.","replyFail":"Nummer 12 hatte es auch. Und 31."},
+      {"label":"Den Platz mit Nummer 48 tauschen","score":-1,"reply":"Nummer 48 macht einen Kopfstand. Danach wirkst du blass."},
+      {"label":"Dein Können für sich sprechen lassen","score":2,"reply":"Es spricht. Klar und deutlich."}
      ]
     }
    ]

@@ -18,6 +18,7 @@ import {
   chaosAnswer,
   quitJob,
   retire,
+  settleGoals,
   startLifeAt,
   type AfterSchoolChoice,
   continueAsHeir,
@@ -126,8 +127,11 @@ export function useGame() {
       if (!s) return s;
       try {
         const next = fn(s);
-        // Erfolge nach jedem Schritt prüfen (next ist ein neuer Zustand, s bleibt unverändert).
-        if (next !== s) trackAchievements(next, lifeContent);
+        // Lebensziele und Erfolge nach jedem Schritt prüfen (next ist ein neuer Zustand, s bleibt unverändert).
+        if (next !== s) {
+          settleGoals(next, lifeContent);
+          trackAchievements(next, lifeContent);
+        }
         return next;
       } catch (err) {
         // Ungültige Aktion (z. B. Doppelklick): Zustand bleibt, Hinweis erscheint.

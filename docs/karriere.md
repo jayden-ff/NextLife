@@ -7,8 +7,19 @@
 - Wechselgehälter sind über `switchCeiling` gedeckelt.
 - Laufbahn mit eigener Logik: Job in `jobs.json`, dazu `registerOwnCareer` und `own-job.ts` (`enterOwnJob`, `updateOwnJob`, `leaveOwnJob`).
 
+## Leitung (`leitung.ts`, `leitung-titel.ts`, `leitung.json`, `events-leitung.json`)
+Was nach der letzten Beförderung kommt: Wer in einem normalen Beruf auf der obersten Stufe steht (`istLeitung`), führt drei Schlüsselleute. Zustand `life.leitung`, gelesen mit `leitungOf`, Ansicht `LeitungSection.tsx` im Thema Job.
+- **Projekte** laufen ein bis drei Jahre. Die Chance (`projektChance`) folgt aus Können und Laune des Teams, eigener Leistung, Lage und Vorarbeit. Ausgänge `gut`, `mittel`, `flop`. Die Prämie läuft über `registerIncome` und wird versteuert.
+- **Weitere Stufen:** drei über der Karrierespitze, je 8 % mehr Gehalt. Nötig sind zwei gelungene Projekte, Ansehen und drei Jahre. Titel je Beruf oder Branche unter `titel`.
+- **Wechsel:** Jeder Arbeitgeber hat eine `lage` (Sanierungsfall, Goldgrube …), die schon im Angebot steht, dazu ein neues Team und im Folgejahr `leit_start`. Ansehen und Stufe bleiben in derselben Branche erhalten. Headhunter bieten Leitungen nur Leitungsstellen an. Effekt `wechsel: 15` wechselt sofort den Arbeitgeber (Prozent mehr Gehalt).
+- **Ereignisse** (`leit_`, Gewicht 0) plant `planen` etwa jedes zweite Jahr. Ein neues braucht zusätzlich einen Eintrag in `ALLTAG`, `MITTENDRIN` oder `SPAET`.
+- Bedingung `leitung: true` oder `{ projekt, lage, ruf, stufe }`. Effekt `leitung: { projekt: <id>, stand, laune, koennen, ruf, talent, sorge, geht: "talent"|"sorge", abbruch, aufstieg }`. Platzhalter `{talent}` (stärkste Person), `{sorge}` (schwächste), `{vorhaben}`, `{lagetext}`.
+
 ## Hobbys (`hobbies.ts`, `hobbies.json`)
 Höchstens drei, Stufen Neuling bis Meister. `perks` (health, grades, dating, renovierung, sprache, politik, kochen), `sector` (Kontakte), `compete` (Wettbewerb ab Fortgeschritten), `income` ab Könner.
+- Wettbewerb ist die Szene `wettbewerb`: eine Frage davor, eine mittendrin. Fragen je Hobbyart über `when.ctx` (`kunst`, `buehne`, `sport`, `kopf`, `alltag`), ohne `when` für alle. Vier Ligen (`LEAGUES`), Sieg = Aufstieg, drei Pleiten = Abstieg. Oben sinkt die Chance mit jedem Titel, Startgeld und Preis gleichen sich etwa aus.
+- `uebungen` (Zeile beim Üben) und `moments` (Zufallsmomente) in `hobbies.json`: Schlüssel ist die Hobby-Id oder die Kategorie.
+- Eigene Ereignisse fürs Malen in `events-hobby`, Bedingung `hobby: "malen"`.
 
 ## Sport (`sport.ts`, `sport.json`)
 Talent wird beim ersten Probetraining gezogen, Profiangebote ab Stärke der Stufe 1. Zustand `life.sport`, Job-Id `profisport`.

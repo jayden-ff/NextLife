@@ -178,6 +178,8 @@ export interface LifeData {
   completedStages: string[];
   /** Nebenjob neben Schule oder Studium. */
   sideJob?: SideJob | null;
+  /** Alle je angetretenen Nebenjobs (Ids), für die Statistik. Fehlt bei alten Spielständen. */
+  sideJobsHeld?: string[];
   /** Rentenpunkte (ein Punkt = ein Jahr Durchschnittsverdienst). */
   pensionPoints?: number;
   /** Letztes Jahr: Einnahmen und Ausgaben, für die Anzeige. */
@@ -217,6 +219,8 @@ export interface LifeData {
   /** Zähler für Ereignisse, z. B. ruf, sucht, karma. */
   vars?: Record<string, number>;
   illnesses?: import('./health').Illness[];
+  /** Alle Krankheiten des Lebens, auch überstandene (health.ts). */
+  krankenakte?: import('./health').AkteEintrag[];
   hobbies?: import('./hobbies').Hobby[];
   assets?: import('./assets').Assets;
   /** Offene Jobangebote (career.ts). */
@@ -273,6 +277,8 @@ export interface LifeData {
   inseln?: import('./insel').InselRecord[];
   /** Nachhall zwischen den Bereichen: Id und die Lebensjahre, in denen er kam (nachhall.ts). */
   nachhall?: Record<string, number[]>;
+  /** Leitung nach der letzten Beförderung: Team, Projekte, Ansehen, weitere Stufen (src/life/leitung.ts). */
+  leitung?: import('./leitung').LeitungData;
   /** Chaos-Modus: die Sonderregel dieses Lebens (src/life/chaos.ts). */
   chaos?: import('./chaos').ChaosData;
   /** Ruhm und Social Media: Follower, Bekanntheit, Ansehen, Werbeverträge (src/life/fame.ts). */

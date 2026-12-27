@@ -102,12 +102,18 @@ export interface HousingData {
   languages: Record<string, number>;
   /** Heimweh 0–100. */
   homesick: number;
+  /** Alle Umzüge, auch erzwungene und automatische. Nur der Start in die erste Wohnung mit 18 zählt nicht. */
   moves: number;
   foreclosures: number;
   /** Jahre in Folge mit Zahlungsrückstand (mindestens eine halbe Jahresrate) bei laufender Hypothek. */
   arrears: number;
   /** Später auftretende Mängel (Pfusch). */
   pending: { atAge: number; uid: string }[];
+  /** Mietwohnung beim letzten Jahreswechsel und Alter beim letzten Auszug aus einer (vorgeschichte.ts). */
+  miete?: string | null;
+  mieteBis?: number;
+  /** Zuletzt beauftragter Betrieb: Id der Renovierung und Alter. */
+  handwerker?: { was: string; age: number };
 }
 
 // ---------------------------------------------------------------------------
@@ -690,6 +696,7 @@ export function sellProperty(state: GameState, uid: string) {
     hd.homeUid = null;
     hd.rental = rentalFor(h.space ?? 3);
     hd.sinceAge = next.character.age;
+    hd.moves++;
     extra = tr` Du ziehst in eine ${rentalDef(hd.rental).name}.`;
   }
   const text = tr`🤝 ${h.name} verkauft für ${formatMoney(q.value, next)}. Makler und Notar ${formatMoney(q.fees, next)}${q.tax ? tr`, Steuer ${formatMoney(q.tax, next)}` : ''}${q.debt ? tr`, Kredit abgelöst ${formatMoney(q.debt, next)}` : ''}. Dir bleiben ${formatMoney(q.payout, next)}.${extra}`;
@@ -707,6 +714,7 @@ export function syncHomeUid(state: GameState) {
   if (hd?.homeUid && !homesOf(state).some((h) => h.uid === hd.homeUid)) {
     hd.homeUid = null;
     hd.rental = 'klein';
+    hd.moves++;
   }
 }
 
@@ -796,6 +804,7 @@ export function renovate(state: GameState, uid: string, renoId: string, contract
     h.price = (h.price ?? h.value) + cost;
     h.renovations ??= {};
     h.renovations[def.id] = age;
+    if (contractorId !== 'selbst') hd.handwerker = { was: def.id, age };
     const f = good ? 1 : 0.35;
     h.condition = clamp(Math.round((h.condition ?? 70) + q.conditionGain * (good ? 1 : 0.4)), 0, 100);
     h.value += Math.round(q.valueGain * f);
@@ -997,6 +1006,7 @@ export function yearHousing(state: GameState, _content: LifeContent, rng: Rng, a
       const bigger = rentalDef(fit).space > rentalDef(hd.rental).space;
       hd.rental = fit;
       hd.sinceAge = age;
+      hd.moves++;
       state.character.money -= sameCityMoveCost(state);
       book(state, 'umzug', -sameCityMoveCost(state));
       log(state, bigger ? tr`📦 Ihr braucht mehr Platz und zieht in eine ${rentalDef(fit).name}.` : tr`📦 Die Wohnung ist zu groß geworden. Du ziehst in eine ${rentalDef(fit).name}.`, age);
@@ -1012,6 +1022,7 @@ export function yearHousing(state: GameState, _content: LifeContent, rng: Rng, a
     if (!hd.homeUid && hd.rental === 'eltern') {
       if (!parentsNearby(state)) {
         hd.rental = 'klein';
+        hd.moves++;
         log(state, tr`🚪 Bei den Eltern geht es nicht mehr. Du ziehst in eine kleine Wohnung.`, age);
       } else if (age >= 23) addStat(state, 'happiness', age >= 27 ? -3 : -2);
     }
@@ -1056,6 +1067,7 @@ export function foreclose(state: GameState, h: OwnedHome, rng: Rng, age = state.
     hd.homeUid = null;
     hd.rental = 'klein';
     hd.sinceAge = age;
+    hd.moves++;
   }
   setFlag(state, 'zwangsversteigert', true);
   addStat(state, 'happiness', -15);

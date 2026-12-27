@@ -11,7 +11,7 @@ import { recordHistory } from './history';
 import { yearInvesting } from './investing';
 import { biggestCosts, closeLedger, openLedger } from './finance';
 import { yearHeadhunter } from './branch';
-import { yearHealth } from './health';
+import { deathCause, yearHealth } from './health';
 import { hobbyIncome, yearHobbies } from './hobbies';
 import { yearAdvisors } from './advisors';
 import { fameIncome, yearFame } from './fame';
@@ -74,6 +74,7 @@ export function createLifeCatalog(events: unknown, content: LifeContent): EventC
     eventFilter: prisonFilter,
     year: (state) => jahr(state),
     mortality: chaosMortality,
+    deathCause: (state) => deathCause(state, content),
   });
 }
 

@@ -1,5 +1,5 @@
 import type { GameState } from '../core';
-import { gegner, peekDuell, activeBahn, activeIllnesses, activeMusic, canRetire, copName, crossroads, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, siteView, weltlage, willCost, type LifeContent } from '../life';
+import { eheKrise, gegner, peekDuell, activeBahn, activeIllnesses, activeMusic, canRetire, leitungOf, copName, crossroads, currentBusiness, decreeUsed, dutiesLeft, goalHint, hasFlag, kroneView, lawCases, life, licenseOption, MAX_DUTIES, promotionReady, samtly, samtlyVisible, siteView, weltlage, willCost, type LifeContent } from '../life';
 import { tr } from '../i18n';
 import { peekStaat, staatBereit, sturzRisiko } from '../life/staat';
 import { AREAS, type TopicId } from './areas';
@@ -39,6 +39,13 @@ const SOURCES: Source[] = [
   (s) => {
     const n = hasFlag(s, 'inHaft') ? 0 : life(s).offers?.length ?? 0;
     return n ? [{ id: 'angebote', shape: 'mail', text: n === 1 ? tr`Ein Jobangebot wartet` : tr`${n} Jobangebote warten`, topic: 'karriere', weight: 70 }] : [];
+  },
+  // Ehekrise: rechtzeitig sichtbar, ab der zweiten Stufe dringend.
+  (s) => {
+    const e = hasFlag(s, 'inHaft') ? undefined : eheKrise(s);
+    if (!e) return [];
+    const text = e.krise.stufe === 3 ? tr`Letzte Chance für deine Ehe` : tr`Deine Ehe kriselt`;
+    return [{ id: 'ehe', shape: 'people', text, topic: 'menschen', weight: e.krise.stufe === 3 ? 78 : e.krise.stufe === 2 ? 59 : 47 }];
   },
   // Akte: ein einziger Hinweis, dringend nur im letzten Jahr der Frist.
   (s) => {
@@ -124,6 +131,7 @@ const SOURCES: Source[] = [
     if (st.form === 'republik' && st.nextWahl !== undefined && st.nextWahl - s.character.age <= 1) return hint('chartup', tr`In ${st.name} wird bald gewählt`, 42);
     return st.steg.length ? hint('flag', st.steg.length === 1 ? tr`Am Steg von ${st.name} wartet jemand` : tr`Am Steg von ${st.name} warten ${st.steg.length} Leute`, 36) : [];
   },
+  (s) => { const d = leitungOf(s); return d && !d.projekt && s.character.age - Math.max(d.seit, d.fertig.at(-1)?.age ?? 0) >= 2 && s.character.age <= 63 ? [{ id: 'leitung', shape: 'briefcase', text: tr`Dein Team wartet auf ein neues Projekt`, topic: 'karriere', weight: 28 }] : []; },
   (s) => (canRetire(s) && s.character.age >= 63 ? [{ id: 'rente', shape: 'sunset', text: tr`Du kannst in Rente gehen`, topic: 'karriere', weight: 30 }] : []),
   (s) => (licenseOption(s).eligible && s.character.age <= 25 ? [{ id: 'fuehrerschein', shape: 'car', text: tr`Zeit für den Führerschein`, topic: 'du', weight: 25 }] : []),
   // Neu freigeschaltete Themen im Jahr der Freischaltung.

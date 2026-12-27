@@ -104,9 +104,10 @@ export function goalHint(state: GameState, content: LifeContent): (GoalStep & { 
   return best && { ...best.step, choose: false };
 }
 
-registerYearHook((state, content, _rng, age) => {
+/** Trägt erreichte Ziele ein. Läuft nach jeder Aktion (useGame) und im Jahreslauf, damit das Alter stimmt. Verändert state. */
+export function settleGoals(state: GameState, content: LifeContent, age = state.character.age) {
   const d = life(state).ziele;
-  if (!d) return;
+  if (!d || !state.character.alive) return;
   for (const id of [...d.active]) {
     const g = GOALS.find((x) => x.id === id);
     if (!g || g.progress(state, content) < 1) continue;
@@ -115,7 +116,9 @@ registerYearHook((state, content, _rng, age) => {
     addStat(state, 'happiness', 15);
     log(state, tr`${g.emoji} Lebensziel erreicht: ${g.title}. Du sitzt eine Weile einfach nur da und grinst.`, age);
   }
-});
+}
+
+registerYearHook((state, content, _rng, age) => settleGoals(state, content, age));
 
 registerMoveHook((state, move) => {
   if (move.fromCountry === move.toCountry) return;

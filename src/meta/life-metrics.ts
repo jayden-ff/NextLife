@@ -133,6 +133,14 @@ registerMetric('minMoneyEur', (c) => Math.min(c.mem.minMoneyEur, eur(c.state, c.
 registerMetric('salaryEur', (c) => eur(c.state, lifeOf(c.state).job?.salary ?? 0), 'eur');
 registerMetric('lifetimeEarningsEur', (c) => eur(c.state, lifeOf(c.state).lifetimeEarnings ?? 0), 'eur');
 registerMetric('jobs', (c) => new Set(allJobs(c.state).map((j) => j.id)).size);
+registerMetric('jobTitles', (c) => {
+  const l = lifeOf(c.state);
+  return new Set([...l.career, ...(l.job ? [l.job] : [])].flatMap((j) => [...(j.steps ?? []).map((x) => x.title), j.title])).size;
+});
+registerMetric('sideJobs', (c) => {
+  const l = lifeOf(c.state);
+  return new Set([...(l.sideJobsHeld ?? []), ...(l.sideJob ? [l.sideJob.id] : [])]).size;
+});
 registerMetric('longestJob', (c) => Math.max(0, ...allJobs(c.state).map((j) => j.years)), 'years');
 registerMetric('promotions', (c) => Math.max(0, ...allJobs(c.state).map((j) => j.steps - 1)));
 registerMetric('jobFields', (c) => {
@@ -200,8 +208,10 @@ registerMetric('hobbyWins', (c) => (lifeOf(c.state).hobbies ?? []).reduce((s, h)
 registerMetric('hobbyYears', (c) => Math.max(0, ...(lifeOf(c.state).hobbies ?? []).map((h) => c.state.character.age - h.sinceAge)), 'years');
 registerMetric('hobbyEarnedEur', (c) => eur(c.state, (lifeOf(c.state).hobbies ?? []).reduce((s, h) => s + (h.earned ?? 0), 0)), 'eur');
 
-registerMetric('illnessesSurvived', (c) => c.mem.survived.length);
-registerMetric('illnesses', (c) => new Set([...c.mem.survived, ...c.mem.ill]).size);
+/** Bleibende Folgen (z. B. nach dem Schlaganfall) gehören zur Krankheit davor und zählen nicht extra. */
+const ownIllnesses = (c: MetaContext, ids: string[]) => ids.filter((id) => !content(c).diseases.find((d) => d.id === id)?.folgeVon);
+registerMetric('illnessesSurvived', (c) => ownIllnesses(c, c.mem.survived).length);
+registerMetric('illnesses', (c) => ownIllnesses(c, [...new Set([...c.mem.survived, ...c.mem.ill, ...(lifeOf(c.state).krankenakte ?? []).map((e) => e.id)])]).length);
 
 const js = (c: MetaContext) => lifeOf(c.state).justice;
 registerMetric('crimes', (c) => js(c)?.stats.committed ?? 0);

@@ -3,7 +3,8 @@ import type { CareerEntry, Employer, JobDef, LifeContent, SideJobDef } from './t
 import { recordPenalty } from './justice';
 import { addStat, clamp, clone, formatMoney, hasFlag, jahre, life, log, setFlag, withRng } from './util';
 import { gradeScore, matchingQualifications, meetsQualification, TARGET_PRESTIGE, world } from './world';
-import { contactBonus, ownCareer, runDismissalHooks } from './hooks';
+import { contactBonus, ownCareer, runCareerSteps, runDismissalHooks } from './hooks';
+import { istLeitung, mitgenommeneStufe, stufenFaktor, stufenTitel } from './leitung-titel';
 import { tr } from '../i18n';
 import { genderTitle } from './gender';
 import { playerGender } from './people';
@@ -178,7 +179,7 @@ export function switchPremium(state: GameState, content: LifeContent, job: JobDe
  */
 export function switchCeiling(state: GameState, job: JobDef, level: number, prestige = 3): number {
   const next = job.levels[level + 1] ? level + 1 : level;
-  return levelSalary(state, job, next, prestige) * (next > level ? 0.95 : 1.15) * educationPremium(state, job);
+  return levelSalary(state, job, next, prestige) * (next > level ? 0.95 : 1.15) * educationPremium(state, job) * stufenFaktor(mitgenommeneStufe(state, job, level));
 }
 
 /** Gehalt und Gehaltsdeckel für eine neue Stelle: Stufe, Arbeitgeber, Bildungsbonus und Wechselprämie. */
@@ -367,6 +368,7 @@ export function hire(state: GameState, content: LifeContent, job: JobDef, level:
   const pay = offerSalary(state, content, job, level, employer?.prestige ?? 3, salaryMul);
   const salary = fixedSalary !== undefined ? Math.round(fixedSalary) : pay.salary;
   const cap = Math.max(pay.cap, Math.round(salary * 1.08));
+  const stufe = mitgenommeneStufe(state, job, level);
   if (l.job) endJob(state, 'gekündigt');
   if (l.sideJob) l.sideJob = null;
   l.offers = (l.offers ?? []).filter((o) => o.jobId !== job.id);
@@ -383,12 +385,17 @@ export function hire(state: GameState, content: LifeContent, job: JobDef, level:
     employer: employer?.name,
     steps: [{ title: genderTitle(job.levels[level].title, playerGender(state)), fromAge: state.character.age, salary }],
   };
+  if (stufe > 0) {
+    l.job.title = stufenTitel(job, stufe, playerGender(state));
+    l.job.steps![0].title = l.job.title;
+  }
   setFlag(state, 'hasJob', true);
   addStat(state, 'happiness', 5);
   const where = employer ? tr` bei ${employer.emoji} ${employer.name}` : '';
   const jump = before > 0 && salary > before ? tr` Das sind ${Math.round((salary / before - 1) * 100)} % mehr als vorher.` : '';
   const text = tr`Zusage! Du arbeitest jetzt als ${l.job.title}${where} (${formatMoney(l.job.salary, state)} im Jahr).${jump}`;
   log(state, text);
+  runCareerSteps(state, content, 'neu', stufe);
   return text;
 }
 
@@ -464,6 +471,13 @@ export function poachTarget(state: GameState): number {
 export function makeJobOffer(state: GameState, content: LifeContent, rng: Rng, opts: MakeOfferOptions = {}): JobOfferData | null {
   const l = life(state);
   if (canWork(state) || l.retired) return null;
+  // Wer ganz oben ein Team führt, wird nur für eine Leitung abgeworben, nie für eine Stufe tiefer.
+  const cur = l.job ? jobDef(content, l.job.id) : undefined;
+  const leads = !!cur && !!l.job && l.job.performance >= 55 && !ownCareer(cur.id) && istLeitung(cur, l.job.level ?? 0);
+  if (leads && (opts.sector === cur!.sector || opts.sector === undefined && opts.beat)) opts = { ...opts, beat: true };
+  const oben = (j: JobDef) => leads && !!opts.beat && j.sector === cur!.sector && istLeitung(j, j.levels.length - 1)
+    && (j.id === cur!.id || j.levels.at(-1)!.salary <= cur!.levels.at(-1)!.salary * 1.3)
+    && j.levels.every((x) => !x.requires || meetsQualification(state, x.requires));
   // Gleicher Beruf auf gleicher Stufe nur beim Abwerben (dann bei einem anderen Arbeitgeber für mehr Geld).
   const fits = (j: JobDef) => !jobBlocker(state, content, j) && (!!opts.beat || !(l.job?.id === j.id && startLevel(state, content, j) + (opts.levelUp ?? 0) <= (l.job.level ?? 0)));
   // Abwerben lohnt sich nur bei guter Leistung.
@@ -471,12 +485,14 @@ export function makeJobOffer(state: GameState, content: LifeContent, rng: Rng, o
   const target = opts.beat ? poachTarget(state) : 0;
   // Beim Abwerben nur Berufe, die das Zielgehalt überhaupt zahlen können.
   const offerLevel = (j: JobDef) => {
+    if (oben(j)) return j.levels.length - 1;
     const own = l.job?.id === j.id ? (l.job.level ?? 0) : 0;
     return Math.max(0, Math.min(j.levels.length - 2, Math.max(own, startLevel(state, content, j) + (opts.levelUp ?? 0))));
   };
   const canPay = (j: JobDef) => !target || switchCeiling(state, j, offerLevel(j)) >= target;
   let pool = content.jobs.filter((j) => (!opts.jobIds || opts.jobIds.includes(j.id)) && (!opts.sector || j.sector === opts.sector) && fits(j) && canPay(j));
   if (!pool.length && opts.sector && !target) pool = content.jobs.filter((j) => !j.talent && fits(j) && j.selectivity >= 0.5);
+  if (leads && opts.beat && pool.some(oben)) pool = pool.filter(oben);
   // Fachkräften keine Aushilfsjobs anbieten, solange es etwas Passenderes gibt.
   if (!opts.jobIds) {
     const prof = professionalLevel(state);
@@ -490,13 +506,14 @@ export function makeJobOffer(state: GameState, content: LifeContent, rng: Rng, o
   let employer = pickEmployer(content, job, rng);
   // Abwerben kommt von einem anderen Arbeitgeber.
   for (let i = 0; i < 3 && employer && employer.id === l.job?.employerId; i++) employer = pickEmployer(content, job, rng);
+  const stufe = mitgenommeneStufe(state, job, level);
   const offer: JobOfferData = {
     id: `o${state.character.age}_${job.id}_${rng.int(100, 999)}`,
     jobId: job.id,
     level,
     employerId: employer?.id,
     employer: employer?.name,
-    title: genderTitle(job.levels[level].title, playerGender(state)),
+    title: stufe > 0 ? stufenTitel(job, stufe, playerGender(state)) : genderTitle(job.levels[level].title, playerGender(state)),
     salary: Math.max(Math.min(target, Math.round(switchCeiling(state, job, level, employer?.prestige))), offerSalary(state, content, job, level, employer?.prestige, opts.salaryMul ?? 1).salary),
     ...(opts.from ? { from: opts.from } : {}),
     untilAge: state.character.age + 1,
@@ -559,6 +576,7 @@ export function promote(state: GameState, content: LifeContent): boolean {
   if (level === job.levels.length - 1) setFlag(state, 'karrierespitze', true);
   addStat(state, 'happiness', 8);
   log(state, tr`Beförderung! Du bist jetzt ${l.job.title} (${formatMoney(l.job.salary, state)} im Jahr).`);
+  runCareerSteps(state, content, 'intern', 0);
   return true;
 }
 
@@ -710,6 +728,7 @@ export function takeSideJob(state: GameState, content: LifeContent, id: string):
   if (!offer.eligible) return { state, success: false, text: offer.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   life(next).sideJob = { id, title: genderTitle(offer.job.title, playerGender(next)), salary: world.localWage(next, offer.job.salary), sinceAge: next.character.age };
+  life(next).sideJobsHeld = [...new Set([...(life(next).sideJobsHeld ?? []), id])];
   const text = tr`Neuer Nebenjob: ${life(next).sideJob!.title}.`;
   log(next, text);
   return { state: next, success: true, text };

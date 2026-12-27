@@ -43,8 +43,9 @@ describe('checkConditions', () => {
 describe('applyEffects', () => {
   it('ändert Stats und klemmt auf 0 bis 100', () => {
     const s = stateWith();
-    applyEffects(s, { stats: { happiness: 80, health: -80, smarts: 5 } }, new Rng(1));
-    expect(s.character.stats).toMatchObject({ happiness: 100, health: 0, smarts: 55 });
+    applyEffects(s, { stats: { looks: 80, happiness: 80, health: -80, smarts: 5 } }, new Rng(1));
+    // Glück ist nahe am Maximum gebremst (changeStat), Aussehen nicht.
+    expect(s.character.stats).toMatchObject({ looks: 100, happiness: 91, health: 0, smarts: 55 });
   });
 
   it('würfelt Bereiche innerhalb der Grenzen', () => {

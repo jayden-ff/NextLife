@@ -4,7 +4,7 @@ import { registerContactBonus, registerCostFactor, registerHouseholdCost } from 
 import { housing } from './housing';
 import { languageOf } from './relocation';
 import { people } from './people';
-import { registerSceneOpen } from './scenes';
+import { openScene, registerSceneKind, registerSceneOpen } from './scenes';
 import type { LifeContent } from './types';
 import { addStat, clamp, clone, formatMoney, hasFlag, life, log, setFlag, withRng } from './util';
 import { world } from './world';
@@ -19,9 +19,12 @@ import { localize, tr } from '../i18n';
  * - Laufende Wirkung, solange man im Vorjahr geübt hat (perks in hobbies.json): Gesundheit (Sport, Yoga, Garten),
  *   Schulnoten (Schach, Klavier, Lesen …), bessere Dates und Partys (Musik, Tanzen, Kochen …), günstiger renovieren
  *   (Heimwerken), Englisch lernen (Sprachen), Ansehen in der Partei (Ehrenamt), Kontakte in eine Branche (sector).
- * - Wettbewerb ab „Fortgeschritten“ (einmal pro Jahr, Chance angezeigt): Preisgeld, Glück, Erfolge. Sport-Talente bis 20
- *   können dabei in den Nachwuchskader kommen (öffnet den Profisport).
+ * - Wettbewerb ab „Fortgeschritten“ (einmal pro Jahr) als Szene "wettbewerb": Die Antworten entscheiden mit. Vier Ligen
+ *   (Viertel bis international): Ein Sieg führt eine Liga höher, drei Pleiten nacheinander eine tiefer. Oben ist die
+ *   Konkurrenz stark, das Startgeld hoch, und jeder weitere Titel fällt schwerer (WIN_FATIGUE).
+ *   Sport-Talente bis 20 können dabei in den Nachwuchskader kommen (öffnet den Profisport).
  * - Nebeneinkommen ab „Könner“: zählt als Bruttoeinkommen (versteuert, Lebensstil wie beim Lohn), siehe hobbyIncome().
+ *   Wo es Wettbewerbe gibt, hängt es auch am Ruf (Liga).
  * - Zufallsmomente je Art (Verletzung, Auftritt, kaputtes Instrument …) mit 18 % pro geübtem Hobby und Jahr.
  * Ab Können 70 gilt man als Talent (Flag talent_<id>), was Jobs und Ereignisse öffnet.
  * Kosten pro Jahr zahlen bis 18 die Eltern; in armen Familien gehen Hobbys über 300 € im Jahr nicht.
@@ -54,6 +57,14 @@ export interface Hobby {
   /** Wettbewerb in diesem Jahr schon gemacht. */
   competed?: boolean;
   wins?: number;
+  /** Liga im Wettbewerb, 0 (Viertel) bis 3 (international). Fehlt in alten Spielständen, siehe leagueOf. */
+  liga?: number;
+  /** Titel in der höchsten Liga: Jeder macht den nächsten schwerer. */
+  titel?: number;
+  /** Pleiten nacheinander. */
+  pleiten?: number;
+  /** Letzter Zufallsmoment (Stelle in der Liste), damit er nicht zweimal nacheinander kommt. */
+  moment?: number;
   /** Nebeneinkommen gesamt (brutto, Landeswährung). */
   earned?: number;
   /** Nebeneinkommen im letzten Jahr. */
@@ -68,7 +79,7 @@ interface HobbyMoment {
   minLevel?: number;
 }
 
-const DATA = localize(hobbyDataRaw) as unknown as { levels: { min: number; name: string }[]; moments: Record<string, HobbyMoment[]> };
+const DATA = localize(hobbyDataRaw) as unknown as { levels: { min: number; name: string }[]; moments: Record<string, HobbyMoment[]>; uebungen: Record<string, { text: string }[]> };
 export const HOBBY_LEVELS = DATA.levels;
 
 export const MAX_HOBBIES = 3;
@@ -209,6 +220,9 @@ export function practiceHobby(state: GameState, content: LifeContent, id: string
     if (def.perks?.includes('sprache')) learnLanguage(next, gain);
     const lvl = hobbyLevel(h.skill);
     if (lvl > beforeLevel) return tr`${def.emoji} ${def.name}: Neue Stufe „${HOBBY_LEVELS[lvl].name}“ (Können ${h.skill}).`;
+    const lines = DATA.uebungen[def.id] ?? DATA.uebungen[def.category ?? ''];
+    // Nach Alter statt Zufall: jedes Jahr eine andere Zeile, ohne den Seed zu verschieben.
+    if (lines?.length) return tr`${def.emoji} ${def.name}: ${lines[next.character.age % lines.length].text} (Können ${h.skill})`;
     return tr`${def.emoji} ${def.name} geübt (Können ${h.skill}).`;
   });
   syncFlags(next, content);
@@ -227,50 +241,113 @@ function learnLanguage(state: GameState, gain: number) {
 // ---------------------------------------------------------------------------
 // Wettbewerb
 
+/** need: Können, ab dem man mithalten kann. fee und prize als Vielfaches des Preises aus hobbies.json. */
+const LEAGUES = [
+  { name: tr`im Viertel`, need: 25, fee: 0, prize: 0.5, joy: 4 },
+  { name: tr`in der Region`, need: 44, fee: 0.2, prize: 1, joy: 5 },
+  { name: tr`im ganzen Land`, need: 61, fee: 0.6, prize: 2.5, joy: 7 },
+  { name: tr`international`, need: 76, fee: 1.2, prize: 6, joy: 9 },
+];
+const TOP_LEAGUE = LEAGUES.length - 1;
+/** Jeder Titel ganz oben senkt die nächste Chance: Alle kennen dich, die Jury will Neues. */
+const WIN_FATIGUE = 0.85;
+const FLOPS_TO_DROP = 3;
+
+/** Alte Spielstände ohne Liga: Bisherige Siege zählen als Aufstiege. */
+const leagueOf = (h: Hobby) => clamp(h.liga ?? h.wins ?? 0, 0, TOP_LEAGUE);
+
+/** Fragen der Szene passend zum Hobby (Schlüssel für "when.ctx" in scenes.json). */
+function sceneTheme(def: HobbyDef): string {
+  if (def.category === 'kunst' && def.id !== 'theater') return 'kunst';
+  if (def.category === 'musik' || def.id === 'theater' || def.id === 'tanzen') return 'buehne';
+  if (def.category === 'sport') return 'sport';
+  return def.category === 'denken' || def.category === 'technik' ? 'kopf' : 'alltag';
+}
+
 export function competeOption(state: GameState, content: LifeContent, id: string) {
   const h = peekHobbies(state).find((x) => x.id === id);
   const def = content.hobbies.find((d) => d.id === id);
   if (!h || !def?.compete) return null;
+  const liga = leagueOf(h);
+  const league = LEAGUES[liga];
+  // Startgeld, Material und Anreise zahlen bis 18 die Eltern.
+  const fee = state.character.age < 18 ? 0 : world.localPrice(state, def.compete.prize * league.fee);
   let reason: string | undefined;
   if (hobbyLevel(h.skill) < COMPETE_LEVEL) reason = tr`Ab Stufe „${HOBBY_LEVELS[COMPETE_LEVEL].name}“.`;
   else if (h.competed) reason = tr`Dieses Jahr schon angetreten.`;
   else if (hasFlag(state, 'inHaft')) reason = tr`Nicht in Haft.`;
-  const chance = clamp((h.skill - 35) / 70 + (state.character.stats.happiness - 50) / 500, 0.05, 0.85);
-  return { def, chance, prize: world.localPrice(state, def.compete.prize), eligible: !reason, reason };
+  else if (fee > 0 && state.character.money < fee) reason = tr`Startgeld ${formatMoney(fee, state)}.`;
+  const chance = clamp(((h.skill - league.need) / 90 + (state.character.stats.happiness - 50) / 500) * WIN_FATIGUE ** (h.titel ?? 0), 0.03, 0.8);
+  return { def, chance, prize: world.localPrice(state, def.compete.prize * league.prize), fee, liga, ligaName: league.name, eligible: !reason, reason };
 }
 
+/** Zum Wettbewerb antreten: öffnet die Szene, entschieden wird in finishContest. */
 export function competeHobby(state: GameState, content: LifeContent, id: string) {
   const opt = competeOption(state, content, id);
   if (!opt) throw new Error(`Für "${id}" gibt es keinen Wettbewerb.`);
   if (!opt.eligible) return { state, success: false, text: opt.reason ?? tr`Nicht möglich.` };
   const next = clone(state);
   const h = hobbies(next).find((x) => x.id === id)!;
-  const def = opt.def;
   h.competed = true;
-  const text = withRng(next, (rng) => {
-    if (rng.chance(opt.chance)) {
-      const prize = Math.round(opt.prize * (0.5 + h.skill / 200));
-      next.character.money += prize;
-      h.wins = (h.wins ?? 0) + 1;
-      h.skill = clampStat(h.skill + 2);
-      addStat(next, 'happiness', 6);
-      setFlag(next, 'hobby_sieg', true);
-      let extra = '';
-      // Sport-Talente fallen bei Siegen auf.
-      if (def.category === 'sport' && next.character.age <= 20 && h.skill >= 75 && !hasFlag(next, 'nachwuchskader')) {
-        setFlag(next, 'nachwuchskader', true);
-        extra = tr` Ein Scout spricht dich an: Du kommst in den Nachwuchskader.`;
-      }
-      return tr`${def.compete!.emoji} ${def.compete!.label}: Gewonnen! ${formatMoney(prize, next)} Preisgeld.${extra}`;
-    }
-    h.skill = clampStat(h.skill + 1);
-    const place = rng.int(2, 12);
-    addStat(next, 'happiness', place <= 3 ? 1 : -2);
-    return place <= 3 ? tr`${def.compete!.emoji} ${def.compete!.label}: Platz ${place}. Knapp am Sieg vorbei.` : tr`${def.compete!.emoji} ${def.compete!.label}: Platz ${place}. Nächstes Jahr wieder.`;
-  });
-  log(next, text);
-  return { state: next, success: true, text };
+  h.liga = opt.liga;
+  next.character.money -= opt.fee;
+  const label = opt.def.compete!.label;
+  withRng(next, (rng) => openScene(next, content, rng, 'wettbewerb', {
+    hobby: id, base: opt.chance, prize: opt.prize, liga: opt.liga, [sceneTheme(opt.def)]: 1, sceneTitle: `${label} ${opt.ligaName}`,
+  }));
+  return { state: next, success: true, text: opt.fee > 0 ? tr`${label} ${opt.ligaName}: Startgeld bezahlt (${formatMoney(opt.fee, next)}).` : tr`${label} ${opt.ligaName}: Du bist dabei.` };
 }
+
+registerSceneKind('wettbewerb', {
+  label: tr`Chance auf den Sieg`,
+  // Grundchance mal 0,4 bis 1,6: Ein guter Auftritt zählt so viel wie das Können.
+  chance: (_s, sc, perf) => clamp(Number(sc.ctx.base) * (0.4 + 1.2 * perf) + (Number(sc.ctx.bonus) || 0), 0.02, 0.9),
+  finish: (state, content, sc, perf, rng) => {
+    const def = content.hobbies.find((d) => d.id === sc.ctx.hobby);
+    const h = hobbies(state).find((x) => x.id === sc.ctx.hobby);
+    const p = clamp(Number(sc.ctx.base) * (0.4 + 1.2 * perf) + (Number(sc.ctx.bonus) || 0), 0.02, 0.9);
+    const won = rng.chance(p);
+    if (!h || !def?.compete) return { text: tr`Der Wettbewerb findet ohne dich statt.`, emoji: '🤷', good: false };
+    const liga = leagueOf(h);
+    const name = `${def.compete.label} ${LEAGUES[liga].name}`;
+    let text: string;
+    if (won) {
+      const prize = Math.round(Number(sc.ctx.prize));
+      state.character.money += prize;
+      h.wins = (h.wins ?? 0) + 1;
+      h.pleiten = 0;
+      h.skill = clampStat(h.skill + 2);
+      addStat(state, 'happiness', LEAGUES[liga].joy);
+      setFlag(state, 'hobby_sieg', true);
+      text = tr`${def.compete.emoji} ${name}: Gewonnen! ${formatMoney(prize, state)} Preisgeld.`;
+      if (liga < TOP_LEAGUE) {
+        h.liga = liga + 1;
+        text += tr` Ab jetzt trittst du ${LEAGUES[liga + 1].name} an.`;
+      } else {
+        h.titel = (h.titel ?? 0) + 1;
+        text += h.titel === 1 ? tr` Mehr geht nicht. Ab jetzt wollen dich alle schlagen.` : tr` Titel Nummer ${h.titel}. Der nächste wird noch schwerer.`;
+      }
+      // Sport-Talente fallen bei Siegen auf.
+      if (def.category === 'sport' && state.character.age <= 20 && h.skill >= 75 && !hasFlag(state, 'nachwuchskader')) {
+        setFlag(state, 'nachwuchskader', true);
+        text += tr` Ein Scout spricht dich an: Du kommst in den Nachwuchskader.`;
+      }
+    } else {
+      h.skill = clampStat(h.skill + 1);
+      const place = perf > 0.6 ? rng.int(2, 5) : rng.int(3, 14);
+      addStat(state, 'happiness', place <= 3 ? 1 : -2);
+      h.pleiten = place <= 3 ? 0 : (h.pleiten ?? 0) + 1;
+      text = place <= 3 ? tr`${def.compete.emoji} ${name}: Platz ${place}. Knapp am Sieg vorbei.` : tr`${def.compete.emoji} ${name}: Platz ${place}. Nächstes Jahr wieder.`;
+      if (h.pleiten >= FLOPS_TO_DROP && liga > 0) {
+        h.liga = liga - 1;
+        h.pleiten = 0;
+        text += tr` Dreimal nichts geholt: Du trittst erst mal wieder ${LEAGUES[liga - 1].name} an.`;
+      }
+    }
+    log(state, text);
+    return { text, emoji: won ? '🏆' : '🥈', good: won };
+  },
+});
 
 // ---------------------------------------------------------------------------
 // Jahreslauf
@@ -287,7 +364,7 @@ export function hobbyIncome(state: GameState, content: LifeContent, rng: Rng, ag
     h.lastIncome = 0;
     if (!def?.income || !h.practiced || hobbyLevel(h.skill) < INCOME_LEVEL) continue;
     const share = 0.4 + 0.6 * clamp((h.skill - 70) / 30, 0, 1);
-    const amount = Math.round(world.localPrice(state, def.income.base) * share * (0.7 + rng.next() * 0.6));
+    const amount = Math.round(world.localPrice(state, def.income.base) * share * (def.compete ? 0.55 + 0.15 * leagueOf(h) : 1) * (0.7 + rng.next() * 0.6));
     h.lastIncome = amount;
     h.earned = (h.earned ?? 0) + amount;
     sum += amount;
@@ -314,9 +391,11 @@ export function yearHobbies(state: GameState, content: LifeContent, rng: Rng) {
         if (p?.office) p.approval = clamp(p.approval + 1, 0, 100);
       }
       // Zufallsmoment.
-      const pool = (DATA.moments[def.category ?? ''] ?? []).filter((m) => (m.minLevel ?? 0) <= lvl);
+      const all = [...(DATA.moments[def.id] ?? []), ...(DATA.moments[def.category ?? ''] ?? [])];
+      const pool = all.filter((m, i) => (m.minLevel ?? 0) <= lvl && i !== h.moment);
       if (pool.length && rng.chance(0.18)) {
         const m = rng.pick(pool);
+        h.moment = all.indexOf(m);
         for (const [k, v] of Object.entries(m.stats ?? {}) as [StatKey, number][]) addStat(state, k, v);
         if (m.skill) h.skill = clampStat(h.skill + m.skill);
         let text = `${def.emoji} ${m.text}`;

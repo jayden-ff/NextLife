@@ -72,7 +72,7 @@
     {"label":"Dein altes Gesicht vormachen","outcomes":[{"chance":2,"text":"Du hängst alles, was noch hängen kann. „Ah. Ja.“","effects":{"stats":{"happiness":2}}},{"text":"Eine Schulklasse klatscht. Du verpasst den Flug.","effects":{"moneyLocal":-240,"stats":{"happiness":3}}}]},
     {"label":"Behaupten, der Pass sei der Pfusch","outcomes":[{"text":"Drei Beamte, zwei Stunden, ein neuer Pass. Auf dem Bild schaust du schuldig.","effects":{"moneyLocal":-90,"stats":{"happiness":-2}}}]},
     {"label":"Den Beamten bitten, dich zu beschreiben","outcomes":[{"text":"„Glatt“, sagt er. „Sehr glatt.“ Er stempelt dich fast auf die Stirn.","effects":{"stats":{"happiness":4},"vars":{"wild":1}}}]},
-    {"label":"Deine Mutter anrufen, sie soll dich bestätigen","outcomes":[{"text":"„Nein, das ist nicht mein Kind“, sagt sie. „Meins hätte sich gemeldet.“","effects":{"stats":{"happiness":2},"bondAll":{"role":"mutter","delta":4}}}]},
+    {"label":"Deine Mutter anrufen, sie soll dich bestätigen","conditions":{"hasRole":["mutter"]},"outcomes":[{"text":"„Nein, das ist nicht mein Kind“, sagt sie. „Meins hätte sich gemeldet.“","effects":{"stats":{"happiness":2},"bondAll":{"role":"mutter","delta":4}}}]},
     {"label":"Tränen fließen lassen","outcomes":[{"text":"Nur aus einem Auge. Das andere ist noch taub. Es wirkt noch trauriger.","effects":{"stats":{"happiness":1}}}]},
     {"label":"Umdrehen und zu Hause Urlaub machen","outcomes":[{"text":"Balkon, Planschbecken, Dosenananas. Der Zoll kontrolliert nicht.","effects":{"stats":{"happiness":5},"moneyLocal":-120}}]}
    ]
@@ -228,7 +228,7 @@
     {"label":"Mehr Geld und das Doppelkinn der Konkurrenz daneben verlangen","outcomes":[{"chance":2,"text":"Sie zahlen. Die Konkurrenz auch, an ihren Anwalt.","effects":{"moneyLocal":13000,"fame":2,"schoen":{"bekannt":true},"vars":{"fies":1}}},{"text":"Sie nehmen Kandidat zwei. Er grüßt dich jetzt täglich von der Autobahn.","effects":{"stats":{"happiness":-4}}}]},
     {"label":"Ablehnen, du bist nicht „gelungen“, du bist du","outcomes":[{"text":"Stille in der Leitung. Dann: „Schöner Satz. Dürfen wir den plakatieren?“","effects":{"stats":{"happiness":7},"vars":{"herz":1}}}]},
     {"label":"Nur von hinten","outcomes":[{"text":"Es wird ihr erfolgreichstes Plakat.","effects":{"moneyLocal":5000,"stats":{"happiness":5}}}]},
-    {"label":"Unter der Bedingung, dass deine Ex-Partner daran vorbeifahren müssen","outcomes":[{"text":"Sie finden den perfekten Standort. Man hat Adressen verglichen.","effects":{"moneyLocal":7000,"stats":{"happiness":9},"schoen":{"bekannt":true},"vars":{"fies":1}}}]},
+    {"label":"Unter der Bedingung, dass deine Ex-Partner daran vorbeifahren müssen","conditions":{"hasRole":["ex"]},"outcomes":[{"text":"Sie finden den perfekten Standort. Man hat Adressen verglichen.","effects":{"moneyLocal":7000,"stats":{"happiness":9},"schoen":{"bekannt":true},"vars":{"fies":1}}}]},
     {"label":"Dem Plakat nachts einen Schnurrbart malen","outcomes":[{"text":"Du hast zugesagt, kassiert und sabotiert. Der Schnurrbart steht dir.","effects":{"moneyLocal":8000,"stats":{"happiness":8},"vars":{"wild":1},"schoen":{"bekannt":true}}}]},
     {"label":"Fragen, ob sie auch das Vorher-Bild zeigen","outcomes":[{"text":"„Natürlich.“ Du legst auf. Es dauert drei Tage, bis du wieder ans Telefon gehst.","effects":{"stats":{"happiness":-3}}}]},
     {"label":"Eine lebenslange Rabattkarte statt Geld","outcomes":[{"text":"Sie geben dir auch gleich einen Termin.","effects":{"scene":{"kind":"klinik","klinik":"praxis"},"schoen":{"bekannt":true}}}]}

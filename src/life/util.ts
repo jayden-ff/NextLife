@@ -1,5 +1,5 @@
 import { numberLocale, tr } from '../i18n';
-import { clampStat, Rng, type GameState, type StatKey } from '../core';
+import { changeStat, Rng, type GameState, type StatKey } from '../core';
 import { formatLocalMoney, hasWorld } from '../world';
 import type { LifeData } from './types';
 
@@ -29,7 +29,7 @@ export function log(state: GameState, text: string, age = state.character.age) {
 }
 
 export function addStat(state: GameState, key: StatKey, delta: number) {
-  state.character.stats[key] = clampStat(state.character.stats[key] + delta);
+  changeStat(state, key, delta);
 }
 
 /** Führt fn mit einem Rng aus, der am Spielstand hängt, und speichert dessen Zustand zurück. */

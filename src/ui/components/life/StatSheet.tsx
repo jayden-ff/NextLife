@@ -42,7 +42,7 @@ export function StatSheet({ game, stat, onStat, onClose }: { game: Game; stat: S
       )}
       {stat === 'happiness' && state.character.alive && (
         <>
-          <p className="muted small">{tr`Deine Grundzufriedenheit liegt bei ${contentment(state, content)}. Liegt dein Glück darunter, steigt es jedes Jahr ein Stück in diese Richtung. Darüber hinaus helfen Entspannen, Hobbys, Zeit mit Menschen und schöne Erlebnisse.`}</p>
+          <p className="muted small">{tr`Deine Grundzufriedenheit liegt bei ${contentment(state, content)}. Liegt dein Glück darunter, steigt es jedes Jahr ein Stück in diese Richtung. Liegt es darüber, lässt es langsam wieder nach. Entspannen, Hobbys, Zeit mit Menschen und schöne Erlebnisse halten es oben.`}</p>
           {factors.length === 0 ? (
             <p className="muted">{tr`Als Kind bist du einfach glücklich, wenn es dir gut geht.`}</p>
           ) : (

@@ -27,7 +27,57 @@
   {"id":"ehrenamt","name":"Ehrenamt","emoji":"🤝","minAge":14,"cost":0,"category":"sozial","stats":{"happiness":3},"flag":"ehrenamt","perks":["politik"],"sector":"sozial"},
   {"id":"social_media","name":"Social Media","emoji":"🤳","minAge":12,"cost":0,"category":"technik","stats":{"happiness":1,"looks":1},"flag":"hobby_social","perks":["dating"],"sector":"medien","compete":{"label":"Viral-Challenge","emoji":"📈","prize":100},"income":{"label":"Kooperationen","base":6000}}
  ],
+ "uebungen": {
+  "malen": [
+   {"text":"Hände, immer wieder Hände. Du malst jetzt fünf Finger pro Stück."},
+   {"text":"Ein Jahr nur Licht und Schatten."},
+   {"text":"Du malst draußen, bis der Regen mitmalt."},
+   {"text":"Selbstporträts. Du lernst viel über deine Nase."},
+   {"text":"Aquarell verzeiht nichts. Du ihm auch nicht."},
+   {"text":"Große Formate, große Pinsel, große Flecken im Teppich."},
+   {"text":"Du kopierst alte Meister und verstehst endlich, warum sie es sind."},
+   {"text":"Du malst nur mit drei Farben. Es reicht."},
+   {"text":"Ein Skizzenbuch in der Tasche, jeden Tag eine Seite."}
+  ],
+  "sport": [
+   {"text":"Technik, bis sie sitzt."},
+   {"text":"Früh raus, auch bei Regen."},
+   {"text":"Ausdauer. Die Treppe zu Hause wirkt plötzlich kurz."},
+   {"text":"Du trainierst mit Leuten, die besser sind als du."}
+  ],
+  "musik": [
+   {"text":"Tonleitern, bis die Nachbarn sie summen."},
+   {"text":"Ein schweres Stück, ein ganzes Jahr lang."},
+   {"text":"Du nimmst dich auf und hörst zum ersten Mal wirklich hin."},
+   {"text":"Improvisieren. Falsche Töne gibt es jetzt nicht mehr."}
+  ],
+  "kunst": [
+   {"text":"Weniger Zufall, mehr Absicht."},
+   {"text":"Du probierst einen Stil aus, der dir eigentlich nicht liegt."},
+   {"text":"Du zeigst Fremden etwas Unfertiges. Es hilft."},
+   {"text":"Du wirfst die Hälfte weg. Der Rest wird besser."}
+  ],
+  "denken": [
+   {"text":"Jeden Abend eine halbe Stunde."},
+   {"text":"Du lernst aus deinen peinlichsten Fehlern."},
+   {"text":"Du erklärst es anderen und verstehst es dadurch selbst."},
+   {"text":"Schwerer Stoff, viel Tee."}
+  ],
+  "technik": [
+   {"text":"Alles noch mal neu, diesmal ordentlich."},
+   {"text":"Eine Nacht wird zu lang, aber es läuft."},
+   {"text":"Du schaust den Besten über die Schulter."},
+   {"text":"Kleine Projekte, große Fortschritte."}
+  ]
+ },
  "moments": {
+  "malen": [
+   {"text":"Ein Kind im Park schaut dir beim Malen zu und sagt: „Fast.“","stats":{"happiness":4}},
+   {"text":"Du trinkst aus dem Pinselwasser. Zum zweiten Mal.","stats":{"happiness":2,"health":-1}},
+   {"text":"Dein Lieblingsblau wird nicht mehr hergestellt. Du mischst dir ein besseres.","skill":3},
+   {"text":"Eine Leinwand fällt um, mit der nassen Seite nach unten. Der Abdruck auf dem Boden ist schöner als das Bild.","stats":{"happiness":3}},
+   {"text":"Ein Malkurs am Meer. Du kommst mit zwölf Bildern und einem Sonnenbrand zurück.","stats":{"happiness":5},"skill":4,"money":-300}
+  ],
   "sport": [
    {"text":"Bänderriss beim Training. Sechs Wochen Pause.","stats":{"health":-5,"happiness":-2},"skill":-4},
    {"text":"Neuer Trainer, neue Methoden. Du wirst merklich besser.","skill":5},

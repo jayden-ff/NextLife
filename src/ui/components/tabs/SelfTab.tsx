@@ -1,7 +1,7 @@
 /* Thema Ich: Schnellaktionen, Ziele, Akte, Gesundheit, Hobbys, Bildung. */
 import type { Game } from '../../../app/useGame';
 import { useState } from 'react';
-import { licenseOption, partyOption, startLicense, startParty, activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, practiceHobby, competeOption, competeHobby, hobbyLevel, hobbyLevelName, hobbyProgress, HOBBY_LEVELS, quickActions, startHobby, stopHobby, treat, treatmentCost, ideaBlocker, ideasLeft, startIdea, traitsOf } from '../../../life';
+import { licenseOption, partyOption, startLicense, startParty, activeIllnesses, canDropOut, doHealthAction, enrollmentLabel, formatMoney, healthActions, hobbyOptions, illnessStatus, practiceHobby, competeOption, competeHobby, hobbyLevel, hobbyLevelName, hobbyProgress, HOBBY_LEVELS, quickActions, startHobby, stopHobby, treat, treatmentCost, ideaBlocker, ideasLeft, startIdea, traitsOf } from '../../../life';
 import { useT } from '../../../i18n/useT';
 import { QUICK_ACTION_EMOJI } from '../../emoji';
 import { EducationPicker } from '../EducationPicker';
@@ -94,6 +94,7 @@ export function SelfTab({ game }: { game: Game }) {
                         {tr`Können`} {h.skill}{next ? tr` · nächste Stufe „${next.name}“ ab ${next.min}` : ''}
                         {h.lastIncome ? tr` · zuletzt ${formatMoney(h.lastIncome, state)} verdient` : ''}
                         {h.wins ? tr` · ${h.wins}× gewonnen` : ''}
+                        {comp?.eligible ? ` · ${comp.def.compete!.label} ${comp.ligaName}: ${comp.fee > 0 ? tr`Startgeld ${formatMoney(comp.fee, state)}, ` : ''}${tr`Preis ${formatMoney(comp.prize, state)}`}` : ''}
                       </span>
                       <div className="bond" aria-hidden="true"><span style={{ transform: `scaleX(${hobbyProgress(h.skill)})` }} /></div>
                       <span className="muted small hobby-perks">{perks.join(' · ')}</span>
@@ -130,7 +131,7 @@ export function SelfTab({ game }: { game: Game }) {
               <button type="button" className="btn btn-ghost" onClick={() => setShowHobbies(true)}>{tr`➕ Neues Hobby (${available.length} zur Auswahl)`}</button>
             )
           )}
-          <p className="muted small">{tr`Wer übt, steigt auf: Ab „Fortgeschritten“ gibt es Wettbewerbe und Kontakte, ab „Könner“ Nebeneinkommen. Ungeübt verlernt man.`}</p>
+          <p className="muted small">{tr`Wer übt, steigt auf: Ab „Fortgeschritten“ gibt es Wettbewerbe und Kontakte, ab „Könner“ Nebeneinkommen. Jeder Sieg führt zu stärkeren Gegnern. Ungeübt verlernt man.`}</p>
         </section>
       )}
 
@@ -144,10 +145,10 @@ export function SelfTab({ game }: { game: Game }) {
                   <span className="job-emoji" aria-hidden="true">{i.def.emoji}</span>
                   <div className="job-info">
                     <span className="job-title">{i.def.name}</span>
-                    <span className="muted small">{i.treated ? tr`In Behandlung` : i.def.treat ? `${i.def.treat.label} · ${formatMoney(treatmentCost(state, i.def.treat.cost), state)}` : tr`Keine Behandlung bekannt`}</span>
+                    <span className="muted small">{illnessStatus(state, i)}{i.treated ? '' : i.def.treat ? ` · ${i.def.treat.label} · ${formatMoney(treatmentCost(state, i.def.treat.cost), state)}` : ` · ${tr`Keine Behandlung bekannt`}`}</span>
                   </div>
-                  {i.def.treat && !i.treated && (
-                    <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => treat(s, content, i.id))}>{tr`Behandeln`}</button>
+                  {i.def.treat && (!i.treated || (!i.def.manage && !i.def.duration)) && (
+                    <button type="button" className="btn btn-primary btn-small" onClick={() => game.run((s) => treat(s, content, i.id))}>{i.treated ? tr`Neuer Versuch · ${formatMoney(treatmentCost(state, i.def.treat!.cost), state)}` : tr`Behandeln`}</button>
                   )}
                 </li>
               ))}
