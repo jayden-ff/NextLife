@@ -4,10 +4,12 @@ import type { GameState } from '../../../core';
 import { APP_SLUG } from '../../../app/brand';
 import { shareFile } from '../../../app/native';
 import { tr } from '../../../i18n';
+import { useT } from '../../../i18n/useT';
 import { alsText, FILTER, finde, logbuch, markiert, nachJahren, suchworte, type FilterId } from '../../logbuch';
 import { Sheet } from '../Sheet';
 
 export function LogbuchSheet({ state, onClose }: { state: GameState; onClose: () => void }) {
+  const t = useT();
   const [suche, setSuche] = useState('');
   const [filter, setFilter] = useState<FilterId>('alles');
   const [info, setInfo] = useState<string | null>(null);
@@ -44,7 +46,7 @@ export function LogbuchSheet({ state, onClose }: { state: GameState; onClose: ()
   };
 
   return (
-    <Sheet title={tr`Lebenslauf`} onClose={onClose} className="logbuch">
+    <Sheet title={t('label.lifeLog')} onClose={onClose} className="logbuch">
       <div className="logbuch-kopf">
         <input
           type="search"
