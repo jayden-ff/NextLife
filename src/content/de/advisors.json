@@ -91,13 +91,13 @@
   {"id":"arzt","emoji":"🩺","name":"Privatarzt","minAge":25,"fees":[1200,4000,12000],"tiers":["Hausarzt mit Zeit","Privatpraxis","Leibarzt"],"pitch":"Vorsorge, schnelle Termine, Krankheiten früher erkannt.","perks":["Jedes Jahr etwas Gesundheit","Erkennt Krankheiten früher (Behandlung günstiger)","Lohnt sich vor allem im Alter"],"health":[1,1,2],"scenes":[],"lines":{}}
  ],
  "lawsuits": [
-  {"text":"Dein Nachbar verklagt dich, weil dein Baum angeblich sein Garagendach beschädigt hat.","min":2000,"max":9000},
-  {"text":"Ein Radfahrer verlangt Schmerzensgeld. Du hättest die Autotür ohne Schulterblick geöffnet.","min":3000,"max":15000},
-  {"text":"Dein alter Vermieter fordert Geld für eine Renovierung, die nie vereinbart war.","min":1500,"max":6000},
+  {"text":"Dein Nachbar verklagt dich, weil dein Baum angeblich sein Garagendach beschädigt hat.","min":2000,"max":9000,"braucht":"garten"},
+  {"text":"Ein Radfahrer verlangt Schmerzensgeld. Du hättest die Autotür ohne Schulterblick geöffnet.","min":3000,"max":15000,"braucht":"auto"},
+  {"text":"Dein alter Vermieter fordert Geld für eine Renovierung, die nie vereinbart war.","min":1500,"max":6000,"braucht":"vermieter"},
   {"text":"Ein Online-Kommentar von dir wird als Beleidigung angezeigt. Der Gegner will Schadensersatz.","min":1000,"max":8000},
   {"text":"Eine Inkassofirma verlangt Geld für ein Abo, das du nie abgeschlossen hast.","min":500,"max":3000},
-  {"text":"Ein Handwerker verklagt dich auf seine Rechnung, obwohl er nur halb fertig geworden ist.","min":2000,"max":12000},
-  {"text":"Dein früherer Arbeitgeber behauptet, du hättest Kundendaten mitgenommen.","min":5000,"max":30000},
+  {"text":"Ein Handwerker verklagt dich auf seine Rechnung, obwohl er nur halb fertig geworden ist.","min":2000,"max":12000,"braucht":"handwerker"},
+  {"text":"Dein früherer Arbeitgeber behauptet, du hättest Kundendaten mitgenommen.","min":5000,"max":30000,"braucht":"stelle"},
   {"text":"Ein Fotograf hat dein Profilbild gefunden. Es ist seins. Er will Lizenzgebühren.","min":800,"max":5000}
  ]
 }

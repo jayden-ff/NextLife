@@ -65,7 +65,7 @@
    "title": "Der erste Tag im Kindergarten",
    "emoji": "🎒",
    "text": "Ein Raum voller fremder Kinder. Eins weint. Eins baut einen sehr hohen Turm. Deine Eltern bewegen sich langsam rückwärts.",
-   "conditions": {"minAge":3,"maxAge":4},
+   "conditions": {"minAge":3,"maxAge":4,"eltern":1},
    "weight": 9,
    "once": true,
    "choices": [

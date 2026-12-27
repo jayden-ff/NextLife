@@ -126,10 +126,10 @@
    "choices": [
     {"label":"Nichts verraten und zwinkern","outcomes":[{"text":"Sie zwinkert zurück. In der Pause widmet sie ein Lied „der Person, die geschwiegen hat“. 70.000 Leute rätseln.","effects":{"stats":{"happiness":18},"vars":{"herz":1}}}]},
     {"label":"In Ohnmacht fallen","outcomes":[{"text":"Du wachst backstage auf, mit Zuckerwatte und einem Kühlakku in Herzform.","effects":{"stats":{"happiness":14,"health":-1}}}]},
-    {"label":"Fragen, ob dein Liebeskummer ein Lied werden kann","outcomes":[{"chance":2,"text":"Zwei Jahre später: Titel vier, Zeile drei. Das bist du. Dein Ex weiß es auch.","effects":{"stats":{"happiness":17},"fame":2}},{"text":"„Ich habe selbst noch elf Alben Vorrat“, sagt sie freundlich.","effects":{"stats":{"happiness":8}}}]},
+    {"label":"Fragen, ob dein Liebeskummer ein Lied werden kann","conditions":{"hasRole":["ex"]},"outcomes":[{"chance":2,"text":"Zwei Jahre später: Titel vier, Zeile drei. Das bist du. Dein Ex weiß es auch.","effects":{"stats":{"happiness":17},"fame":2}},{"text":"„Ich habe selbst noch elf Alben Vorrat“, sagt sie freundlich.","effects":{"stats":{"happiness":8}}}]},
     {"label":"Ihr das Band zurückgeben, es ist bestimmt wichtig","outcomes":[{"text":"Sie macht dir beide um. „Jetzt musst du wiederkommen.“","effects":{"stats":{"happiness":15},"vars":{"herz":2}}}]},
     {"label":"Laut ihren Namen rufen","outcomes":[{"text":"Es dauert 0,8 Sekunden. Dann rennen 4.000 Leute. Auch du. Weg.","effects":{"stats":{"happiness":4,"fitness":2},"vars":{"fies":1}}}]},
-    {"label":"Ihr von deiner Katze erzählen","outcomes":[{"text":"Ihr zeigt euch Katzenfotos, bis jemand mit Kopfhörern panisch angerannt kommt.","effects":{"stats":{"happiness":16}}}]},
+    {"label":"Ihr von deiner Katze erzählen","conditions":{"pet":"katze"},"outcomes":[{"text":"Ihr zeigt euch Katzenfotos, bis jemand mit Kopfhörern panisch angerannt kommt.","effects":{"stats":{"happiness":16}}}]},
     {"label":"Fragen, ob es noch Karten gibt","outcomes":[{"text":"Zwei Minuten später stehst du in der ersten Reihe und weinst bei allem, sogar beim Umbau.","effects":{"stats":{"happiness":18}}}]}
    ]
   },
@@ -181,7 +181,7 @@
     {"label":"„Zehn“","outcomes":[{"text":"„Sind Sie sicher?“ Sieben Minuten Werbung. „Richtig!“ Konfetti in deinem Kragen.","effects":{"moneyLocal":7500,"stats":{"happiness":18,"smarts":2},"fame":2}}]},
     {"label":"„Acht“","outcomes":[{"text":"„Das wären Spinnen“, sagt er sanft. Du fährst mit einem Kugelschreiber nach Hause. Und einem Trostpreis.","effects":{"moneyLocal":500,"stats":{"happiness":-3,"smarts":1},"fame":1}}]},
     {"label":"Aufhören und das Geld nehmen","outcomes":[{"text":"„Vernünftig“, sagt er und klingt ein bisschen enttäuscht.","effects":{"moneyLocal":4000,"stats":{"happiness":9},"fame":1}}]},
-    {"label":"Den Telefonjoker anrufen: deine Mutter","outcomes":[{"chance":2,"text":"„Zehn. Und hast du gegessen?“ Das Studio tobt. Richtig ist es auch.","effects":{"moneyLocal":7500,"stats":{"happiness":20},"bondAll":3,"fame":3}},{"text":"Sie nutzt die dreißig Sekunden, um von Tante Inges Knie zu erzählen.","effects":{"moneyLocal":500,"stats":{"happiness":8},"fame":2}}]},
+    {"label":"Den Telefonjoker anrufen: deine Mutter","conditions":{"hasRole":["mutter"]},"outcomes":[{"chance":2,"text":"„Zehn. Und hast du gegessen?“ Das Studio tobt. Richtig ist es auch.","effects":{"moneyLocal":7500,"stats":{"happiness":20},"bondAll":3,"fame":3}},{"text":"Sie nutzt die dreißig Sekunden, um von Tante Inges Knie zu erzählen.","effects":{"moneyLocal":500,"stats":{"happiness":8},"fame":2}}]},
     {"label":"Zurückfragen, ob mit oder ohne Scheren","outcomes":[{"text":"Er blättert. Er flüstert mit der Redaktion. „Kluge Frage“, sagt er. „Mit.“ Du weißt es jetzt.","effects":{"moneyLocal":7500,"stats":{"happiness":15,"smarts":3},"fame":2}}]},
     {"label":"Das Publikum fragen","outcomes":[{"chance":34,"text":"Prozent sagen „Kommt auf die Soße an“. Du nimmst das Geld.","effects":{"moneyLocal":4000,"stats":{"happiness":11},"fame":1}}]},
     {"label":"Ihm die Augenbraue nachmachen","outcomes":[{"text":"Ihr zieht beide. Niemand gibt nach. Die Sendung wird überzogen.","effects":{"moneyLocal":4000,"stats":{"happiness":14},"vars":{"wild":2},"fame":2}}]}
@@ -326,7 +326,7 @@
     {"label":"Das Lama streicheln","outcomes":[{"text":"Es mag dich. Es mochte bisher niemanden. 400.000 Leute werden sehr still.","effects":{"stats":{"happiness":16},"vars":{"herz":1},"fame":2}}]},
     {"label":"Auf Trinkgeld warten","outcomes":[{"chance":2,"text":"Der Chat sammelt. Nach vier Minuten sind es {€1500}.","effects":{"moneyLocal":1500,"stats":{"happiness":15},"fame":1}},{"text":"Du bekommst einen Applaus und ein halbes Stück Pizza.","effects":{"stats":{"happiness":9},"fame":1}}]},
     {"label":"Ihn fragen, wann er zuletzt geschlafen hat","outcomes":[{"text":"„Tag 19?“ Du machst das Licht aus. 400.000 Menschen flüstern „Gute Nacht“.","effects":{"stats":{"happiness":16},"vars":{"herz":2},"fame":2}}]},
-    {"label":"In die Kamera grüßen","outcomes":[{"text":"„Hallo Mama.“ Deine Mutter kennt den Stream. Sie ist seit Tag 3 dabei.","effects":{"stats":{"happiness":15},"bondAll":2,"fame":1}}]},
+    {"label":"In die Kamera grüßen","conditions":{"hasRole":["mutter"]},"outcomes":[{"text":"„Hallo Mama.“ Deine Mutter kennt den Stream. Sie ist seit Tag 3 dabei.","effects":{"stats":{"happiness":15},"bondAll":2,"fame":1}}]},
     {"label":"Die Wohnung aufräumen","outcomes":[{"text":"Zwei Stunden, elf Säcke. Es ist der meistgesehene Teil der Woche.","effects":{"stats":{"happiness":12,"fitness":1},"fame":2}}]},
     {"label":"Pizza abstellen und fliehen","outcomes":[{"text":"Der Clip heißt „Der Klügste“ und läuft in Dauerschleife.","effects":{"stats":{"happiness":8},"fame":1}}]}
    ]
@@ -432,7 +432,7 @@
     {"conditions":{"minAge":16},"label":"Mit einem Bagger ein Ei köpfen","outcomes":[{"chance":2,"text":"Perfekt. Gottschall salzt es und isst es live.","effects":{"moneyLocal":1000,"stats":{"happiness":16},"fame":4}},{"text":"Das Ei ist weg. Der Tisch auch. Das Sofa hat eine Delle.","effects":{"stats":{"happiness":9},"fame":3,"vars":{"wild":1}}}]},
     {"label":"Nur über seinen Anzug reden","outcomes":[{"text":"„Den habe ich aus einem Hotelfenster“, sagt er. Man weiß nicht, ob das ein Scherz ist.","effects":{"stats":{"happiness":11}}}]},
     {"label":"Dich zu den Weltstars aufs Sofa setzen","outcomes":[{"text":"Neben dir sitzt ein Hollywoodstar und versteht kein Wort. Du auch nicht. Ihr mögt euch.","effects":{"stats":{"happiness":14},"fame":2}}]},
-    {"label":"Deine Eltern anmelden","outcomes":[{"text":"Sie falten in drei Minuten ein Spannbettlaken. Zu zweit. Ohne Streit. Das Publikum weint.","effects":{"stats":{"happiness":12},"bondAll":4,"fame":1}}]},
+    {"label":"Deine Eltern anmelden","conditions":{"eltern":1},"outcomes":[{"text":"Sie falten in drei Minuten ein Spannbettlaken. Zu zweit. Ohne Streit. Das Publikum weint.","effects":{"stats":{"happiness":12},"bondAll":4,"fame":1}}]},
     {"label":"Wetten, dass er überzieht","outcomes":[{"text":"Vierzig Minuten. Du gewinnst eine Packung Gummibärchen.","effects":{"stats":{"happiness":10}}}]},
     {"label":"Höflich ablehnen, du kannst nichts","outcomes":[{"text":"„Das ist doch auch was“, sagt er. „So ruhig hat das noch keiner gesagt.“","effects":{"stats":{"happiness":7}}}]}
    ]

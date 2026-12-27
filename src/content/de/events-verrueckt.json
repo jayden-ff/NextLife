@@ -141,7 +141,7 @@
    "weight": 2,
    "once": true,
    "choices": [
-    {"label":"Scheren an, los","outcomes":[{"chance":2,"text":"Drei Restaurants fliehen. Eine Touristengruppe folgt dir bis zum Hafen.","effects":{"moneyLocal":200,"bond":10,"stats":{"happiness":8}}},{"text":"Du triffst deinen Zahnarzt, deine Ex und einen echten Hummer. Alle drei schauen weg.","effects":{"bond":10,"stats":{"happiness":-2}}}]},
+    {"label":"Scheren an, los","conditions":{"hasRole":["ex"]},"outcomes":[{"chance":2,"text":"Drei Restaurants fliehen. Eine Touristengruppe folgt dir bis zum Hafen.","effects":{"moneyLocal":200,"bond":10,"stats":{"happiness":8}}},{"text":"Du triffst deinen Zahnarzt, deine Ex und einen echten Hummer. Alle drei schauen weg.","effects":{"bond":10,"stats":{"happiness":-2}}}]},
     {"label":"Nur, wenn {name} als Zitrone mitkommt","outcomes":[{"text":"Ihr werdet zum Paar des Jahres im Fischmagazin.","effects":{"bond":16,"stats":{"happiness":9}}}]},
     {"label":"Kneifen","outcomes":[{"text":"{name} nennt dich ab jetzt „Krabbencocktail“.","effects":{"bond":-4,"stats":{"happiness":-2}}}]}
    ]
