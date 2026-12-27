@@ -10,7 +10,7 @@ import { localize, tr } from '../i18n';
 import { registerMetric } from '../meta/registry';
 import { genderTitle } from './gender';
 import { registerClass, registerMoveHook, registerYearHook } from './hooks';
-import { addPerson, joinCircle, partnerOf, people, personAge, personDies, playerGender, registerInteractions, type Interaction, type Person, type SubjectSpec } from './people';
+import { addPerson, joinCircle, naturalCause, partnerOf, people, personAge, personDies, playerGender, registerInteractions, type Interaction, type Person, type SubjectSpec } from './people';
 import { registerLifeCondition, registerLifeEffect } from './rules';
 import type { LifeContent, LifeData } from './types';
 import { addStat, clamp, hasFlag, life, log, setFlag } from './util';
@@ -209,7 +209,7 @@ registerYearHook((state, content, rng, age) => {
     if (!p.alive) continue;
     const pAge = age + p.ageOffset;
     if (rng.chance(deathChance(pAge, 65))) {
-      if (p.bond >= 40) personDies(state, p, age, tr`Altersgründe`);
+      if (p.bond >= 40) personDies(state, p, age, naturalCause(state, p, age));
       else { p.alive = false; p.diedAge = age; }
       continue;
     }

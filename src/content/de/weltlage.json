@@ -31,7 +31,8 @@
    "jobs": {"medien":0.55,"finanzen":0.7,"beratung":0.7,"recht":0.8,"it":1.4,"forschung":1.4,"handwerk":1.4,"gesundheit":1.2,"sozial":1.2},
    "salary": {"it":3,"forschung":3,"handwerk":3},
    "layoff": {"medien":0.18,"finanzen":0.12,"beratung":0.12},
-   "ab": 2027
+   "ab": 2027,
+   "nieWieder": true
   },
   {"id":"katastrophe","emoji":"🌪️","title":"Naturkatastrophe","hint":"Die Natur hat zugeschlagen. Das ganze Land räumt auf und baut neu.","end":"Die Aufräumarbeiten sind geschafft. An vielen Häusern sieht man noch die Linie.","short":"Katastrophe: Bau sucht Leute","years":[1,2],"weight":1,"topic":"karriere","cost":500,"jobs":{"bau":1.6,"handwerk":1.6,"sozial":1.3,"gesundheit":1.2}},
   {"id":"protest","emoji":"✊","title":"Protestbewegung","hint":"Jeden Freitag sind die Straßen voll. Alle haben eine Meinung, auch deine Familie.","end":"Die Proteste werden leiser. Einiges hat sich wirklich geändert.","short":"Proteste: misch dich ein","years":[1,2],"weight":1,"topic":"politik","notIn":["CN","AE"],"jobs":{"medien":1.2}},
