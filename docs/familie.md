@@ -64,7 +64,7 @@ Absturz oder Untergang ist selten (`insel_absturz`, `insel_untergang`, zusammen 
 - **Danach:** `heimkehr` rechnet Beziehung, Job, Ruhm und Geld ab, Spätfolgen kommen als `insel_n_…` über Jahre. Bots spielen mit `autoInsel`.
 
 ## Lebensziele (`ziele.ts`)
-Stehen als Code in `GOALS`: Fortschritt und nächster Schritt, höchstens 31 Zeichen.
+Stehen als Code in `GOALS`: Fortschritt und nächster Schritt, höchstens 31 Zeichen. `settleGoals` trägt Erreichtes nach jeder Aktion und im Jahreslauf ein, das Alter ist also das der Tat.
 
 ## Königshaus (`krone.ts`, `krone.json`, `events-krone`)
 Je Land ein erfundenes Reich (`reiche`, Id = Länderkürzel klein, alle sächlich: „das {reich}“). Hinein kommt man durch Geburt (Auswahl beim Start, sonst 1,5 %) oder durch einen Partner mit dem Effekt `krone: { adel: true }`. Zustand `life.krone`, sichtbar im Thema Menschen (`CrownSection`).
